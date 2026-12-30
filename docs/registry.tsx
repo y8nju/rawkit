@@ -65,6 +65,7 @@ export interface ComponentEntry {
   name: string;
   category: string;
   description: string;
+  descriptionEn: string;
   demo: () => ReactNode;
   code: string;
   props: PropRow[];
@@ -173,6 +174,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Button',
     category: '일반',
     description: '하드 섀도우와 눌림 모션을 가진 기본 버튼이에요.',
+    descriptionEn: 'The core button with hard shadow and press motion.',
     demo: () => (
       <Row>
         <Button>기본</Button>
@@ -195,6 +197,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Badge',
     category: '일반',
     description: '상태나 숫자를 작게 표시하는 배지예요.',
+    descriptionEn: 'A small badge for status or numbers.',
     demo: () => (
       <Row>
         <Badge>기본</Badge>
@@ -215,6 +218,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Tag',
     category: '일반',
     description: '닫기 버튼을 붙일 수 있는 태그예요.',
+    descriptionEn: 'A tag with an optional close button.',
     demo: () => <TagDemo />,
     code: `<Tag tone="accent" closable onClose={remove}>디자인</Tag>`,
     props: [
@@ -227,6 +231,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Avatar',
     category: '일반',
     description: '이미지가 없거나 실패하면 이니셜을 보여줘요. 기본은 각진 형태예요.',
+    descriptionEn: 'Shows initials when the image is missing or fails. Square by default.',
     demo: () => (
       <Row>
         <Avatar fallback="김" />
@@ -246,6 +251,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'AvatarGroup',
     category: '일반',
     description: '아바타를 겹쳐 쌓고 초과분은 +N 칩으로 표시해요.',
+    descriptionEn: 'Stacks avatars and collapses overflow into a +N chip.',
     demo: () => (
       <AvatarGroup max={3}>
         <Avatar fallback="가" />
@@ -266,6 +272,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Kbd',
     category: '일반',
     description: '키보드 단축키를 표시해요.',
+    descriptionEn: 'Displays a keyboard shortcut.',
     demo: () => (
       <Row>
         <Kbd>⌘</Kbd> + <Kbd>K</Kbd>
@@ -279,6 +286,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Separator',
     category: '일반',
     description: '라벨을 넣을 수 있는 구분선이에요.',
+    descriptionEn: 'A divider with an optional label.',
     demo: () => (
       <Stack>
         <Separator />
@@ -296,6 +304,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Spinner',
     category: '일반',
     description: '로딩 상태를 알리는 스피너예요.',
+    descriptionEn: 'A spinner that signals loading.',
     demo: () => (
       <Row>
         <Spinner size="sm" />
@@ -314,6 +323,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Input',
     category: '폼 입력',
     description: '라벨, 도움말, 오류 메시지를 갖춘 텍스트 입력이에요.',
+    descriptionEn: 'Text input with label, helper text and error message.',
     demo: () => (
       <Stack>
         <Input label="이메일" placeholder="you@example.com" />
@@ -334,6 +344,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Textarea',
     category: '폼 입력',
     description: 'Input과 같은 필드 패턴의 여러 줄 입력이에요.',
+    descriptionEn: 'Multi-line input with the same field pattern as Input.',
     demo: () => <Textarea label="메모" placeholder="내용을 입력하세요" rows={3} />,
     code: `<Textarea label="메모" rows={3} />`,
     props: [
@@ -346,6 +357,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Select',
     category: '폼 입력',
     description: '옵션 배열이나 option 자식으로 쓰는 셀렉트예요.',
+    descriptionEn: 'Select using an options array or option children.',
     demo: () => (
       <Select
         label="등급"
@@ -368,6 +380,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Checkbox',
     category: '폼 입력',
     description: '설명과 중간 상태(indeterminate)를 지원하는 체크박스예요.',
+    descriptionEn: 'Checkbox with description and indeterminate state.',
     demo: () => (
       <Stack>
         <Checkbox label="이용약관에 동의합니다" defaultChecked />
@@ -386,6 +399,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Switch',
     category: '폼 입력',
     description: '켜고 끄는 스위치예요. 제어/비제어 모두 지원해요.',
+    descriptionEn: 'A toggle switch. Controlled and uncontrolled.',
     demo: () => (
       <Switch label="푸시 알림" description="중요한 소식만 보내요" defaultChecked />
     ),
@@ -401,6 +415,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'RadioGroup',
     category: '폼 입력',
     description: '옵션 배열로 만드는 라디오 그룹이에요.',
+    descriptionEn: 'Radio group built from an options array.',
     demo: () => (
       <RadioGroup
         label="배송 방법"
@@ -423,6 +438,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'InputNumber',
     category: '폼 입력',
     description: '스테퍼 버튼과 범위 제한이 있는 숫자 입력이에요.',
+    descriptionEn: 'Number input with stepper buttons and range limits.',
     demo: () => <InputNumber label="수량" defaultValue={3} min={0} max={10} />,
     code: `<InputNumber label="수량" min={0} max={10} />`,
     props: [
@@ -436,6 +452,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Slider',
     category: '폼 입력',
     description: '채워진 트랙과 각진 썸을 가진 슬라이더예요.',
+    descriptionEn: 'Slider with filled track and square thumb.',
     demo: () => <Slider label="볼륨" defaultValue={60} showValue />,
     code: `<Slider label="볼륨" defaultValue={60} showValue />`,
     props: [
@@ -449,6 +466,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Rate',
     category: '폼 입력',
     description: '반쪽 별을 지원하는 별점 입력이에요. 같은 별을 다시 누르면 초기화돼요.',
+    descriptionEn: 'Star rating with half-star support. Click again to clear.',
     demo: () => <Rate allowHalf defaultValue={3.5} />,
     code: `<Rate allowHalf defaultValue={3.5} />`,
     props: [
@@ -462,6 +480,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Segmented',
     category: '폼 입력',
     description: '기간 전환 같은 단일 선택 세그먼트 컨트롤이에요.',
+    descriptionEn: 'Segmented control for single selection like period switching.',
     demo: () => (
       <Segmented
         options={[
@@ -483,6 +502,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'DatePicker',
     category: '폼 입력',
     description: '달력 팝오버에서 날짜를 고르는 입력이에요.',
+    descriptionEn: 'Date input with a calendar popover.',
     demo: () => <DatePicker label="시작일" clearable />,
     code: `<DatePicker label="시작일" clearable />`,
     props: [
@@ -496,6 +516,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Calendar',
     category: '폼 입력',
     description: '단독으로 쓸 수 있는 달력이에요.',
+    descriptionEn: 'A standalone calendar.',
     demo: () => <Calendar />,
     code: `<Calendar value={date} onSelect={setDate} />`,
     props: [
@@ -508,6 +529,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Card',
     category: '데이터 표시',
     description: '하드 섀도우 카드와 헤더/본문/푸터 서브 컴포넌트예요.',
+    descriptionEn: 'Hard-shadow card with header/body/footer subcomponents.',
     demo: () => (
       <Card>
         <CardHeader>
@@ -528,6 +550,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Table',
     category: '데이터 표시',
     description: '숫자 열 정렬을 지원하는 테이블이에요.',
+    descriptionEn: 'Table with numeric column alignment.',
     demo: () => (
       <Table>
         <TableHeader>
@@ -562,6 +585,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Statistic',
     category: '데이터 표시',
     description: '큰 숫자와 증감을 보여주는 통계 블록이에요.',
+    descriptionEn: 'Statistic block with big number and delta.',
     demo: () => (
       <Statistic
         label="이번 달 매출"
@@ -584,6 +608,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Progress',
     category: '데이터 표시',
     description: '진행률을 막대로 보여줘요.',
+    descriptionEn: 'Shows progress as a bar.',
     demo: () => (
       <Stack>
         <Progress value={72} label="목표 달성률" showValue />
@@ -602,6 +627,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Timeline',
     category: '데이터 표시',
     description: '시간 순 이벤트 목록이에요.',
+    descriptionEn: 'A chronological list of events.',
     demo: () => (
       <Timeline
         items={[
@@ -619,6 +645,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Accordion',
     category: '데이터 표시',
     description: '접었다 펼치는 패널이에요. single/multiple 모드를 지원해요.',
+    descriptionEn: 'Collapsible panels. Supports single/multiple modes.',
     demo: () => (
       <Accordion
         items={[
@@ -639,6 +666,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Empty',
     category: '데이터 표시',
     description: '데이터가 없을 때 보여주는 빈 상태예요.',
+    descriptionEn: 'Empty state shown when there is no data.',
     demo: () => (
       <Empty
         title="검색 결과가 없어요"
@@ -654,6 +682,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Skeleton',
     category: '데이터 표시',
     description: '로딩 중 자리 표시자예요.',
+    descriptionEn: 'Placeholder shown while loading.',
     demo: () => (
       <Stack>
         <Skeleton variant="rect" height="3rem" />
@@ -671,6 +700,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Alert',
     category: '피드백',
     description: '톤별 역할(role)이 구분되는 알림 박스예요.',
+    descriptionEn: 'Alert box with tone-based roles.',
     demo: () => (
       <Stack>
         <Alert tone="positive" title="저장 완료">변경 사항이 반영됐어요.</Alert>
@@ -689,6 +719,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Toast',
     category: '피드백',
     description: 'ToastProvider와 useToast로 띄우는 토스트예요.',
+    descriptionEn: 'Toasts via ToastProvider and useToast.',
     demo: () => <ToastDemo />,
     code: `const { toast } = useToast();\ntoast({ title: '저장 완료', message: '...' });`,
     props: [
@@ -702,6 +733,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Tabs',
     category: '내비게이션',
     description: '화살표 키 이동을 지원하는 탭이에요.',
+    descriptionEn: 'Tabs with arrow-key navigation.',
     demo: () => (
       <Tabs defaultValue="overview">
         <TabsList>
@@ -725,6 +757,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Breadcrumb',
     category: '내비게이션',
     description: '현재 위치 경로를 보여줘요.',
+    descriptionEn: 'Shows the current location path.',
     demo: () => (
       <Breadcrumb
         items={[
@@ -745,6 +778,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Pagination',
     category: '내비게이션',
     description: '말줄임을 자동 처리하는 페이지네이션이에요.',
+    descriptionEn: 'Pagination with automatic ellipsis.',
     demo: () => <PaginationDemo />,
     code: `<Pagination page={page} totalPages={12} onPageChange={setPage} />`,
     props: [
@@ -757,6 +791,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Steps',
     category: '내비게이션',
     description: '단계 진행 상태를 보여줘요.',
+    descriptionEn: 'Shows step progress.',
     demo: () => (
       <Steps
         current={1}
@@ -778,6 +813,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Modal',
     category: '오버레이',
     description: '포털 렌더링, 포커스 트랩, 중첩 모달 순서를 지원하는 모달이에요.',
+    descriptionEn: 'Modal with portal rendering, focus trap and nested ordering.',
     demo: () => <ModalDemo />,
     code: `<Modal open={open} onClose={close} title="제목">내용</Modal>`,
     props: [
@@ -792,6 +828,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Drawer',
     category: '오버레이',
     description: '네 방향에서 슬라이드되는 드로어예요.',
+    descriptionEn: 'Drawer sliding from any of four sides.',
     demo: () => <DrawerDemo />,
     code: `<Drawer open={open} onClose={close} side="right" title="필터">내용</Drawer>`,
     props: [
@@ -805,6 +842,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'DropdownMenu',
     category: '오버레이',
     description: '위험 항목과 구분선을 지원하는 드롭다운 메뉴예요.',
+    descriptionEn: 'Dropdown menu with danger items and separators.',
     demo: () => (
       <DropdownMenu
         trigger={<Button variant="secondary">메뉴 ▾</Button>}
@@ -826,6 +864,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Popover',
     category: '오버레이',
     description: '네 방향 정렬을 지원하는 팝오버예요.',
+    descriptionEn: 'Popover with four-side alignment.',
     demo: () => (
       <Popover trigger={<Button variant="secondary">팝오버</Button>} title="팝오버 제목">
         바깥을 클릭하거나 Esc를 누르면 닫혀요.
@@ -843,6 +882,7 @@ export const COMPONENTS: ComponentEntry[] = [
     name: 'Tooltip',
     category: '오버레이',
     description: '호버 지연과 포커스, Esc 닫기를 지원하는 툴팁이에요.',
+    descriptionEn: 'Tooltip with hover delay, focus and Esc to close.',
     demo: () => (
       <Tooltip content="툴팁이에요">
         <Button variant="ghost">호버해 보세요</Button>

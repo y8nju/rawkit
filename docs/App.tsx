@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import {
   Link,
   NavLink,
@@ -20,6 +20,21 @@ import {
 } from '../src/index.js';
 import { CATEGORIES, COMPONENTS, findComponent } from './registry.js';
 import { CSS_CLASSES } from './classes.js';
+import { CATEGORY_EN, STRINGS, type Lang } from './i18n.js';
+
+const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
+  lang: 'ko',
+  setLang: () => {},
+});
+
+function useLang() {
+  const { lang, setLang } = useContext(LangContext);
+  return { lang, setLang, t: STRINGS[lang] };
+}
+
+function categoryLabel(category: string, lang: Lang): string {
+  return lang === 'en' ? (CATEGORY_EN[category] ?? category) : category;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -60,12 +75,29 @@ function ThemeSwitcher() {
 }
 
 function Layout({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(() => {
+    try {
+      return localStorage.getItem('rawkit_docs_lang') === 'en' ? 'en' : 'ko';
+    } catch {
+      return 'ko';
+    }
+  });
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    try {
+      localStorage.setItem('rawkit_docs_lang', next);
+    } catch {
+      // ignore
+    }
+  };
+  const t = STRINGS[lang];
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
   return (
+    <LangContext.Provider value={{ lang, setLang }}>
     <div className="docs-shell">
       <header className="docs-topbar">
         <Link to="/" className="docs-logo">
@@ -75,21 +107,21 @@ function Layout({ children }: { children: ReactNode }) {
           type="button"
           className="docs-menu-btn"
           aria-expanded={menuOpen}
-          aria-label="메뉴 열기/닫기"
+          aria-label={t.menu}
           onClick={() => setMenuOpen((v) => !v)}
         >
           {menuOpen ? '✕' : '☰'}
         </button>
         <div className={`docs-topbar-menu${menuOpen ? ' docs-topbar-menu--open' : ''}`}>
-        <nav className="docs-topnav" aria-label="주요 메뉴">
+        <nav className="docs-topnav" aria-label={t.docs}>
           <NavLink to="/docs" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
-            문서
+            {t.docs}
           </NavLink>
           <NavLink to="/components" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
-            컴포넌트
+            {t.components}
           </NavLink>
           <NavLink to="/themes" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
-            테마
+            {t.themes}
           </NavLink>
           <a
             className="docs-topnav-link"
@@ -101,6 +133,14 @@ function Layout({ children }: { children: ReactNode }) {
           </a>
         </nav>
         <div className="docs-topbar-theme">
+          <button
+            type="button"
+            className="docs-lang-btn"
+            onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
+            aria-label="Switch language"
+          >
+            {lang === 'ko' ? 'EN' : '한국어'}
+          </button>
           <ThemeSwitcher />
         </div>
         </div>
@@ -109,17 +149,19 @@ function Layout({ children }: { children: ReactNode }) {
       <footer className="docs-footer">
         <Separator />
         <p>
-          rawkit — 브루탈리즘 React 컴포넌트 라이브러리 · MIT License ·{' '}
+          {t.footer}
           <a href="https://github.com/y8nju/rawkit" target="_blank" rel="noreferrer">
             GitHub
           </a>
         </p>
       </footer>
     </div>
+    </LangContext.Provider>
   );
 }
 
 function Sidebar() {
+  const { lang, t } = useLang();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => {
@@ -133,22 +175,22 @@ function Sidebar() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        목차 {open ? '▴' : '▾'}
+        {t.toc} {open ? '▴' : '▾'}
       </button>
       <nav aria-label="문서 목차" className={open ? 'docs-sidebar-nav docs-sidebar-nav--open' : 'docs-sidebar-nav'}>
-        <p className="docs-sidebar-heading">시작하기</p>
+        <p className="docs-sidebar-heading">{t.gettingStarted}</p>
         <NavLink to="/docs" end className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
-          소개
+          {t.introduction}
         </NavLink>
         <NavLink to="/docs/installation" className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
-          설치
+          {t.installation}
         </NavLink>
         <NavLink to="/themes" className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
-          테마
+          {t.themes}
         </NavLink>
         {CATEGORIES.map((category) => (
           <div key={category}>
-            <p className="docs-sidebar-heading">{category}</p>
+            <p className="docs-sidebar-heading">{categoryLabel(category, lang)}</p>
             {COMPONENTS.filter((c) => c.category === category).map((c) => (
               <NavLink
                 key={c.slug}
@@ -183,30 +225,26 @@ function Code({ children }: { children: string }) {
 }
 
 function HomePage() {
+  const { t } = useLang();
   return (
     <main className="docs-home">
       <section className="docs-hero">
-        <Badge numeric>컴포넌트 {COMPONENTS.length}종 · 테마 6종 · 의존성 0</Badge>
+        <Badge numeric>{t.heroBadge(COMPONENTS.length)}</Badge>
         <h1 className="docs-hero-title">
-          굵은 먹선,
+          {t.heroTitle1}
           <br />
-          하드 섀도우,
+          {t.heroTitle2}
           <br />
           <span className="docs-hero-accent">rawkit.</span>
         </h1>
-        <p className="docs-lead">
-          rawkit은 런타임 의존성이 없는 브루탈리즘 React 컴포넌트
-          라이브러리예요. Tailwind 없이 순수 CSS 토큰으로 동작하고, 토큰만
-          바꿔 6가지 테마로 전환됩니다. shadcn/ui처럼 소스를 복사해 쓰는
-          방식도 지원해요.
-        </p>
+        <p className="docs-lead">{t.heroLead}</p>
         <div className="docs-row">
           <Link to="/docs/installation">
-            <Button size="lg">시작하기</Button>
+            <Button size="lg">{t.getStarted}</Button>
           </Link>
           <Link to="/components">
             <Button size="lg" variant="secondary">
-              컴포넌트 둘러보기
+              {t.browseComponents}
             </Button>
           </Link>
         </div>
@@ -215,31 +253,31 @@ function HomePage() {
 
       <section className="docs-home-section">
         <div className="docs-stats">
-          <Statistic label="컴포넌트" value={COMPONENTS.length} suffix="종" />
-          <Statistic label="내장 테마" value={6} suffix="종" />
-          <Statistic label="런타임 의존성" value={0} />
-          <Statistic label="테스트" value={20} suffix="개" delta="전부 통과" deltaTone="positive" />
+          <Statistic label={t.statComponents} value={COMPONENTS.length} suffix={t.unitKinds} />
+          <Statistic label={t.statThemes} value={6} suffix={t.unitKinds} />
+          <Statistic label={t.statDeps} value={0} />
+          <Statistic label={t.statTests} value={20} suffix={t.unitCount} delta={t.testsPass} deltaTone="positive" />
         </div>
       </section>
 
       <section className="docs-home-section">
         <div className="docs-feature-grid">
           <Link to="/themes" className="docs-component-card">
-            <span className="docs-component-name">테마 6종</span>
+            <span className="docs-component-name">{t.cardThemes}</span>
             <span className="docs-component-desc">
-              data-theme 하나로 전환되는 토큰 테마를 둘러보세요.
+              {t.cardThemesDesc}
             </span>
           </Link>
           <Link to="/components" className="docs-component-card">
-            <span className="docs-component-name">컴포넌트 {COMPONENTS.length}종</span>
+            <span className="docs-component-name">{t.cardComponents(COMPONENTS.length)}</span>
             <span className="docs-component-desc">
-              폼, 데이터 표시, 오버레이까지 카테고리별로 정리했어요.
+              {t.cardComponentsDesc}
             </span>
           </Link>
           <Link to="/docs/installation" className="docs-component-card">
-            <span className="docs-component-name">설치 가이드</span>
+            <span className="docs-component-name">{t.cardInstall}</span>
             <span className="docs-component-desc">
-              npm 설치부터 SSR 테마 설정, 복사해 쓰기까지.
+              {t.cardInstallDesc}
             </span>
           </Link>
         </div>
@@ -273,16 +311,17 @@ function ThemeGrid() {
 }
 
 function ComponentGrid() {
+  const { lang } = useLang();
   return (
     <>
       {CATEGORIES.map((category) => (
         <div key={category} className="docs-category">
-          <h3 className="docs-category-title">{category}</h3>
+          <h3 className="docs-category-title">{categoryLabel(category, lang)}</h3>
           <div className="docs-component-grid">
             {COMPONENTS.filter((c) => c.category === category).map((c) => (
               <Link key={c.slug} to={`/components/${c.slug}`} className="docs-component-card">
                 <span className="docs-component-name">{c.name}</span>
-                <span className="docs-component-desc">{c.description}</span>
+                <span className="docs-component-desc">{lang === 'en' ? c.descriptionEn : c.description}</span>
               </Link>
             ))}
           </div>
@@ -293,41 +332,40 @@ function ComponentGrid() {
 }
 
 function IntroPage() {
+  const { t } = useLang();
   return (
     <article>
-      <h1 className="docs-page-title">소개</h1>
-      <p className="docs-lead">
-        rawkit은 브루탈리즘 디자인 시스템을 재사용 가능한 React 컴포넌트
-        라이브러리와 CSS 토큰 패키지로 구현한 디자인 시스템이에요.
-      </p>
+      <h1 className="docs-page-title">{t.introduction}</h1>
+      <p className="docs-lead">{t.introLead}</p>
       <ul className="docs-list">
-        <li><strong>의존성 0</strong> — react peer dependency만으로 동작해요.</li>
-        <li><strong>순수 CSS 토큰</strong> — Tailwind 없이 CSS 변수로 테마를 바꿔요.</li>
-        <li><strong>테마 6종</strong> — data-theme 속성 하나로 즉시 전환돼요.</li>
-        <li><strong>복사해 쓰기</strong> — shadcn/ui처럼 필요한 파일만 복사할 수 있어요.</li>
-        <li><strong>접근성 기본기</strong> — 포커스 트랩, aria 속성, 키보드 이동을 갖췄어요.</li>
+        {t.introItems.map(([title, body]) => (
+          <li key={title}>
+            <strong>{title}</strong> — {body}
+          </li>
+        ))}
       </ul>
-      <Alert tone="positive" title="이 가이드 자체가 rawkit으로 만들어졌어요">
-        상단 테마 스위처를 누르면 모든 페이지와 데모가 즉시 전환돼요.
+      <Alert tone="positive" title={t.introAlertTitle}>
+        {t.introAlertBody}
       </Alert>
     </article>
   );
 }
 
 function InstallationPage() {
+  const { lang, t } = useLang();
   return (
     <article>
-      <h1 className="docs-page-title">설치</h1>
-      <h2 className="docs-h2">패키지 설치</h2>
+      <h1 className="docs-page-title">{t.installation}</h1>
+      <h2 className="docs-h2">{t.installPackage}</h2>
       <Code>{'npm install rawkit'}</Code>
-      <h2 className="docs-h2">스타일 불러오기</h2>
+      <h2 className="docs-h2">{t.installStyles}</h2>
       <Code>{`// 앱 진입점에서 한 번 import
 import 'rawkit/styles.css';
 
 // 전역 스타일이 충돌하면 base.css를 빼고 분리 import
 import 'rawkit/tokens.css';
 import 'rawkit/components.css';`}</Code>
-      <h2 className="docs-h2">사용하기</h2>
+      <h2 className="docs-h2">{t.installUse}</h2>
       <Code>{`import { Button, ThemeProvider } from 'rawkit';
 
 export function App() {
@@ -337,7 +375,7 @@ export function App() {
     </ThemeProvider>
   );
 }`}</Code>
-      <h2 className="docs-h2">SSR 테마 깜빡임 방지</h2>
+      <h2 className="docs-h2">{t.installSsr}</h2>
       <p className="docs-text">
         Next.js 같은 SSR 환경에서는 <code>getThemeInitScript()</code>를{' '}
         <code>&lt;head&gt;</code>에 넣어 첫 페인트 전에 저장된 테마를
@@ -358,24 +396,18 @@ export default function RootLayout({ children }) {
     </html>
   );
 }`}</Code>
-      <h2 className="docs-h2">복사해 쓰기</h2>
-      <p className="docs-text">
-        패키지를 설치하지 않고 <code>src/styles/</code>,{' '}
-        <code>src/utils/</code>, 필요한 컴포넌트 파일만 프로젝트로 복사해
-        커스터마이징할 수도 있어요.
-      </p>
+      <h2 className="docs-h2">{t.installCopy}</h2>
+      <p className="docs-text">{t.installCopyText}</p>
     </article>
   );
 }
 
 function ThemesPage() {
+  const { t } = useLang();
   return (
     <article>
-      <h1 className="docs-page-title">테마</h1>
-      <p className="docs-lead">
-        <code>data-theme</code> 속성 하나로 전환됩니다. 특정 영역만 다른
-        테마로 중첩할 수도 있어요.
-      </p>
+      <h1 className="docs-page-title">{t.themes}</h1>
+      <p className="docs-lead">{t.themesLead}</p>
       <Code>{`<html data-theme="cobalt">\n\n<div data-theme="paper">\n  이 영역만 페이퍼 테마\n</div>`}</Code>
       <ThemeGrid />
     </article>
@@ -383,19 +415,18 @@ function ThemesPage() {
 }
 
 function ComponentsPage() {
+  const { t } = useLang();
   return (
     <article>
-      <h1 className="docs-page-title">컴포넌트</h1>
-      <p className="docs-lead">
-        총 {COMPONENTS.length}종. 각 컴포넌트 페이지에서 라이브 데모와 코드,
-        props를 확인할 수 있어요.
-      </p>
+      <h1 className="docs-page-title">{t.components}</h1>
+      <p className="docs-lead">{t.componentsLead(COMPONENTS.length)}</p>
       <ComponentGrid />
     </article>
   );
 }
 
 function ComponentPage() {
+  const { lang, t } = useLang();
   const { slug } = useParams();
   const entry = findComponent(slug);
   if (!entry) return <Navigate to="/components" replace />;
@@ -414,20 +445,20 @@ function ComponentPage() {
   return (
     <div className="docs-component-layout">
       <article className="docs-component-article">
-        <p className="docs-eyebrow">{entry.category}</p>
+        <p className="docs-eyebrow">{categoryLabel(entry.category, lang)}</p>
         <h1 className="docs-page-title">{entry.name}</h1>
-        <p className="docs-lead">{entry.description}</p>
+        <p className="docs-lead">{lang === 'en' ? entry.descriptionEn : entry.description}</p>
 
         <div className="docs-preview" id="preview">
           <Demo />
         </div>
 
-        <h2 className="docs-h2" id="usage">사용법</h2>
-        <p className="docs-text">컴포넌트를 import해서 사용하세요.</p>
+        <h2 className="docs-h2" id="usage">{t.usage}</h2>
+        <p className="docs-text">{t.usageText}</p>
         <Code>{`import { ${importName} } from 'rawkit';`}</Code>
         <Code>{entry.code}</Code>
 
-        <h2 className="docs-h2" id="api-reference">API 레퍼런스</h2>
+        <h2 className="docs-h2" id="api-reference">{t.apiReference}</h2>
         <h3 className="docs-h3">{entry.name} Props</h3>
         <div className="docs-api">
           {entry.props.map((prop) => (
@@ -439,15 +470,15 @@ function ComponentPage() {
               </summary>
               <div className="docs-api-body">
                 <p>
-                  <span className="docs-api-label">설명</span>
-                  {prop.description ?? '기본 HTML 속성과 함께 전달돼요.'}
+                  <span className="docs-api-label">{t.description}</span>
+                  {prop.description ?? t.propFallback}
                 </p>
                 <p>
-                  <span className="docs-api-label">타입</span>
+                  <span className="docs-api-label">{t.type}</span>
                   <code>{prop.type}</code>
                 </p>
                 <p>
-                  <span className="docs-api-label">기본값</span>
+                  <span className="docs-api-label">{t.defaultValue}</span>
                   <code>{prop.defaultValue ?? '—'}</code>
                 </p>
               </div>
@@ -455,21 +486,21 @@ function ComponentPage() {
           ))}
         </div>
         <p className="docs-text">
-          그 외 기본 HTML 속성은 루트 요소로 그대로 전달돼요. 전체 타입은{' '}
-          <code>{entry.name}Props</code>를 참고하세요.
+          {t.propsNote} 
+          <code>{entry.name}Props</code>{t.propsNoteSuffix}
         </p>
 
         {classes.length > 0 && (
           <>
-            <h3 className="docs-h3">CSS 클래스</h3>
+            <h3 className="docs-h3">{t.cssClasses}</h3>
             <p className="docs-text">
-              스타일을 덮어쓸 때 사용할 수 있는 클래스예요.
+              {t.cssClassesText}
             </p>
             <div className="docs-props-wrap">
               <table className="docs-props">
                 <thead>
                   <tr>
-                    <th>클래스</th>
+                    <th>{t.classColumn}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -487,10 +518,10 @@ function ComponentPage() {
         )}
       </article>
       <aside className="docs-toc" aria-label="이 페이지 목차">
-        <p className="docs-sidebar-heading">이 페이지</p>
-        <a href="#preview" className="docs-toc-link">미리보기</a>
-        <a href="#usage" className="docs-toc-link">사용법</a>
-        <a href="#api-reference" className="docs-toc-link">API 레퍼런스</a>
+        <p className="docs-sidebar-heading">{t.onThisPage}</p>
+        <a href="#preview" className="docs-toc-link">{t.preview}</a>
+        <a href="#usage" className="docs-toc-link">{t.usage}</a>
+        <a href="#api-reference" className="docs-toc-link">{t.apiReference}</a>
       </aside>
     </div>
   );
