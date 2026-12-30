@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   Link,
   NavLink,
@@ -59,12 +59,27 @@ function ThemeSwitcher() {
 }
 
 function Layout({ children }: { children: ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
   return (
     <div className="docs-shell">
       <header className="docs-topbar">
         <Link to="/" className="docs-logo">
           rawkit<span className="docs-logo-dot">.</span>
         </Link>
+        <button
+          type="button"
+          className="docs-menu-btn"
+          aria-expanded={menuOpen}
+          aria-label="메뉴 열기/닫기"
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          {menuOpen ? '✕' : '☰'}
+        </button>
+        <div className={`docs-topbar-menu${menuOpen ? ' docs-topbar-menu--open' : ''}`}>
         <nav className="docs-topnav" aria-label="주요 메뉴">
           <NavLink to="/docs" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
             문서
@@ -87,6 +102,7 @@ function Layout({ children }: { children: ReactNode }) {
         <div className="docs-topbar-theme">
           <ThemeSwitcher />
         </div>
+        </div>
       </header>
       {children}
       <footer className="docs-footer">
@@ -103,9 +119,22 @@ function Layout({ children }: { children: ReactNode }) {
 }
 
 function Sidebar() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
   return (
     <aside className="docs-sidebar">
-      <nav aria-label="문서 목차">
+      <button
+        type="button"
+        className="docs-sidebar-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        목차 {open ? '▴' : '▾'}
+      </button>
+      <nav aria-label="문서 목차" className={open ? 'docs-sidebar-nav docs-sidebar-nav--open' : 'docs-sidebar-nav'}>
         <p className="docs-sidebar-heading">시작하기</p>
         <NavLink to="/docs" end className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
           소개
@@ -193,18 +222,26 @@ function HomePage() {
       </section>
 
       <section className="docs-home-section">
-        <h2 className="docs-section-title">테마</h2>
-        <p className="docs-section-desc">
-          상단 스위처로 이 페이지 전체 테마를 바꿔보세요. 각 카드에는 해당
-          테마가 중첩 적용돼 있어요.
-        </p>
-        <ThemeGrid />
-      </section>
-
-      <section className="docs-home-section">
-        <h2 className="docs-section-title">컴포넌트</h2>
-        <p className="docs-section-desc">카테고리별로 골라보세요.</p>
-        <ComponentGrid />
+        <div className="docs-feature-grid">
+          <Link to="/themes" className="docs-component-card">
+            <span className="docs-component-name">테마 6종</span>
+            <span className="docs-component-desc">
+              data-theme 하나로 전환되는 토큰 테마를 둘러보세요.
+            </span>
+          </Link>
+          <Link to="/components" className="docs-component-card">
+            <span className="docs-component-name">컴포넌트 {COMPONENTS.length}종</span>
+            <span className="docs-component-desc">
+              폼, 데이터 표시, 오버레이까지 카테고리별로 정리했어요.
+            </span>
+          </Link>
+          <Link to="/docs/installation" className="docs-component-card">
+            <span className="docs-component-name">설치 가이드</span>
+            <span className="docs-component-desc">
+              npm 설치부터 SSR 테마 설정, 복사해 쓰기까지.
+            </span>
+          </Link>
+        </div>
       </section>
     </main>
   );
