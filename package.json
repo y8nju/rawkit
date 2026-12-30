@@ -25,7 +25,8 @@
     },
     "./styles.css": "./dist/styles/index.css",
     "./tokens.css": "./dist/styles/tokens.css",
-    "./components.css": "./dist/styles/components.css"
+    "./components.css": "./dist/styles/components.css",
+    "./base.css": "./dist/styles/base.css"
   },
   "files": [
     "dist",
@@ -37,7 +38,8 @@
     "build:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
     "build": "npm run clean && tsc -p tsconfig.json && npm run build:css",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "test": "vitest run"
   },
   "keywords": [
     "brutalism",
@@ -53,9 +55,15 @@
     "react-dom": ">=18.0.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.7.3"
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
   },
   "peerDependenciesMeta": {
     "react-dom": {

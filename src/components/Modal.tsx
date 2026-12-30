@@ -1,11 +1,21 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn.js';
 import { useDialogA11y } from '../utils/useDialogA11y.js';
 
 export type ModalSize = 'sm' | 'md' | 'lg';
+
+const ModalDepthContext = createContext(0);
 
 export interface ModalProps {
   open: boolean;
@@ -43,16 +53,19 @@ export function Modal({
 }: ModalProps) {
   const titleId = useId();
   const descriptionId = useId();
+  // The overlay is portaled to <body> so transformed/overflow ancestors
+  // cannot break its fixed positioning. A hidden marker records the
+  // nearest ancestor data-theme so nested themes survive the portal, and
+  // anchors nesting detection for stacked modals.
+  const markerRef = useRef<HTMLSpanElement | null>(null);
+  const depth = useContext(ModalDepthContext);
   const dialogRef = useDialogA11y({
     isOpen: open,
     canClose: !disableClose,
     closeOnEscape,
     onClose,
+    depth,
   });
-  // The overlay is portaled to <body> so transformed/overflow ancestors
-  // cannot break its fixed positioning. A hidden marker records the
-  // nearest ancestor data-theme so nested themes survive the portal.
-  const markerRef = useRef<HTMLSpanElement | null>(null);
   const [ancestorTheme, setAncestorTheme] = useState<string | null>(null);
 
   useEffect(() => {
@@ -136,9 +149,9 @@ export function Modal({
   );
 
   return (
-    <>
+    <ModalDepthContext.Provider value={depth + 1}>
       <span ref={markerRef} hidden aria-hidden="true" />
       {createPortal(overlay, document.body)}
-    </>
+    </ModalDepthContext.Provider>
   );
 }

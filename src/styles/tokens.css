@@ -210,21 +210,6 @@
     sans-serif;
 }
 
-:where(body) {
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease;
-}
-
-:where(h1, h2, h3, h4, h5, h6),
-.font-title {
-  font-family: var(--font-title);
-}
-
 .font-num {
   font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
@@ -281,32 +266,3 @@
   cursor: not-allowed;
 }
 
-/* Custom crisp scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--surface-muted);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--line);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .brutal-btn:hover:not(:disabled),
-  .brutal-btn:active:not(:disabled) {
-    transform: none !important;
-  }
-}

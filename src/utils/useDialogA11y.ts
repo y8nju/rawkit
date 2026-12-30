@@ -23,8 +23,22 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
 }
 
 // Stack of currently open dialogs. Only the topmost dialog responds to
-// Escape / Tab trapping, so nested modals close one at a time.
-const dialogStack: object[] = [];
+// Escape / Tab trapping, so nested modals close one at a time. Child
+// effects run before parent effects and portals break DOM containment,
+// so nesting is tracked by logical depth (see the `depth` option);
+// ties go to the most recently opened dialog.
+interface DialogStackEntry {
+  depth: number;
+}
+const dialogStack: DialogStackEntry[] = [];
+
+function topmostDialog(): DialogStackEntry | undefined {
+  let top: DialogStackEntry | undefined;
+  for (const entry of dialogStack) {
+    if (!top || entry.depth >= top.depth) top = entry;
+  }
+  return top;
+}
 let scrollLockCount = 0;
 let savedBodyOverflow = '';
 
@@ -48,6 +62,8 @@ export interface UseDialogA11yOptions {
   canClose?: boolean;
   closeOnEscape?: boolean;
   onClose: () => void;
+  /** Logical nesting depth; deeper dialogs are treated as on top. */
+  depth?: number;
 }
 
 /**
@@ -59,6 +75,7 @@ export function useDialogA11y({
   canClose = true,
   closeOnEscape = true,
   onClose,
+  depth = 0,
 }: UseDialogA11yOptions) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -85,9 +102,9 @@ export function useDialogA11y({
         ? document.activeElement
         : null;
 
-    const stackEntry = {};
+    const stackEntry: DialogStackEntry = { depth };
     dialogStack.push(stackEntry);
-    const isTopmost = () => dialogStack[dialogStack.length - 1] === stackEntry;
+    const isTopmost = () => topmostDialog() === stackEntry;
     lockBodyScroll();
 
     const dialogEl = dialogRef.current;
@@ -147,7 +164,7 @@ export function useDialogA11y({
         previouslyFocused.focus();
       }
     };
-  }, [isOpen]);
+  }, [isOpen, depth]);
 
   return dialogRef;
 }

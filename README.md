@@ -31,7 +31,10 @@ import 'rawkit/styles.css';
 ```tsx
 import 'rawkit/tokens.css';      // 6개 테마 CSS 변수 + .brutal-card / .brutal-box / .brutal-btn
 import 'rawkit/components.css';  // 컴포넌트 스타일 (.rawkit-*)
+import 'rawkit/base.css';        // (선택) 전역 스타일: body 배경/폰트, 제목 폰트, 스크롤바, 모션 감소
 ```
+
+`styles.css`는 위 세 파일을 모두 포함합니다. 전역 스타일이 호스트 앱과 충돌하면 `base.css`를 빼고 `tokens.css` + `components.css`만 불러오세요.
 
 ---
 
@@ -272,6 +275,52 @@ export default function App() {
 
 ---
 
+## 컴포넌트 Props
+
+모든 컴포넌트는 기본 HTML 속성을 그대로 받습니다(아래 표는 rawkit 전용 prop만 정리).
+
+| 컴포넌트 | Prop | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- | --- |
+| `Button` | `variant` | `'primary' \| 'secondary' \| 'danger' \| 'ghost'` | `'primary'` | |
+| | `size` | `'sm' \| 'md' \| 'lg' \| 'icon'` | `'md'` | |
+| | `fullWidth` / `loading` | `boolean` | `false` | `loading` 시 비활성화 + 스피너 + `aria-busy` |
+| `Badge` | `variant` / `size` | `BadgeVariant` / `'sm' \| 'md'` | `'default'` / `'md'` | |
+| | `numeric` / `strikethrough` / `dot` | `boolean` | `false` | 숫자 정렬, 취소선, 점 표시 |
+| `Card` | `variant` | `'default' \| 'sm' \| 'box' \| 'muted'` | `'default'` | `CardHeader`/`CardTitle` 등 서브 컴포넌트 제공 |
+| | `padding` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | |
+| `Input` | `label` / `helperText` / `error` | `ReactNode` | | `error` 시 `aria-invalid` + `role="alert"` |
+| | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | |
+| | `numeric` | `boolean` | `false` | 통화/숫자 입력용 tabular-nums |
+| | `leftSlot` / `rightSlot` | `ReactNode` | | 입력칸 양쪽 슬롯 |
+| | `containerClassName` | `string` | | 바깥 래퍼 클래스 |
+| `Select` | `label` / `helperText` / `error` | `ReactNode` | | |
+| | `placeholder` | `string` | | |
+| | `options` | `(SelectOption \| SelectOptionGroup)[]` | | 또는 `<option>` 자식 직접 전달 |
+| | `size` / `containerClassName` | `'sm' \| 'md' \| 'lg'` / `string` | `'md'` | |
+| `Checkbox` | `label` / `description` | `ReactNode` | | |
+| | `size` / `indeterminate` | `'sm' \| 'md'` / `boolean` | `'md'` / `false` | |
+| `Switch` | `checked` / `defaultChecked` | `boolean` | | 제어/비제어 모두 지원 |
+| | `onCheckedChange` | `(checked: boolean) => void` | | |
+| | `label` / `description` / `size` | `ReactNode` / `ReactNode` / `'sm' \| 'md'` | | |
+| `Modal` | `open` / `onClose` | `boolean` / `() => void` | 필수 | `body`로 포털 렌더링, 중첩 모달 지원 |
+| | `title` / `eyebrow` / `description` / `footer` | `ReactNode` | | |
+| | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | |
+| | `showCloseButton` / `closeOnOverlayClick` / `closeOnEscape` | `boolean` | `true` | |
+| | `disableClose` | `boolean` | `false` | 저장 중 등 닫기 전면 비활성화 |
+| | `closeLabel` | `string` | `'닫기'` | 닫기 버튼 `aria-label` |
+| `Tabs` | `value` / `defaultValue` / `onValueChange` | `string` / `string` / `(value: string) => void` | | 화살표 키 이동 지원 |
+| | `variant` | `'segmented' \| 'underline'` | `'segmented'` | `TabsList`/`TabsTrigger`/`TabsContent`와 조합 |
+| `Table` | `framed` / `wrapperClassName` | `boolean` / `string` | `true` | `TableRow`/`TableHead`/`TableCell`/`TableEmpty` 제공 |
+| | 셀 `align` / `numeric` | `'left' \| 'center' \| 'right'` / `boolean` | | 숫자 열 정렬 |
+| `Skeleton` | `variant` | `'rect' \| 'text' \| 'circle'` | `'rect'` | |
+| | `width` / `height` / `lines` | CSS 값 / CSS 값 / `number` | | `lines` 지정 시 텍스트 줄 스택 |
+| `ToastProvider` | `position` | `ToastPosition` | `'bottom-center'` | |
+| | `defaultDuration` / `maxToasts` | `number` | `3200` / `4` | `useToast()`로 토스트 표시 |
+| `Toast` | `message` / `title` / `action` | `ReactNode` | `message` 필수 | |
+| | `tone` | `'default' \| 'neutral' \| 'positive' \| 'warning' \| 'error'` | `'default'` | |
+
+---
+
 ## shadcn/ui 방식 복사해 쓰기
 
 패키지를 설치하지 않고 필요한 파일만 프로젝트로 복사해 커스터마이징할 수 있습니다.
@@ -289,8 +338,9 @@ src/
 ├── index.ts                 # 전체 패키지 진입점
 ├── styles/
 │   ├── tokens.css           # 6개 테마 CSS 변수 + .brutal-* 유틸리티
+│   ├── base.css             # (선택) 전역 스타일: body/제목 폰트/스크롤바/모션 감소
 │   ├── components.css       # 컴포넌트 스타일 (100% 테마 토큰 기반)
-│   └── index.css            # tokens.css + components.css 통합 진입점
+│   └── index.css            # tokens.css + base.css + components.css 통합 진입점
 ├── theme/
 │   ├── themes.ts            # ThemeId, THEMES, getThemeMeta, applyTheme 등 (순수 TS)
 │   ├── ThemeProvider.tsx    # React ThemeProvider / useTheme
@@ -316,9 +366,10 @@ src/
 
 ---
 
-## 빌드 & 타입 검사
+## 빌드 & 타입 검사 & 테스트
 
 ```bash
 npm run typecheck
 npm run build
+npm test
 ```
