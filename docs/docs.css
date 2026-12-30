@@ -988,3 +988,9 @@
     margin-left: 0;
   }
 }
+
+.docs-theme-swatch--menu {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}

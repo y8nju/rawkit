@@ -61,6 +61,17 @@ function ThemeSwitcher() {
       }
       items={THEMES.map((item) => ({
         key: item.id,
+        icon: (
+          <span
+            className="docs-theme-swatch docs-theme-swatch--menu"
+            style={{
+              backgroundColor: item.preview.paper,
+              borderColor: item.preview.line,
+            }}
+          >
+            <span style={{ backgroundColor: item.preview.accent }} />
+          </span>
+        ),
         label: `${item.id === theme ? '✓ ' : ''}${item.name} (${item.tag})`,
         onSelect: () => setTheme(item.id),
       }))}
