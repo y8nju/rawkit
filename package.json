@@ -1,0 +1,58 @@
+{
+  "name": "fixb-ui",
+  "version": "0.1.0",
+  "description": "FIXB brutalist design system and zero-dependency React UI component library with 6 switchable CSS-token themes.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./tokens.css": "./dist/styles/tokens.css",
+    "./components.css": "./dist/styles/components.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
+    "build": "npm run clean && tsc -p tsconfig.json && npm run build:css",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "fixb",
+    "brutalism",
+    "neobrutalism",
+    "design-system",
+    "ui",
+    "react",
+    "css-variables",
+    "themes"
+  ],
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.3"
+  }
+}
