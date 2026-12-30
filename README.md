@@ -318,6 +318,28 @@ export default function App() {
 | | `defaultDuration` / `maxToasts` | `number` | `3200` / `4` | `useToast()`로 토스트 표시 |
 | `Toast` | `message` / `title` / `action` | `ReactNode` | `message` 필수 | |
 | | `tone` | `'default' \| 'neutral' \| 'positive' \| 'warning' \| 'error'` | `'default'` | |
+| `Textarea` | `label` / `helperText` / `error` | `ReactNode` | | `Input`과 동일한 필드 패턴 |
+| | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | |
+| `RadioGroup` | `options` | `RadioOption[]` | 필수 | `{ value, label, description?, disabled? }` |
+| | `value` / `defaultValue` / `onValueChange` | `string` / `string` / `(value: string) => void` | | |
+| | `label` / `orientation` / `size` | `ReactNode` / `'vertical' \| 'horizontal'` / `'sm' \| 'md'` | | |
+| `Avatar` | `src` / `alt` / `fallback` | `string` | | 이미지 실패 시 `fallback`(이니셜) 표시 |
+| | `size` / `shape` | `'sm' \| 'md' \| 'lg' \| 'xl'` / `'square' \| 'circle'` | `'md'` / `'square'` | |
+| `Progress` | `value` / `max` | `number` | 필수 / `100` | 범위 밖 값은 자동 보정 |
+| | `tone` / `size` | `'accent' \| 'positive' \| 'negative'` / `'sm' \| 'md' \| 'lg'` | `'accent'` / `'md'` | |
+| | `label` / `showValue` | `ReactNode` / `boolean` | | 퍼센트 표시 |
+| `Alert` | `tone` | `'default' \| 'positive' \| 'warning' \| 'error'` | `'default'` | `error`는 `role="alert"` |
+| | `title` / `onClose` | `ReactNode` / `() => void` | | |
+| `Separator` | `orientation` / `label` | `'horizontal' \| 'vertical'` / `ReactNode` | `'horizontal'` | 라벨 있는 구분선 지원 |
+| `Accordion` | `items` | `AccordionItem[]` | 필수 | `{ value, title, content, disabled? }` |
+| | `type` | `'single' \| 'multiple'` | `'single'` | |
+| | `value` / `defaultValue` / `onValueChange` | `string[]` | | 열린 항목 값 배열 |
+| `Tooltip` | `content` / `children` | `ReactNode` / `ReactElement` | 필수 | 호버/포커스 시 표시, Esc로 닫기 |
+| | `side` / `delay` | `'top' \| 'bottom' \| 'left' \| 'right'` / `number` | `'top'` / `300` | |
+| `Pagination` | `page` / `totalPages` / `onPageChange` | `number` / `number` / `(page: number) => void` | 필수 | 말줄임 자동 처리 |
+| | `siblingCount` | `number` | `1` | 현재 페이지 양쪽 표시 개수 |
+| `Breadcrumb` | `items` | `BreadcrumbItem[]` | 필수 | `{ label, href? }`, 마지막 항목이 현재 페이지 |
+| | `separator` | `ReactNode` | `'/'` | |
 
 ---
 
@@ -349,18 +371,12 @@ src/
 │   ├── cn.ts                # className 병합 유틸
 │   └── useDialogA11y.ts     # 포커스 트랩 / Esc 닫기 / 포커스 복원 훅
 └── components/
-    ├── Badge.tsx
-    ├── Button.tsx
-    ├── Card.tsx
-    ├── Checkbox.tsx
-    ├── Input.tsx
-    ├── Modal.tsx
-    ├── Select.tsx
-    ├── Skeleton.tsx
-    ├── Switch.tsx
-    ├── Table.tsx
-    ├── Tabs.tsx
-    ├── Toast.tsx
+    ├── Accordion.tsx / Alert.tsx / Avatar.tsx / Badge.tsx
+    ├── Breadcrumb.tsx / Button.tsx / Card.tsx / Checkbox.tsx
+    ├── Input.tsx / Modal.tsx / Pagination.tsx / Progress.tsx
+    ├── RadioGroup.tsx / Select.tsx / Separator.tsx / Skeleton.tsx
+    ├── Switch.tsx / Table.tsx / Tabs.tsx / Textarea.tsx
+    ├── Toast.tsx / Tooltip.tsx
     └── index.ts
 ```
 
