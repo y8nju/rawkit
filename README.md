@@ -1,4 +1,4 @@
-# fixb-ui
+# rawkit
 
 FIXB 브루탈리즘 디자인 시스템을 재사용 가능한 React 컴포넌트 라이브러리 및 CSS 토큰 패키지로 구현한 디자인 시스템입니다.
 
@@ -13,7 +13,7 @@ FIXB 브루탈리즘 디자인 시스템을 재사용 가능한 React 컴포넌�
 ## 설치
 
 ```bash
-npm install fixb-ui
+npm install rawkit
 ```
 
 > `react >= 18`이 프로젝트에 설치되어 있어야 합니다.
@@ -23,14 +23,14 @@ npm install fixb-ui
 앱 진입점(예: `main.tsx`, `app/layout.tsx`)에서 전체 스타일시트를 한 번 import 합니다.
 
 ```tsx
-import 'fixb-ui/styles.css';
+import 'rawkit/styles.css';
 ```
 
 토큰과 컴포넌트 스타일을 분리해 불러올 수도 있습니다.
 
 ```tsx
-import 'fixb-ui/tokens.css';      // 6개 테마 CSS 변수 + .brutal-card / .brutal-box / .brutal-btn
-import 'fixb-ui/components.css';  // 컴포넌트 스타일 (.fixb-*)
+import 'rawkit/tokens.css';      // 6개 테마 CSS 변수 + .brutal-card / .brutal-box / .brutal-btn
+import 'rawkit/components.css';  // 컴포넌트 스타일 (.fixb-*)
 ```
 
 ---
@@ -56,8 +56,8 @@ import 'fixb-ui/components.css';  // 컴포넌트 스타일 (.fixb-*)
 ### 2. `ThemeProvider` / `useTheme` 사용 (React 상태 + localStorage 저장)
 
 ```tsx
-import { ThemeProvider, useTheme, THEMES, Button } from 'fixb-ui';
-import 'fixb-ui/styles.css';
+import { ThemeProvider, useTheme, THEMES, Button } from 'rawkit';
+import 'rawkit/styles.css';
 
 function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
@@ -90,7 +90,7 @@ export function App() {
 ### 3. 명령형 헬퍼 사용
 
 ```ts
-import { applyTheme, getThemeMeta, isValidThemeId, THEME_IDS } from 'fixb-ui/theme';
+import { applyTheme, getThemeMeta, isValidThemeId, THEME_IDS } from 'rawkit/theme';
 
 applyTheme('paper'); // document.documentElement에 data-theme="paper" 설정
 ```
@@ -139,8 +139,8 @@ import {
   TabsTrigger,
   ToastProvider,
   useToast,
-} from 'fixb-ui';
-import 'fixb-ui/styles.css';
+} from 'rawkit';
+import 'rawkit/styles.css';
 
 function Demo() {
   const [open, setOpen] = useState(false);
