@@ -19,6 +19,7 @@ import {
   useTheme,
 } from '../src/index.js';
 import { CATEGORIES, COMPONENTS, findComponent } from './registry.js';
+import { CSS_CLASSES } from './classes.js';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -399,45 +400,99 @@ function ComponentPage() {
   const entry = findComponent(slug);
   if (!entry) return <Navigate to="/components" replace />;
   const Demo = entry.demo;
+  const importName =
+    entry.slug === 'toast'
+      ? 'ToastProvider, useToast'
+      : entry.slug === 'card'
+        ? 'Card, CardHeader, CardTitle, CardContent'
+        : entry.slug === 'table'
+          ? 'Table, TableHeader, TableBody, TableRow, TableHead, TableCell'
+          : entry.slug === 'tabs'
+            ? 'Tabs, TabsList, TabsTrigger, TabsContent'
+            : entry.name;
+  const classes = CSS_CLASSES[entry.slug] ?? [];
   return (
-    <article>
-      <p className="docs-eyebrow">{entry.category}</p>
-      <h1 className="docs-page-title">{entry.name}</h1>
-      <p className="docs-lead">{entry.description}</p>
-      <h2 className="docs-h2">미리보기</h2>
-      <div className="docs-preview">
-        <Demo />
-      </div>
-      <h2 className="docs-h2">코드</h2>
-      <Code>{entry.code}</Code>
-      <h2 className="docs-h2">Props</h2>
-      <div className="docs-props-wrap">
-        <table className="docs-props">
-          <thead>
-            <tr>
-              <th>Prop</th>
-              <th>타입</th>
-              <th>기본값</th>
-              <th>설명</th>
-            </tr>
-          </thead>
-          <tbody>
-            {entry.props.map((prop) => (
-              <tr key={prop.name}>
-                <td><code>{prop.name}</code></td>
-                <td><code>{prop.type}</code></td>
-                <td>{prop.defaultValue ? <code>{prop.defaultValue}</code> : '—'}</td>
-                <td>{prop.description ?? ''}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="docs-text">
-        기본 HTML 속성은 그대로 전달돼요. 전체 타입은 레포의{' '}
-        <code>{entry.name}Props</code>를 참고하세요.
-      </p>
-    </article>
+    <div className="docs-component-layout">
+      <article className="docs-component-article">
+        <p className="docs-eyebrow">{entry.category}</p>
+        <h1 className="docs-page-title">{entry.name}</h1>
+        <p className="docs-lead">{entry.description}</p>
+
+        <div className="docs-preview" id="preview">
+          <Demo />
+        </div>
+
+        <h2 className="docs-h2" id="usage">사용법</h2>
+        <p className="docs-text">컴포넌트를 import해서 사용하세요.</p>
+        <Code>{`import { ${importName} } from 'rawkit';`}</Code>
+        <Code>{entry.code}</Code>
+
+        <h2 className="docs-h2" id="api-reference">API 레퍼런스</h2>
+        <h3 className="docs-h3">{entry.name} Props</h3>
+        <div className="docs-api">
+          {entry.props.map((prop) => (
+            <details key={prop.name} className="docs-api-row">
+              <summary>
+                <code className="docs-api-name">{prop.name}</code>
+                <code className="docs-api-type">{prop.type}</code>
+                <code className="docs-api-default">{prop.defaultValue ?? '—'}</code>
+              </summary>
+              <div className="docs-api-body">
+                <p>
+                  <span className="docs-api-label">설명</span>
+                  {prop.description ?? '기본 HTML 속성과 함께 전달돼요.'}
+                </p>
+                <p>
+                  <span className="docs-api-label">타입</span>
+                  <code>{prop.type}</code>
+                </p>
+                <p>
+                  <span className="docs-api-label">기본값</span>
+                  <code>{prop.defaultValue ?? '—'}</code>
+                </p>
+              </div>
+            </details>
+          ))}
+        </div>
+        <p className="docs-text">
+          그 외 기본 HTML 속성은 루트 요소로 그대로 전달돼요. 전체 타입은{' '}
+          <code>{entry.name}Props</code>를 참고하세요.
+        </p>
+
+        {classes.length > 0 && (
+          <>
+            <h3 className="docs-h3">CSS 클래스</h3>
+            <p className="docs-text">
+              스타일을 덮어쓸 때 사용할 수 있는 클래스예요.
+            </p>
+            <div className="docs-props-wrap">
+              <table className="docs-props">
+                <thead>
+                  <tr>
+                    <th>클래스</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {classes.map((cls) => (
+                    <tr key={cls}>
+                      <td>
+                        <code>.{cls}</code>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </article>
+      <aside className="docs-toc" aria-label="이 페이지 목차">
+        <p className="docs-sidebar-heading">이 페이지</p>
+        <a href="#preview" className="docs-toc-link">미리보기</a>
+        <a href="#usage" className="docs-toc-link">사용법</a>
+        <a href="#api-reference" className="docs-toc-link">API 레퍼런스</a>
+      </aside>
+    </div>
   );
 }
 
