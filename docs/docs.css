@@ -914,3 +914,38 @@
   transform: translate(1px, 1px);
   box-shadow: none;
 }
+
+.docs-github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.docs-github-link:hover {
+  background-color: var(--surface-muted);
+}
+
+.docs-theme-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  background: var(--surface);
+  border: var(--border-w-sm) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.docs-theme-dropdown .docs-theme-swatch {
+  width: 1rem;
+  height: 1rem;
+}
