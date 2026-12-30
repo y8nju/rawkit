@@ -119,6 +119,24 @@ describe('form components', () => {
     expect(onRate).toHaveBeenCalledWith(4);
   });
 
+  it('Segmented joined variant adds the joined class', () => {
+    render(
+      <Segmented
+        variant="joined"
+        options={[
+          { value: 'table', label: '테이블' },
+          { value: 'calendar', label: '캘린더' },
+        ]}
+      />
+    );
+    expect(screen.getByRole('radiogroup').className).toContain(
+      'rawkit-segmented--joined'
+    );
+    expect(
+      screen.getByRole('radio', { name: '테이블' }).getAttribute('aria-checked')
+    ).toBe('true');
+  });
+
   it('Steps marks complete and current', () => {
     render(
       <Steps

@@ -15,6 +15,8 @@ export interface SegmentedProps {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   size?: 'sm' | 'md' | 'lg';
+  /** inset: 트랙 안에 떠 있는 선택 칩(기본). joined: 테두리를 공유하며 붙은 버튼 그룹, 선택 항목은 반전 표시 */
+  variant?: 'inset' | 'joined';
   block?: boolean;
   className?: string;
 }
@@ -25,6 +27,7 @@ export function Segmented({
   defaultValue,
   onValueChange,
   size = 'md',
+  variant = 'inset',
   block = false,
   className,
 }: SegmentedProps) {
@@ -38,6 +41,7 @@ export function Segmented({
       className={cn(
         'rawkit-segmented',
         `rawkit-segmented--${size}`,
+        variant === 'joined' && 'rawkit-segmented--joined',
         block && 'rawkit-segmented--block',
         className
       )}

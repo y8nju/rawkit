@@ -2276,6 +2276,50 @@ a.rawkit-breadcrumb-link:hover {
   color: var(--ink);
 }
 
+/* joined: 트랙/간격 없이 테두리를 공유하는 버튼 그룹 */
+.rawkit-segmented--joined {
+  gap: 0;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.rawkit-segmented--joined .rawkit-segmented-item {
+  background-color: var(--surface);
+  border-color: var(--line);
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.rawkit-segmented--joined .rawkit-segmented-item + .rawkit-segmented-item {
+  margin-left: calc(var(--border-w-sm) * -1);
+}
+
+.rawkit-segmented--joined .rawkit-segmented-item:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.rawkit-segmented--joined .rawkit-segmented-item:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.rawkit-segmented--joined .rawkit-segmented-item:only-child {
+  border-radius: var(--radius);
+}
+
+.rawkit-segmented--joined .rawkit-segmented-item:hover:not(:disabled):not(.rawkit-segmented-item--active) {
+  background-color: var(--surface-muted);
+}
+
+.rawkit-segmented--joined .rawkit-segmented-item--active {
+  position: relative;
+  z-index: 1;
+  background-color: var(--ink);
+  box-shadow: none;
+  color: var(--paper);
+}
+
 /* -------------------------------------------------------------------------- */
 /* Calendar / DatePicker                                                      */
 /* -------------------------------------------------------------------------- */

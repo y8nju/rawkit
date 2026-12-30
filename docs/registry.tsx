@@ -487,19 +487,31 @@ export const COMPONENTS: ComponentEntry[] = [
     description: '기간 전환 같은 단일 선택 세그먼트 컨트롤이에요.',
     descriptionEn: 'Segmented control for single selection like period switching.',
     demo: (lang) => (
-      <Segmented
-        options={[
-          { value: 'day', label: L(lang,'일간','Daily') },
-          { value: 'week', label: L(lang,'주간','Weekly') },
-          { value: 'month', label: L(lang,'월간','Monthly') },
-        ]}
-      />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', alignItems: 'flex-start' }}>
+        <Segmented
+          options={[
+            { value: 'day', label: L(lang,'일간','Daily') },
+            { value: 'week', label: L(lang,'주간','Weekly') },
+            { value: 'month', label: L(lang,'월간','Monthly') },
+          ]}
+        />
+        <Segmented
+          variant="joined"
+          options={[
+            { value: 'day', label: L(lang,'일간','Daily') },
+            { value: 'week', label: L(lang,'주간','Weekly') },
+            { value: 'month', label: L(lang,'월간','Monthly') },
+          ]}
+        />
+      </div>
     ),
-    code: `<Segmented options={[{ value: 'day', label: '일간' }, ...]} />`,
+    code: `<Segmented options={[{ value: 'day', label: '일간' }, ...]} />
+<Segmented variant="joined" options={[...]} />`,
     props: [
       { name: 'options', type: 'SegmentedOption[]' },
       { name: 'value / defaultValue / onValueChange', type: 'string' },
       { name: 'size / block', type: "'sm' | 'md' | 'lg' / boolean" },
+      { name: 'variant', type: "'inset' | 'joined'" },
     ],
   },
   {

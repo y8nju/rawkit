@@ -370,6 +370,7 @@ export default function App() {
 | | `count` / `allowHalf` / `readOnly` | `number` / `boolean` / `boolean` | `5` | |
 | `Segmented` | `options` | `SegmentedOption[]` | 필수 | `{ value, label, disabled? }` |
 | | `value` / `defaultValue` / `onValueChange` | `string` | | `size`, `block` 지원 |
+| | `variant` | `'inset' \| 'joined'` | `'inset'` | `joined`는 간격 없이 테두리를 공유하고 선택 항목을 반전 표시 |
 | `Tag` | `tone` | `'default' \| 'accent' \| 'positive' \| 'negative' \| 'muted'` | `'default'` | |
 | | `closable` / `onClose` | `boolean` / `() => void` | | |
 | `Empty` | `title` / `description` / `icon` / `action` | `ReactNode` | | 빈 상태 표시 |
