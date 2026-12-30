@@ -1,3 +1,4 @@
+@layer components {
 /* -------------------------------------------------------------------------- */
 /* rawkit UI — Component Styles (100% Theme-Token Driven)                       */
 /* -------------------------------------------------------------------------- */
@@ -2811,4 +2812,6 @@ button.rawkit-steps-btn:focus-visible {
 
 .rawkit-avatar-group .rawkit-avatar {
   box-shadow: 0 0 0 2px var(--paper);
+}
+
 }

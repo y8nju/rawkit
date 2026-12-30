@@ -1,3 +1,4 @@
+@layer base {
 /* rawkit base styles (opt-in global styles).
    Import 'rawkit/base.css' — or 'rawkit/styles.css', which includes it —
    to apply page background/typography, heading fonts, the custom
@@ -47,4 +48,6 @@
   .brutal-btn:active:not(:disabled) {
     transform: none !important;
   }
+}
+
 }
