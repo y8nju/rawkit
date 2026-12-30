@@ -1,7 +1,7 @@
 {
   "name": "rawkit",
   "version": "0.1.0",
-  "description": "FIXB brutalist design system and zero-dependency React UI component library with 6 switchable CSS-token themes.",
+  "description": "Brutalist design system and zero-dependency React UI component library with 6 switchable CSS-token themes.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -36,10 +36,10 @@
     "clean": "rm -rf dist",
     "build:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
     "build": "npm run clean && tsc -p tsconfig.json && npm run build:css",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build"
   },
   "keywords": [
-    "fixb",
     "brutalism",
     "neobrutalism",
     "design-system",

@@ -1,5 +1,5 @@
 /* -------------------------------------------------------------------------- */
-/* FIXB UI — Design Tokens (6 Themes)                                         */
+/* rawkit UI — Design Tokens (6 Themes)                                         */
 /* Switch themes via data-theme="<theme-id>" on :root or any container.       */
 /* -------------------------------------------------------------------------- */
 
@@ -179,7 +179,7 @@
   --font-title:
     "Pretendard Variable",
     Pretendard,
-    var(--font-space-grotesk),
+    var(--font-space-grotesk, "Space Grotesk"),
     "Space Grotesk",
     "Apple SD Gothic Neo",
     "Noto Sans KR",
@@ -188,7 +188,7 @@
     "Malgun Gothic",
     sans-serif;
   --font-body:
-    var(--font-space-grotesk),
+    var(--font-space-grotesk, "Space Grotesk"),
     "Space Grotesk",
     "Pretendard Variable",
     Pretendard,
@@ -199,7 +199,7 @@
     "Malgun Gothic",
     sans-serif;
   --font-num:
-    var(--font-space-grotesk),
+    var(--font-space-grotesk, "Space Grotesk"),
     "Space Grotesk",
     "Pretendard Variable",
     Pretendard,
@@ -228,7 +228,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* FIXB Brutalist Primitives                                                  */
+/* rawkit Brutalist Primitives                                                  */
 /* -------------------------------------------------------------------------- */
 
 .brutal-card {

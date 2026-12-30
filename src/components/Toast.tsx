@@ -45,10 +45,10 @@ export function Toast({
       role={isUrgent ? 'alert' : 'status'}
       aria-live={isUrgent ? 'assertive' : 'polite'}
       aria-atomic="true"
-      className={cn('fixb-toast', `fixb-toast--${tone}`, className)}
+      className={cn('rawkit-toast', `rawkit-toast--${tone}`, className)}
     >
-      <div className="fixb-toast-content">
-        {title && <div className="fixb-toast-title">{title}</div>}
+      <div className="rawkit-toast-content">
+        {title && <div className="rawkit-toast-title">{title}</div>}
         <div>{message}</div>
       </div>
       {action}
@@ -56,7 +56,7 @@ export function Toast({
         <button
           type="button"
           onClick={onClose}
-          className="fixb-toast-close"
+          className="rawkit-toast-close"
           aria-label={closeLabel}
         >
           <svg
@@ -145,7 +145,7 @@ export function ToastProvider({
     (input: ToastOptions | string): string => {
       const options: ToastOptions =
         typeof input === 'string' ? { message: input } : input;
-      const id = `fixb-toast-${++seqRef.current}`;
+      const id = `rawkit-toast-${++seqRef.current}`;
       const duration = options.duration ?? defaultDuration;
 
       setToasts((prev) => {
@@ -185,8 +185,8 @@ export function ToastProvider({
       {toasts.length > 0 && (
         <div
           className={cn(
-            'fixb-toast-viewport',
-            `fixb-toast-viewport--${position}`
+            'rawkit-toast-viewport',
+            `rawkit-toast-viewport--${position}`
           )}
         >
           {toasts.map((item) => (

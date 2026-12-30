@@ -77,10 +77,10 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
             toggle();
           }
         }}
-        className={cn('fixb-switch', `fixb-switch--${size}`, className)}
+        className={cn('rawkit-switch', `rawkit-switch--${size}`, className)}
         {...rest}
       >
-        <span className="fixb-switch-thumb" aria-hidden="true" />
+        <span className="rawkit-switch-thumb" aria-hidden="true" />
       </button>
     );
 
@@ -91,20 +91,20 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
     return (
       <div
         className={cn(
-          'fixb-switch-field',
-          disabled && 'fixb-switch-field--disabled',
+          'rawkit-switch-field',
+          disabled && 'rawkit-switch-field--disabled',
           containerClassName
         )}
       >
         {switchButton}
-        <label htmlFor={switchId} className="fixb-switch-text">
+        <label htmlFor={switchId} className="rawkit-switch-text">
           {label && (
-            <span id={labelId} className="fixb-switch-label">
+            <span id={labelId} className="rawkit-switch-label">
               {label}
             </span>
           )}
           {description && (
-            <span id={descId} className="fixb-switch-description">
+            <span id={descId} className="rawkit-switch-description">
               {description}
             </span>
           )}

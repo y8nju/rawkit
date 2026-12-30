@@ -61,22 +61,22 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       <label
         htmlFor={inputId}
         className={cn(
-          'fixb-checkbox',
-          `fixb-checkbox--${size}`,
-          disabled && 'fixb-checkbox--disabled',
+          'rawkit-checkbox',
+          `rawkit-checkbox--${size}`,
+          disabled && 'rawkit-checkbox--disabled',
           containerClassName
         )}
       >
-        <span className="fixb-checkbox-control">
+        <span className="rawkit-checkbox-control">
           <input
             ref={setRef}
             id={inputId}
             type="checkbox"
             disabled={disabled}
-            className={cn('fixb-checkbox-input', className)}
+            className={cn('rawkit-checkbox-input', className)}
             {...rest}
           />
-          <span className="fixb-checkbox-box" aria-hidden="true">
+          <span className="rawkit-checkbox-box" aria-hidden="true">
             {indeterminate ? (
               <svg
                 width={iconSize}
@@ -106,10 +106,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           </span>
         </span>
         {(label || description) && (
-          <span className="fixb-checkbox-text">
-            {label && <span className="fixb-checkbox-label">{label}</span>}
+          <span className="rawkit-checkbox-text">
+            {label && <span className="rawkit-checkbox-label">{label}</span>}
             {description && (
-              <span className="fixb-checkbox-description">{description}</span>
+              <span className="rawkit-checkbox-description">{description}</span>
             )}
           </span>
         )}

@@ -10,7 +10,7 @@ export const THEME_IDS = [
 export type ThemeId = (typeof THEME_IDS)[number];
 
 export const DEFAULT_THEME: ThemeId = 'brutalist';
-export const THEME_STORAGE_KEY = 'fixb_theme_v1';
+export const THEME_STORAGE_KEY = 'rawkit_theme_v1';
 
 export interface ThemePreview {
   paper: string;
@@ -49,9 +49,9 @@ export interface ThemeMeta {
 export const THEMES: readonly ThemeMeta[] = [
   {
     id: 'brutalist',
-    name: 'FIXB 모노톤',
+    name: '브루탈리스트 모노톤',
     tag: 'DEFAULT',
-    description: 'FIXB 브랜드 컬러(#F4F4EE · #141414), 굵은 먹선, 하드 섀도우 기본 스타일',
+    description: '기본 브랜드 컬러(#F4F4EE · #141414), 굵은 먹선, 하드 섀도우 기본 스타일',
     colorScheme: 'light',
     metaThemeColor: '#141414',
     preview: {
@@ -79,7 +79,7 @@ export const THEMES: readonly ThemeMeta[] = [
     id: 'brutalist-muted',
     name: '브루탈리즘 · 뮤트 잉크',
     tag: 'MUTED',
-    description: 'FIXB 모노톤 골격에 차분한 인쇄 잉크 컬러 팔레트 조합',
+    description: '브루탈리스트 모노톤 골격에 차분한 인쇄 잉크 컬러 팔레트 조합',
     colorScheme: 'light',
     metaThemeColor: '#141414',
     preview: {
@@ -108,7 +108,7 @@ export const THEMES: readonly ThemeMeta[] = [
     id: 'brutalist-pastel',
     name: '브루탈리즘 · 파스텔',
     tag: 'PASTEL',
-    description: 'FIXB 모노톤 보더 위에 부드러운 파스텔 팔레트 조합',
+    description: '브루탈리스트 모노톤 보더 위에 부드러운 파스텔 팔레트 조합',
     colorScheme: 'light',
     metaThemeColor: '#141414',
     preview: {

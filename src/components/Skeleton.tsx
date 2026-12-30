@@ -22,13 +22,13 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
           ref={ref}
           aria-busy="true"
           aria-hidden="true"
-          className={cn('fixb-skeleton-stack', className)}
+          className={cn('rawkit-skeleton-stack', className)}
           {...rest}
         >
           {Array.from({ length: lines }, (_, index) => (
             <span
               key={index}
-              className="fixb-skeleton fixb-skeleton--text"
+              className="rawkit-skeleton rawkit-skeleton--text"
               style={{
                 width: index === lines - 1 ? '72%' : width ?? '100%',
                 height,
@@ -44,7 +44,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
         ref={ref}
         aria-busy="true"
         aria-hidden="true"
-        className={cn('fixb-skeleton', `fixb-skeleton--${variant}`, className)}
+        className={cn('rawkit-skeleton', `rawkit-skeleton--${variant}`, className)}
         style={{ width, height, ...style }}
         {...rest}
       />

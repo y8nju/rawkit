@@ -10,7 +10,7 @@ import { cn } from '../utils/cn.js';
 export type TableCellAlign = 'left' | 'center' | 'right';
 
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
-  /** Wraps the table with FIXB bordered surface card styling. Defaults to true. */
+  /** Wraps the table with rawkit bordered surface card styling. Defaults to true. */
   framed?: boolean;
   wrapperClassName?: string;
 }
@@ -22,12 +22,12 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
   return (
     <div
       className={cn(
-        'fixb-table-container',
-        framed && 'fixb-table-container--framed',
+        'rawkit-table-container',
+        framed && 'rawkit-table-container--framed',
         wrapperClassName
       )}
     >
-      <table ref={ref} className={cn('fixb-table', className)} {...rest} />
+      <table ref={ref} className={cn('rawkit-table', className)} {...rest} />
     </div>
   );
 });
@@ -39,7 +39,7 @@ export const TableHeader = forwardRef<
   return (
     <thead
       ref={ref}
-      className={cn('fixb-table-header', className)}
+      className={cn('rawkit-table-header', className)}
       {...rest}
     />
   );
@@ -50,7 +50,7 @@ export const TableBody = forwardRef<
   HTMLAttributes<HTMLTableSectionElement>
 >(function TableBody({ className, ...rest }, ref) {
   return (
-    <tbody ref={ref} className={cn('fixb-table-body', className)} {...rest} />
+    <tbody ref={ref} className={cn('rawkit-table-body', className)} {...rest} />
   );
 });
 
@@ -61,7 +61,7 @@ export const TableFooter = forwardRef<
   return (
     <tfoot
       ref={ref}
-      className={cn('fixb-table-footer', className)}
+      className={cn('rawkit-table-footer', className)}
       {...rest}
     />
   );
@@ -76,7 +76,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
     return (
       <tr
         ref={ref}
-        className={cn(muted && 'fixb-table-row--muted', className)}
+        className={cn(muted && 'rawkit-table-row--muted', className)}
         {...rest}
       />
     );
@@ -97,8 +97,8 @@ export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
       <th
         ref={ref}
         className={cn(
-          'fixb-table-head',
-          `fixb-align-${align}`,
+          'rawkit-table-head',
+          `rawkit-align-${align}`,
           numeric && 'font-num',
           className
         )}
@@ -122,8 +122,8 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
       <td
         ref={ref}
         className={cn(
-          'fixb-table-cell',
-          `fixb-align-${align}`,
+          'rawkit-table-cell',
+          `rawkit-align-${align}`,
           numeric && 'font-num',
           className
         )}
@@ -140,7 +140,7 @@ export const TableCaption = forwardRef<
   return (
     <caption
       ref={ref}
-      className={cn('fixb-table-caption', className)}
+      className={cn('rawkit-table-caption', className)}
       {...rest}
     />
   );
@@ -160,7 +160,7 @@ export function TableEmpty({
     <tr>
       <td
         colSpan={colSpan}
-        className={cn('fixb-table-empty', className)}
+        className={cn('rawkit-table-empty', className)}
         {...rest}
       >
         {children}

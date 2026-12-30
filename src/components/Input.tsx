@@ -51,9 +51,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const isInvalid = Boolean(error) || ariaInvalid === true || ariaInvalid === 'true';
 
   const inputNode = (
-    <div className="fixb-input-wrap">
+    <div className="rawkit-input-wrap">
       {leftSlot && (
-        <span className="fixb-input-slot fixb-input-slot--left" aria-hidden="true">
+        <span className="rawkit-input-slot rawkit-input-slot--left" aria-hidden="true">
           {leftSlot}
         </span>
       )}
@@ -63,18 +63,18 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         aria-invalid={isInvalid || undefined}
         aria-describedby={describedBy}
         className={cn(
-          'fixb-input',
-          `fixb-input--${size}`,
-          numeric && 'fixb-input--numeric',
-          isInvalid && 'fixb-input--invalid',
-          Boolean(leftSlot) && 'fixb-input--has-left',
-          Boolean(rightSlot) && 'fixb-input--has-right',
+          'rawkit-input',
+          `rawkit-input--${size}`,
+          numeric && 'rawkit-input--numeric',
+          isInvalid && 'rawkit-input--invalid',
+          Boolean(leftSlot) && 'rawkit-input--has-left',
+          Boolean(rightSlot) && 'rawkit-input--has-right',
           className
         )}
         {...rest}
       />
       {rightSlot && (
-        <span className="fixb-input-slot fixb-input-slot--right" aria-hidden="true">
+        <span className="rawkit-input-slot rawkit-input-slot--right" aria-hidden="true">
           {rightSlot}
         </span>
       )}
@@ -83,27 +83,27 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   if (!label && !helperText && !error) {
     return containerClassName ? (
-      <div className={cn('fixb-field', containerClassName)}>{inputNode}</div>
+      <div className={cn('rawkit-field', containerClassName)}>{inputNode}</div>
     ) : (
       inputNode
     );
   }
 
   return (
-    <div className={cn('fixb-field', containerClassName)}>
+    <div className={cn('rawkit-field', containerClassName)}>
       {label && (
-        <label htmlFor={inputId} className="fixb-field-label">
+        <label htmlFor={inputId} className="rawkit-field-label">
           {label}
         </label>
       )}
       {inputNode}
       {error && (
-        <p id={errorId} role="alert" className="fixb-field-error">
+        <p id={errorId} role="alert" className="rawkit-field-error">
           {error}
         </p>
       )}
       {helperText && (
-        <p id={helperId} className="fixb-field-helper">
+        <p id={helperId} className="rawkit-field-helper">
           {helperText}
         </p>
       )}

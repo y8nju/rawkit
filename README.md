@@ -1,6 +1,6 @@
 # rawkit
 
-FIXB 브루탈리즘 디자인 시스템을 재사용 가능한 React 컴포넌트 라이브러리 및 CSS 토큰 패키지로 구현한 디자인 시스템입니다.
+브루탈리즘 디자인 시스템을 재사용 가능한 React 컴포넌트 라이브러리 및 CSS 토큰 패키지로 구현한 디자인 시스템입니다.
 
 - **런타임 의존성 0개**: `react`만 `peerDependencies`로 요구합니다.
 - **순수 CSS 토큰 기반**: Tailwind CSS 없이도 동작하며, 모든 컴포넌트가 CSS 변수만 참조합니다.
@@ -30,7 +30,7 @@ import 'rawkit/styles.css';
 
 ```tsx
 import 'rawkit/tokens.css';      // 6개 테마 CSS 변수 + .brutal-card / .brutal-box / .brutal-btn
-import 'rawkit/components.css';  // 컴포넌트 스타일 (.fixb-*)
+import 'rawkit/components.css';  // 컴포넌트 스타일 (.rawkit-*)
 ```
 
 ---
@@ -99,7 +99,7 @@ applyTheme('paper'); // document.documentElement에 data-theme="paper" 설정
 
 | Theme ID | 이름 | 태그 | 특징 |
 | --- | --- | --- | --- |
-| `brutalist` | FIXB 모노톤 | `DEFAULT` | `#F4F4EE` / `#141414`, 2px 보더, 하드 섀도우 기본 스타일 |
+| `brutalist` | 브루탈리스트 모노톤 | `DEFAULT` | `#F4F4EE` / `#141414`, 2px 보더, 하드 섀도우 기본 스타일 |
 | `brutalist-muted` | 브루탈리즘 · 뮤트 잉크 | `MUTED` | 모노톤 골격 + 차분한 인쇄 잉크 팔레트 (`--palette-1..5`) |
 | `brutalist-pastel` | 브루탈리즘 · 파스텔 | `PASTEL` | 모노톤 골격 + 부드러운 파스텔 팔레트 (`--palette-1..5`) |
 | `brutalist-dark` | 다크 브루탈리즘 | `DARK` | `#0F0F0E` 차콜 바탕 + `#E6E6DF` 고대비 크림 보더 |

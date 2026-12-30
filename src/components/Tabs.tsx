@@ -71,7 +71,7 @@ export function Tabs({
 
   return (
     <TabsContext.Provider value={ctx}>
-      <div className={cn('fixb-tabs', className)} {...rest}>
+      <div className={cn('rawkit-tabs', className)} {...rest}>
         {children}
       </div>
     </TabsContext.Provider>
@@ -132,8 +132,8 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
         aria-orientation="horizontal"
         onKeyDown={handleKeyDown}
         className={cn(
-          'fixb-tabs-list',
-          `fixb-tabs-list--${variant}`,
+          'rawkit-tabs-list',
+          `rawkit-tabs-list--${variant}`,
           className
         )}
         {...rest}
@@ -169,7 +169,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
             ctx.setValue(value);
           }
         }}
-        className={cn('fixb-tab-trigger', className)}
+        className={cn('rawkit-tab-trigger', className)}
         {...rest}
       />
     );
@@ -204,7 +204,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(
         aria-labelledby={triggerId}
         hidden={!isSelected}
         tabIndex={0}
-        className={cn('fixb-tabs-content', className)}
+        className={cn('rawkit-tabs-content', className)}
         {...rest}
       >
         {children}

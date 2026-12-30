@@ -37,16 +37,16 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     <span
       ref={ref}
       className={cn(
-        'fixb-badge',
-        `fixb-badge--${variant}`,
-        `fixb-badge--${size}`,
+        'rawkit-badge',
+        `rawkit-badge--${variant}`,
+        `rawkit-badge--${size}`,
         numeric && 'font-num',
-        strikethrough && 'fixb-badge--strike',
+        strikethrough && 'rawkit-badge--strike',
         className
       )}
       {...rest}
     >
-      {dot && <span className="fixb-badge-dot" aria-hidden="true" />}
+      {dot && <span className="rawkit-badge-dot" aria-hidden="true" />}
       {children}
     </span>
   );

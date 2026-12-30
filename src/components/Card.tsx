@@ -17,9 +17,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     <div
       ref={ref}
       className={cn(
-        'fixb-card',
-        variant !== 'default' && `fixb-card--${variant}`,
-        `fixb-card--pad-${padding}`,
+        'rawkit-card',
+        variant !== 'default' && `rawkit-card--${variant}`,
+        `rawkit-card--pad-${padding}`,
         className
       )}
       {...rest}
@@ -32,7 +32,7 @@ export const CardHeader = forwardRef<
   HTMLAttributes<HTMLDivElement>
 >(function CardHeader({ className, ...rest }, ref) {
   return (
-    <div ref={ref} className={cn('fixb-card-header', className)} {...rest} />
+    <div ref={ref} className={cn('rawkit-card-header', className)} {...rest} />
   );
 });
 
@@ -41,7 +41,7 @@ export const CardEyebrow = forwardRef<
   HTMLAttributes<HTMLDivElement>
 >(function CardEyebrow({ className, ...rest }, ref) {
   return (
-    <div ref={ref} className={cn('fixb-card-eyebrow', className)} {...rest} />
+    <div ref={ref} className={cn('rawkit-card-eyebrow', className)} {...rest} />
   );
 });
 
@@ -50,7 +50,7 @@ export const CardTitle = forwardRef<
   HTMLAttributes<HTMLHeadingElement>
 >(function CardTitle({ className, ...rest }, ref) {
   return (
-    <h3 ref={ref} className={cn('fixb-card-title', className)} {...rest} />
+    <h3 ref={ref} className={cn('rawkit-card-title', className)} {...rest} />
   );
 });
 
@@ -61,7 +61,7 @@ export const CardDescription = forwardRef<
   return (
     <p
       ref={ref}
-      className={cn('fixb-card-description', className)}
+      className={cn('rawkit-card-description', className)}
       {...rest}
     />
   );
@@ -72,7 +72,7 @@ export const CardContent = forwardRef<
   HTMLAttributes<HTMLDivElement>
 >(function CardContent({ className, ...rest }, ref) {
   return (
-    <div ref={ref} className={cn('fixb-card-content', className)} {...rest} />
+    <div ref={ref} className={cn('rawkit-card-content', className)} {...rest} />
   );
 });
 
@@ -81,6 +81,6 @@ export const CardFooter = forwardRef<
   HTMLAttributes<HTMLDivElement>
 >(function CardFooter({ className, ...rest }, ref) {
   return (
-    <div ref={ref} className={cn('fixb-card-footer', className)} {...rest} />
+    <div ref={ref} className={cn('rawkit-card-footer', className)} {...rest} />
   );
 });

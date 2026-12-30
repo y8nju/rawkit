@@ -35,15 +35,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={loading || undefined}
         className={cn(
-          'fixb-btn',
-          `fixb-btn--${variant}`,
-          `fixb-btn--${size}`,
-          fullWidth && 'fixb-btn--full',
+          'rawkit-btn',
+          `rawkit-btn--${variant}`,
+          `rawkit-btn--${size}`,
+          fullWidth && 'rawkit-btn--full',
           className
         )}
         {...rest}
       >
-        {loading && <span className="fixb-spinner" aria-hidden="true" />}
+        {loading && <span className="rawkit-spinner" aria-hidden="true" />}
         {children}
       </button>
     );

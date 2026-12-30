@@ -68,16 +68,16 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       Boolean(error) || ariaInvalid === true || ariaInvalid === 'true';
 
     const selectNode = (
-      <div className="fixb-select-wrap">
+      <div className="rawkit-select-wrap">
         <select
           ref={ref}
           id={selectId}
           aria-invalid={isInvalid || undefined}
           aria-describedby={describedBy}
           className={cn(
-            'fixb-select',
-            `fixb-select--${size}`,
-            isInvalid && 'fixb-select--invalid',
+            'rawkit-select',
+            `rawkit-select--${size}`,
+            isInvalid && 'rawkit-select--invalid',
             className
           )}
           {...rest}
@@ -111,7 +111,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               )
             : children}
         </select>
-        <span className="fixb-select-chevron" aria-hidden="true">
+        <span className="rawkit-select-chevron" aria-hidden="true">
           <svg
             width="14"
             height="14"
@@ -130,27 +130,27 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
     if (!label && !helperText && !error) {
       return containerClassName ? (
-        <div className={cn('fixb-field', containerClassName)}>{selectNode}</div>
+        <div className={cn('rawkit-field', containerClassName)}>{selectNode}</div>
       ) : (
         selectNode
       );
     }
 
     return (
-      <div className={cn('fixb-field', containerClassName)}>
+      <div className={cn('rawkit-field', containerClassName)}>
         {label && (
-          <label htmlFor={selectId} className="fixb-field-label">
+          <label htmlFor={selectId} className="rawkit-field-label">
             {label}
           </label>
         )}
         {selectNode}
         {error && (
-          <p id={errorId} role="alert" className="fixb-field-error">
+          <p id={errorId} role="alert" className="rawkit-field-error">
             {error}
           </p>
         )}
         {helperText && (
-          <p id={helperId} className="fixb-field-helper">
+          <p id={helperId} className="rawkit-field-helper">
             {helperText}
           </p>
         )}

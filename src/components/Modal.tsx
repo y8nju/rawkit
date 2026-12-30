@@ -55,7 +55,7 @@ export function Modal({
 
   return (
     <div
-      className="fixb-modal-overlay"
+      className="rawkit-modal-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget && closeOnOverlayClick && !disableClose) {
           onClose();
@@ -69,19 +69,19 @@ export function Modal({
         aria-labelledby={title ? titleId : undefined}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className={cn('fixb-modal-panel', `fixb-modal-panel--${size}`, className)}
+        className={cn('rawkit-modal-panel', `rawkit-modal-panel--${size}`, className)}
       >
         {hasHeader && (
-          <div className="fixb-modal-header">
+          <div className="rawkit-modal-header">
             <div>
-              {eyebrow && <div className="fixb-modal-eyebrow">{eyebrow}</div>}
+              {eyebrow && <div className="rawkit-modal-eyebrow">{eyebrow}</div>}
               {title && (
-                <h2 id={titleId} className="fixb-modal-title">
+                <h2 id={titleId} className="rawkit-modal-title">
                   {title}
                 </h2>
               )}
               {description && (
-                <p id={descriptionId} className="fixb-modal-description">
+                <p id={descriptionId} className="rawkit-modal-description">
                   {description}
                 </p>
               )}
@@ -91,7 +91,7 @@ export function Modal({
                 type="button"
                 disabled={disableClose}
                 onClick={onClose}
-                className="fixb-modal-close"
+                className="rawkit-modal-close"
                 aria-label={closeLabel}
               >
                 <svg
@@ -112,11 +112,11 @@ export function Modal({
         )}
 
         {children !== undefined && (
-          <div className="fixb-modal-body">{children}</div>
+          <div className="rawkit-modal-body">{children}</div>
         )}
 
         {footer !== undefined && (
-          <div className="fixb-modal-footer">{footer}</div>
+          <div className="rawkit-modal-footer">{footer}</div>
         )}
       </div>
     </div>
