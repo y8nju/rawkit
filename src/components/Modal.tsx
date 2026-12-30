@@ -72,6 +72,17 @@ export function Modal({
     if (!open) return;
     const themed = markerRef.current?.closest('[data-theme]');
     setAncestorTheme(themed?.getAttribute('data-theme') ?? null);
+    if (!themed || typeof MutationObserver === 'undefined') return;
+    // Keep the portaled overlay in sync when the theme changes while open
+    // (e.g. a settings modal with a theme picker).
+    const observer = new MutationObserver(() => {
+      setAncestorTheme(themed.getAttribute('data-theme'));
+    });
+    observer.observe(themed, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    return () => observer.disconnect();
   }, [open]);
 
   if (!open || typeof document === 'undefined') return null;
