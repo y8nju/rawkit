@@ -340,6 +340,35 @@ export default function App() {
 | | `siblingCount` | `number` | `1` | 현재 페이지 양쪽 표시 개수 |
 | `Breadcrumb` | `items` | `BreadcrumbItem[]` | 필수 | `{ label, href? }`, 마지막 항목이 현재 페이지 |
 | | `separator` | `ReactNode` | `'/'` | |
+| `DropdownMenu` | `trigger` / `items` | `ReactElement` / `DropdownMenuItem[]` | 필수 | `{ key, label, icon?, danger?, disabled?, separatorBefore?, onSelect? }` |
+| | `align` | `'start' \| 'end'` | `'start'` | 바깥 클릭/Esc로 닫힘 |
+| `Popover` | `trigger` / `children` | `ReactElement` / `ReactNode` | 필수 | |
+| | `title` / `side` / `align` | `ReactNode` / `'top' \| 'bottom' \| 'left' \| 'right'` / `'start' \| 'center' \| 'end'` | | `'bottom'` / `'start'` |
+| | `open` / `onOpenChange` | `boolean` / `(open: boolean) => void` | | 제어 모드 |
+| `Drawer` | `open` / `onClose` | `boolean` / `() => void` | 필수 | 포털 + 포커스 트랩 + 스크롤 잠금 |
+| | `side` / `size` | `'left' \| 'right' \| 'top' \| 'bottom'` / `'sm' \| 'md' \| 'lg'` | `'right'` / `'md'` | |
+| | `title` / `footer` | `ReactNode` | | |
+| `DatePicker` | `value` / `defaultValue` / `onValueChange` | `Date \| null` | | 달력 팝오버에서 선택 |
+| | `min` / `max` / `clearable` | `Date` / `Date` / `boolean` | | `Calendar` 단독 사용도 가능 |
+| `InputNumber` | `value` / `defaultValue` / `onValueChange` | `number \| null` | | |
+| | `min` / `max` / `step` / `hideStepper` | `number` | `step=1` | +/- 스테퍼 포함 |
+| `Slider` | `value` / `defaultValue` / `onValueChange` | `number` | | |
+| | `min` / `max` / `step` / `showValue` | `number` / `boolean` | `0` / `100` / `1` | |
+| `Rate` | `value` / `defaultValue` / `onValueChange` | `number` | | 같은 별 재클릭 시 0으로 초기화 |
+| | `count` / `allowHalf` / `readOnly` | `number` / `boolean` / `boolean` | `5` | |
+| `Segmented` | `options` | `SegmentedOption[]` | 필수 | `{ value, label, disabled? }` |
+| | `value` / `defaultValue` / `onValueChange` | `string` | | `size`, `block` 지원 |
+| `Tag` | `tone` | `'default' \| 'accent' \| 'positive' \| 'negative' \| 'muted'` | `'default'` | |
+| | `closable` / `onClose` | `boolean` / `() => void` | | |
+| `Empty` | `title` / `description` / `icon` / `action` | `ReactNode` | | 빈 상태 표시 |
+| `Statistic` | `label` / `value` | `ReactNode` | 필수 | tabular-nums 큰 숫자 |
+| | `prefix` / `suffix` / `delta` / `deltaTone` | `ReactNode` | | 증감 표시 |
+| `Timeline` | `items` | `TimelineItem[]` | 필수 | `{ key, title, description?, time?, tone? }` |
+| `Steps` | `items` / `current` | `StepItem[]` / `number` | 필수 | 이전 단계는 완료 표시 |
+| | `orientation` / `onStepClick` | `'horizontal' \| 'vertical'` / `(index: number) => void` | | |
+| `Spinner` | `size` / `label` | `'sm' \| 'md' \| 'lg'` / `string` | `'md'` | `role="status"` |
+| `Kbd` | | | | 키보드 키 표시 |
+| `AvatarGroup` | `max` / `size` | `number` / `AvatarSize` | | 초과분은 `+N` 칩으로 표시 |
 
 ---
 
@@ -371,12 +400,13 @@ src/
 │   ├── cn.ts                # className 병합 유틸
 │   └── useDialogA11y.ts     # 포커스 트랩 / Esc 닫기 / 포커스 복원 훅
 └── components/
-    ├── Accordion.tsx / Alert.tsx / Avatar.tsx / Badge.tsx
-    ├── Breadcrumb.tsx / Button.tsx / Card.tsx / Checkbox.tsx
-    ├── Input.tsx / Modal.tsx / Pagination.tsx / Progress.tsx
-    ├── RadioGroup.tsx / Select.tsx / Separator.tsx / Skeleton.tsx
-    ├── Switch.tsx / Table.tsx / Tabs.tsx / Textarea.tsx
-    ├── Toast.tsx / Tooltip.tsx
+    ├── Accordion / Alert / Avatar / AvatarGroup / Badge
+    ├── Breadcrumb / Button / Card / Checkbox / DatePicker
+    ├── Drawer / DropdownMenu / Empty / Input / InputNumber
+    ├── Kbd / Modal / Pagination / Popover / Progress / RadioGroup
+    ├── Rate / Segmented / Select / Separator / Skeleton / Slider
+    ├── Spinner / Statistic / Steps / Switch / Table / Tabs / Tag
+    ├── Textarea / Timeline / Toast / Tooltip
     └── index.ts
 ```
 

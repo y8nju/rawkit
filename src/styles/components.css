@@ -1786,3 +1786,1029 @@ a.rawkit-breadcrumb-link:hover {
   color: var(--ink-muted);
   font-weight: 700;
 }
+
+/* -------------------------------------------------------------------------- */
+/* DropdownMenu / Popover                                                     */
+/* -------------------------------------------------------------------------- */
+
+.rawkit-dropdown-wrap,
+.rawkit-popover-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.rawkit-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  min-width: 11rem;
+  padding: 0.25rem;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.rawkit-dropdown-menu--end {
+  left: auto;
+  right: 0;
+}
+
+.rawkit-dropdown-entry {
+  display: flex;
+  flex-direction: column;
+}
+
+.rawkit-dropdown-separator {
+  border-top: var(--border-w-sm) solid var(--line-soft);
+  margin: 0.25rem 0;
+}
+
+.rawkit-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.625rem;
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--radius) - 1px);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.rawkit-dropdown-item:hover:not(:disabled),
+.rawkit-dropdown-item:focus-visible {
+  background-color: var(--surface-hover);
+  outline: none;
+}
+
+.rawkit-dropdown-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rawkit-dropdown-item--danger {
+  color: var(--accent-negative);
+}
+
+.rawkit-dropdown-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.rawkit-popover {
+  position: absolute;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: max-content;
+  max-width: 20rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.rawkit-popover--bottom {
+  top: calc(100% + 0.5rem);
+}
+
+.rawkit-popover--top {
+  bottom: calc(100% + 0.5rem);
+}
+
+.rawkit-popover--left {
+  right: calc(100% + 0.5rem);
+  top: 0;
+}
+
+.rawkit-popover--right {
+  left: calc(100% + 0.5rem);
+  top: 0;
+}
+
+.rawkit-popover--align-start {
+  left: 0;
+}
+
+.rawkit-popover--align-end {
+  right: 0;
+}
+
+.rawkit-popover--align-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.rawkit-popover--left.rawkit-popover--align-center,
+.rawkit-popover--right.rawkit-popover--align-center {
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.rawkit-popover-title {
+  font-family: var(--font-title);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.rawkit-popover-body {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Drawer                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.rawkit-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: var(--overlay);
+}
+
+.rawkit-drawer-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+
+.rawkit-drawer-panel--right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-left: var(--border-w) solid var(--line);
+  animation: rawkit-drawer-in-right 160ms ease;
+}
+
+.rawkit-drawer-panel--left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-right: var(--border-w) solid var(--line);
+  animation: rawkit-drawer-in-left 160ms ease;
+}
+
+.rawkit-drawer-panel--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  border-bottom: var(--border-w) solid var(--line);
+  animation: rawkit-drawer-in-top 160ms ease;
+}
+
+.rawkit-drawer-panel--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: var(--border-w) solid var(--line);
+  animation: rawkit-drawer-in-bottom 160ms ease;
+}
+
+.rawkit-drawer-panel--right.rawkit-drawer-panel--sm,
+.rawkit-drawer-panel--left.rawkit-drawer-panel--sm {
+  width: min(18rem, 90vw);
+}
+
+.rawkit-drawer-panel--right.rawkit-drawer-panel--md,
+.rawkit-drawer-panel--left.rawkit-drawer-panel--md {
+  width: min(24rem, 90vw);
+}
+
+.rawkit-drawer-panel--right.rawkit-drawer-panel--lg,
+.rawkit-drawer-panel--left.rawkit-drawer-panel--lg {
+  width: min(34rem, 94vw);
+}
+
+.rawkit-drawer-panel--top.rawkit-drawer-panel--sm,
+.rawkit-drawer-panel--bottom.rawkit-drawer-panel--sm {
+  max-height: 40dvh;
+}
+
+.rawkit-drawer-panel--top.rawkit-drawer-panel--md,
+.rawkit-drawer-panel--bottom.rawkit-drawer-panel--md {
+  max-height: 60dvh;
+}
+
+.rawkit-drawer-panel--top.rawkit-drawer-panel--lg,
+.rawkit-drawer-panel--bottom.rawkit-drawer-panel--lg {
+  max-height: 85dvh;
+}
+
+@keyframes rawkit-drawer-in-right {
+  from { transform: translateX(100%); }
+}
+
+@keyframes rawkit-drawer-in-left {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes rawkit-drawer-in-top {
+  from { transform: translateY(-100%); }
+}
+
+@keyframes rawkit-drawer-in-bottom {
+  from { transform: translateY(100%); }
+}
+
+.rawkit-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: var(--border-w-sm) solid var(--line);
+}
+
+.rawkit-drawer-title {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.rawkit-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.rawkit-drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-top: var(--border-w-sm) solid var(--line);
+}
+
+/* -------------------------------------------------------------------------- */
+/* InputNumber / Slider / Rate / Segmented                                    */
+/* -------------------------------------------------------------------------- */
+
+.rawkit-input-number {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.rawkit-input-number .rawkit-input {
+  width: 100%;
+  padding-right: 2.25rem;
+}
+
+.rawkit-input-number-stepper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 1.75rem;
+  border-left: var(--border-w-sm) solid var(--line);
+}
+
+.rawkit-input-number-stepper button {
+  flex: 1;
+  padding: 0;
+  background: var(--surface-muted);
+  border: 0;
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.rawkit-input-number-stepper button:first-child {
+  border-bottom: var(--border-w-sm) solid var(--line-soft);
+}
+
+.rawkit-input-number-stepper button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.rawkit-input-number-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.rawkit-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.rawkit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.75rem;
+  margin: 0;
+  background:
+    linear-gradient(
+      to right,
+      var(--accent) 0%,
+      var(--accent) var(--rawkit-slider-fill, 0%),
+      var(--surface-muted) var(--rawkit-slider-fill, 0%)
+    );
+  border: var(--border-w-sm) solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.rawkit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.125rem;
+  height: 1.375rem;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
+  cursor: grab;
+}
+
+.rawkit-slider::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.375rem;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
+  cursor: grab;
+}
+
+.rawkit-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rawkit-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rawkit-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.rawkit-rate--disabled {
+  opacity: 0.45;
+}
+
+.rawkit-rate-btn {
+  padding: 0.125rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.rawkit-rate-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.rawkit-rate-star {
+  position: relative;
+  display: inline-block;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.rawkit-rate-star-base {
+  color: var(--line-soft);
+}
+
+.rawkit-rate-star-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.rawkit-segmented {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: var(--surface-muted);
+  border: var(--border-w-sm) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.rawkit-segmented--block {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rawkit-segmented--block .rawkit-segmented-item {
+  flex: 1;
+}
+
+.rawkit-segmented-item {
+  padding: 0.375rem 0.875rem;
+  background: transparent;
+  border: var(--border-w-sm) solid transparent;
+  border-radius: calc(var(--radius) - 1px);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rawkit-segmented--sm .rawkit-segmented-item {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.rawkit-segmented--lg .rawkit-segmented-item {
+  padding: 0.5rem 1.125rem;
+  font-size: 0.875rem;
+}
+
+.rawkit-segmented-item:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.rawkit-segmented-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rawkit-segmented-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.rawkit-segmented-item--active {
+  background-color: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-btn);
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Calendar / DatePicker                                                      */
+/* -------------------------------------------------------------------------- */
+
+.rawkit-calendar {
+  width: 16.5rem;
+  padding: 0.75rem;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.rawkit-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.rawkit-calendar-title {
+  font-family: var(--font-title);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.rawkit-calendar-nav {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  background: var(--surface);
+  border: var(--border-w-sm) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.rawkit-calendar-nav:hover {
+  background: var(--surface-hover);
+}
+
+.rawkit-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.125rem;
+}
+
+.rawkit-calendar-weekday {
+  padding: 0.25rem 0;
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.rawkit-calendar-day {
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  border: var(--border-w-sm) solid transparent;
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.rawkit-calendar-day:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--line-soft);
+}
+
+.rawkit-calendar-day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rawkit-calendar-day:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.rawkit-calendar-day--today {
+  border-color: var(--line);
+  font-weight: 800;
+}
+
+.rawkit-calendar-day--selected {
+  background-color: var(--accent);
+  border-color: var(--line);
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+
+.rawkit-calendar-day--selected:hover:not(:disabled) {
+  background-color: var(--accent);
+}
+
+.rawkit-datepicker {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.rawkit-datepicker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rawkit-datepicker-trigger--placeholder {
+  color: var(--ink-muted);
+}
+
+.rawkit-datepicker-trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rawkit-datepicker-clear {
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.rawkit-datepicker-panel {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  z-index: 70;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tag / Empty / Statistic / Timeline / Steps / Spinner / Kbd / AvatarGroup   */
+/* -------------------------------------------------------------------------- */
+
+.rawkit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5625rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.rawkit-tag--accent {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.rawkit-tag--positive {
+  background-color: var(--accent-positive-bg);
+  border-color: var(--accent-positive);
+  color: var(--accent-positive);
+}
+
+.rawkit-tag--negative {
+  background-color: var(--accent-negative-bg);
+  border-color: var(--accent-negative);
+  color: var(--accent-negative);
+}
+
+.rawkit-tag--muted {
+  background-color: var(--surface-muted);
+  color: var(--ink-secondary);
+}
+
+.rawkit-tag-close {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.rawkit-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border: var(--border-w-sm) dashed var(--line-soft);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.rawkit-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.25rem;
+  background-color: var(--surface-muted);
+  border: var(--border-w-sm) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.rawkit-empty-title {
+  font-family: var(--font-title);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.rawkit-empty-description {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.rawkit-empty-action {
+  margin-top: 0.625rem;
+}
+
+.rawkit-statistic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rawkit-statistic-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.rawkit-statistic-affix {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.rawkit-statistic-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.rawkit-statistic-delta {
+  font-weight: 800;
+}
+
+.rawkit-statistic-delta--positive {
+  color: var(--accent-positive);
+}
+
+.rawkit-statistic-delta--negative {
+  color: var(--accent-negative);
+}
+
+.rawkit-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rawkit-timeline-item {
+  position: relative;
+  display: flex;
+  gap: 0.875rem;
+  padding-bottom: 1.25rem;
+}
+
+.rawkit-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.rawkit-timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 0;
+  left: calc(0.375rem - 1px);
+  border-left: var(--border-w-sm) solid var(--line-soft);
+}
+
+.rawkit-timeline-item:last-child::before {
+  display: none;
+}
+
+.rawkit-timeline-dot {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.1875rem;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.rawkit-timeline-dot--positive {
+  background-color: var(--accent-positive);
+}
+
+.rawkit-timeline-dot--negative {
+  background-color: var(--accent-negative-solid);
+}
+
+.rawkit-timeline-dot--muted {
+  border-color: var(--line-soft);
+  background-color: var(--surface-muted);
+}
+
+.rawkit-timeline-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.rawkit-timeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rawkit-timeline-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.rawkit-timeline-time {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.rawkit-timeline-description {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.rawkit-steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rawkit-steps--vertical {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rawkit-steps-item {
+  position: relative;
+  flex: 1;
+}
+
+.rawkit-steps--vertical .rawkit-steps-item {
+  flex: none;
+}
+
+.rawkit-steps-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 0.875rem;
+  left: calc(1.75rem + 0.5rem);
+  right: 0.5rem;
+  border-top: var(--border-w-sm) solid var(--line-soft);
+}
+
+.rawkit-steps--vertical .rawkit-steps-item::after {
+  display: none;
+}
+
+.rawkit-steps-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-body);
+  text-align: left;
+  color: inherit;
+}
+
+button.rawkit-steps-btn {
+  cursor: pointer;
+}
+
+button.rawkit-steps-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rawkit-steps-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.rawkit-steps-item--complete .rawkit-steps-marker {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.rawkit-steps-item--current .rawkit-steps-marker {
+  box-shadow: var(--shadow-btn);
+  color: var(--ink);
+}
+
+.rawkit-steps-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding-top: 0.1875rem;
+}
+
+.rawkit-steps-title {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.rawkit-steps-item--complete .rawkit-steps-title,
+.rawkit-steps-item--current .rawkit-steps-title {
+  color: var(--ink);
+}
+
+.rawkit-steps-description {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.rawkit-spinner-wrap {
+  display: inline-flex;
+}
+
+.rawkit-spinner--sm {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.rawkit-spinner--md {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-width: 3px;
+}
+
+.rawkit-spinner--lg {
+  width: 2rem;
+  height: 2rem;
+  border-width: 4px;
+}
+
+.rawkit-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.0625rem 0.375rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: var(--radius);
+  font-family: var(--font-num);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.rawkit-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rawkit-avatar-group > * + * {
+  margin-left: -0.5rem;
+}
+
+.rawkit-avatar-group .rawkit-avatar {
+  box-shadow: 0 0 0 2px var(--paper);
+}
