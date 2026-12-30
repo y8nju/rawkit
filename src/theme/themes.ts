@@ -38,8 +38,10 @@ export interface ThemePalette {
 export interface ThemeMeta {
   id: ThemeId;
   name: string;
+  nameEn: string;
   tag: string;
   description: string;
+  descriptionEn: string;
   colorScheme: 'light' | 'dark';
   metaThemeColor: string;
   preview: ThemePreview;
@@ -50,8 +52,10 @@ export const THEMES: readonly ThemeMeta[] = [
   {
     id: 'brutalist',
     name: '브루탈리스트 모노톤',
+    nameEn: 'Brutalist Monotone',
     tag: 'DEFAULT',
     description: '기본 브랜드 컬러(#F4F4EE · #141414), 굵은 먹선, 하드 섀도우 기본 스타일',
+    descriptionEn: 'Base brand colors (#F4F4EE · #141414), bold lines and hard shadows',
     colorScheme: 'light',
     metaThemeColor: '#141414',
     preview: {
@@ -78,8 +82,10 @@ export const THEMES: readonly ThemeMeta[] = [
   {
     id: 'brutalist-muted',
     name: '브루탈리즘 · 뮤트 잉크',
+    nameEn: 'Brutalism · Muted Ink',
     tag: 'MUTED',
     description: '브루탈리스트 모노톤 골격에 차분한 인쇄 잉크 컬러 팔레트 조합',
+    descriptionEn: 'Calm print-ink palette on the brutalist monotone frame',
     colorScheme: 'light',
     metaThemeColor: '#141414',
     preview: {
@@ -107,8 +113,10 @@ export const THEMES: readonly ThemeMeta[] = [
   {
     id: 'brutalist-pastel',
     name: '브루탈리즘 · 파스텔',
+    nameEn: 'Brutalism · Pastel',
     tag: 'PASTEL',
     description: '브루탈리스트 모노톤 보더 위에 부드러운 파스텔 팔레트 조합',
+    descriptionEn: 'Soft pastel palette over brutalist monotone borders',
     colorScheme: 'light',
     metaThemeColor: '#141414',
     preview: {
@@ -136,8 +144,10 @@ export const THEMES: readonly ThemeMeta[] = [
   {
     id: 'brutalist-dark',
     name: '다크 브루탈리즘',
+    nameEn: 'Dark Brutalism',
     tag: 'DARK',
     description: '어두운 차콜 바탕과 크림색 보더의 고대비 모노톤 야간 모드',
+    descriptionEn: 'High-contrast monotone night mode with charcoal base and cream borders',
     colorScheme: 'dark',
     metaThemeColor: '#0F0F0E',
     preview: {
@@ -164,8 +174,10 @@ export const THEMES: readonly ThemeMeta[] = [
   {
     id: 'paper',
     name: '아카이브 페이퍼',
+    nameEn: 'Archive Paper',
     tag: 'EDITORIAL',
     description: '따뜻한 미색 종이 질감과 얇은 괘선 중심의 인쇄 장부 스타일',
+    descriptionEn: 'Warm off-white paper texture with thin ruled lines, print-ledger style',
     colorScheme: 'light',
     metaThemeColor: '#1F1D1A',
     preview: {
@@ -192,8 +204,10 @@ export const THEMES: readonly ThemeMeta[] = [
   {
     id: 'cobalt',
     name: '스위스 코발트',
+    nameEn: 'Swiss Cobalt',
     tag: 'CLEAN',
     description: '밝은 뉴트럴 바탕에 절제된 코발트 블루 포인트의 모던 그리드',
+    descriptionEn: 'Modern grid with restrained cobalt blue accents on a bright neutral base',
     colorScheme: 'light',
     metaThemeColor: '#1D4ED8',
     preview: {

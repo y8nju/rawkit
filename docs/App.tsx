@@ -46,13 +46,14 @@ function ScrollToTop() {
 }
 
 function ThemeSwitcher() {
+  const { lang } = useLang();
   const { theme, setTheme } = useTheme();
   const current = THEMES.find((item) => item.id === theme) ?? THEMES[0];
   return (
     <DropdownMenu
       align="end"
       trigger={
-        <button type="button" className="docs-theme-dropdown" aria-label="Theme" title={current.name}>
+        <button type="button" className="docs-theme-dropdown" aria-label="Theme" title={lang === 'en' ? current.nameEn : current.name}>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
             <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
             <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" />
@@ -72,7 +73,7 @@ function ThemeSwitcher() {
             <span style={{ backgroundColor: item.preview.accent }} />
           </span>
         ),
-        label: `${item.id === theme ? '✓ ' : ''}${item.name} (${item.tag})`,
+        label: `${item.id === theme ? '✓ ' : ''}${lang === 'en' ? item.nameEn : item.name} (${item.tag})`,
         onSelect: () => setTheme(item.id),
       }))}
     />
@@ -310,21 +311,22 @@ function HomePage() {
 }
 
 function ThemeGrid() {
+  const { lang, t } = useLang();
   return (
     <div className="docs-theme-grid">
       {THEMES.map((item) => (
         <div key={item.id} className="docs-theme-card" data-theme={item.id}>
           <div className="docs-theme-card-head">
-            <strong>{item.name}</strong>
+            <strong>{lang === 'en' ? item.nameEn : item.name}</strong>
             <Badge size="sm">{item.tag}</Badge>
           </div>
-          <p>{item.description}</p>
+          <p>{lang === 'en' ? item.descriptionEn : item.description}</p>
           <div className="docs-row">
-            <Button size="sm">버튼</Button>
+            <Button size="sm">{lang === 'en' ? 'Button' : '버튼'}</Button>
             <Button size="sm" variant="secondary">
-              보조
+              {lang === 'en' ? 'Secondary' : '보조'}
             </Button>
-            <Tag tone="accent">태그</Tag>
+            <Tag tone="accent">{lang === 'en' ? 'Tag' : '태그'}</Tag>
           </div>
           <code className="docs-theme-id">data-theme="{item.id}"</code>
         </div>
