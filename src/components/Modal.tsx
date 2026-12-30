@@ -1,6 +1,7 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn.js';
 import { useDialogA11y } from '../utils/useDialogA11y.js';
 
@@ -48,14 +49,26 @@ export function Modal({
     closeOnEscape,
     onClose,
   });
+  // The overlay is portaled to <body> so transformed/overflow ancestors
+  // cannot break its fixed positioning. A hidden marker records the
+  // nearest ancestor data-theme so nested themes survive the portal.
+  const markerRef = useRef<HTMLSpanElement | null>(null);
+  const [ancestorTheme, setAncestorTheme] = useState<string | null>(null);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (!open) return;
+    const themed = markerRef.current?.closest('[data-theme]');
+    setAncestorTheme(themed?.getAttribute('data-theme') ?? null);
+  }, [open]);
+
+  if (!open || typeof document === 'undefined') return null;
 
   const hasHeader = Boolean(title || eyebrow || description || showCloseButton);
 
-  return (
+  const overlay = (
     <div
       className="rawkit-modal-overlay"
+      data-theme={ancestorTheme ?? undefined}
       onClick={(e) => {
         if (e.target === e.currentTarget && closeOnOverlayClick && !disableClose) {
           onClose();
@@ -120,5 +133,12 @@ export function Modal({
         )}
       </div>
     </div>
+  );
+
+  return (
+    <>
+      <span ref={markerRef} hidden aria-hidden="true" />
+      {createPortal(overlay, document.body)}
+    </>
   );
 }

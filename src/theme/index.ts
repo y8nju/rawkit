@@ -5,6 +5,7 @@ export {
   THEMES,
   applyTheme,
   getStoredTheme,
+  getThemeInitScript,
   getThemeMeta,
   isValidThemeId,
   setStoredTheme,

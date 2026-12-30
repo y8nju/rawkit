@@ -14,6 +14,7 @@ import {
   DEFAULT_THEME,
   getStoredTheme,
   getThemeMeta,
+  isValidThemeId,
   setStoredTheme,
   THEME_STORAGE_KEY,
   type ThemeId,
@@ -42,13 +43,29 @@ export function ThemeProvider({
   storageKey = THEME_STORAGE_KEY,
   persist = true,
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<ThemeId>(() =>
-    persist ? getStoredTheme(storageKey, defaultTheme) : defaultTheme
-  );
+  // Start from defaultTheme so the first client render matches SSR output.
+  // The stored theme is synced in an effect after mount; pair this with
+  // getThemeInitScript() in <head> to avoid any visible theme flash.
+  const [theme, setThemeState] = useState<ThemeId>(defaultTheme);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+    const fromDom = document.documentElement.getAttribute('data-theme');
+    const initial = isValidThemeId(fromDom)
+      ? fromDom
+      : persist
+        ? getStoredTheme(storageKey, defaultTheme)
+        : defaultTheme;
+    setThemeState(initial);
+    applyTheme(initial);
+    setHydrated(true);
+    // Run once on mount; later changes go through setTheme.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) applyTheme(theme);
+  }, [theme, hydrated]);
 
   const setTheme = useCallback(
     (next: ThemeId) => {

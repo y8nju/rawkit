@@ -45,6 +45,8 @@
 }
 
 [data-theme="brutalist-muted"] {
+  --accent: #2f5d8a;
+  --accent-ink: #ffffff;
   --palette-1: #2f5d8a;
   --palette-2: #2b7553;
   --palette-3: #c26b3a;
@@ -53,6 +55,8 @@
 }
 
 [data-theme="brutalist-pastel"] {
+  --accent: #7fb3f5;
+  --accent-ink: #141414;
   --palette-1: #93c5fd;
   --palette-2: #86efac;
   --palette-3: #fdba74;

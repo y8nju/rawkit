@@ -22,6 +22,27 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
   });
 }
 
+// Stack of currently open dialogs. Only the topmost dialog responds to
+// Escape / Tab trapping, so nested modals close one at a time.
+const dialogStack: object[] = [];
+let scrollLockCount = 0;
+let savedBodyOverflow = '';
+
+function lockBodyScroll(): void {
+  if (scrollLockCount === 0) {
+    savedBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+  scrollLockCount += 1;
+}
+
+function unlockBodyScroll(): void {
+  scrollLockCount = Math.max(0, scrollLockCount - 1);
+  if (scrollLockCount === 0) {
+    document.body.style.overflow = savedBodyOverflow;
+  }
+}
+
 export interface UseDialogA11yOptions {
   isOpen?: boolean;
   canClose?: boolean;
@@ -64,8 +85,10 @@ export function useDialogA11y({
         ? document.activeElement
         : null;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const stackEntry = {};
+    dialogStack.push(stackEntry);
+    const isTopmost = () => dialogStack[dialogStack.length - 1] === stackEntry;
+    lockBodyScroll();
 
     const dialogEl = dialogRef.current;
     if (dialogEl && !dialogEl.contains(document.activeElement)) {
@@ -79,6 +102,7 @@ export function useDialogA11y({
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isTopmost()) return;
       if (e.key === 'Escape') {
         if (canCloseRef.current && closeOnEscapeRef.current) {
           e.preventDefault();
@@ -115,8 +139,11 @@ export function useDialogA11y({
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      if (previouslyFocused && previouslyFocused.isConnected) {
+      const wasTopmost = isTopmost();
+      const idx = dialogStack.indexOf(stackEntry);
+      if (idx !== -1) dialogStack.splice(idx, 1);
+      unlockBodyScroll();
+      if (wasTopmost && previouslyFocused && previouslyFocused.isConnected) {
         previouslyFocused.focus();
       }
     };

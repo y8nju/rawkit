@@ -264,3 +264,17 @@ export function setStoredTheme(
     // Ignore storage quota or privacy-mode errors.
   }
 }
+
+/**
+ * Returns a small inline script that applies the stored theme to <html>
+ * before first paint, preventing a theme flash / hydration mismatch in SSR
+ * apps. Render it in <head> (e.g. Next.js app/layout.tsx) and add
+ * suppressHydrationWarning to the <html> element.
+ */
+export function getThemeInitScript(
+  storageKey: string = THEME_STORAGE_KEY,
+  fallback: ThemeId = DEFAULT_THEME
+): string {
+  const ids = JSON.stringify(THEME_IDS);
+  return `(function(){try{var t=localStorage.getItem(${JSON.stringify(storageKey)});if(${ids}.indexOf(t)===-1)t=${JSON.stringify(fallback)};document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme',${JSON.stringify(fallback)});}})();`;
+}

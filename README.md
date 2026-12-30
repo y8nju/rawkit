@@ -87,6 +87,29 @@ export function App() {
 }
 ```
 
+### SSR (Next.js 등) 테마 깜빡임 방지
+
+`ThemeProvider`는 하이드레이션 불일치를 피하려고 첫 렌더에서 `defaultTheme`으로 시작하고, 마운트 후 저장된 테마를 동기화합니다. 첫 페인트 전에 저장된 테마를 적용하려면 `getThemeInitScript()`를 `<head>`에 인라인으로 넣고, `<html>`에 `suppressHydrationWarning`을 지정하세요.
+
+```tsx
+// app/layout.tsx
+import { getThemeInitScript, ThemeProvider } from 'rawkit';
+import 'rawkit/styles.css';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: getThemeInitScript() }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
 ### 3. 명령형 헬퍼 사용
 
 ```ts
@@ -100,8 +123,8 @@ applyTheme('paper'); // document.documentElement에 data-theme="paper" 설정
 | Theme ID | 이름 | 태그 | 특징 |
 | --- | --- | --- | --- |
 | `brutalist` | 브루탈리스트 모노톤 | `DEFAULT` | `#F4F4EE` / `#141414`, 2px 보더, 하드 섀도우 기본 스타일 |
-| `brutalist-muted` | 브루탈리즘 · 뮤트 잉크 | `MUTED` | 모노톤 골격 + 차분한 인쇄 잉크 팔레트 (`--palette-1..5`) |
-| `brutalist-pastel` | 브루탈리즘 · 파스텔 | `PASTEL` | 모노톤 골격 + 부드러운 파스텔 팔레트 (`--palette-1..5`) |
+| `brutalist-muted` | 브루탈리즘 · 뮤트 잉크 | `MUTED` | 모노톤 골격 + 뮤트 블루 액센트(`#2F5D8A`)와 인쇄 잉크 팔레트 |
+| `brutalist-pastel` | 브루탈리즘 · 파스텔 | `PASTEL` | 모노톤 골격 + 파스텔 블루 액센트(`#7FB3F5`)와 파스텔 팔레트 |
 | `brutalist-dark` | 다크 브루탈리즘 | `DARK` | `#0F0F0E` 차콜 바탕 + `#E6E6DF` 고대비 크림 보더 |
 | `paper` | 아카이브 페이퍼 | `EDITORIAL` | 따뜻한 미색 종이(`#F6F1E7`), 1px 얇은 괘선, 무섀도우 |
 | `cobalt` | 스위스 코발트 | `CLEAN` | 뉴트럴 바탕 + `#1D4ED8` 코발트 포인트, `8px` 라운드 |
