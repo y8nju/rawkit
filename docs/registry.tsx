@@ -53,11 +53,16 @@ import {
   useToast,
 } from '../src/index.js';
 
+import type { Lang } from './i18n.js';
+
+const L = (lang: Lang, ko: string, en: string) => (lang === 'en' ? en : ko);
+
 export interface PropRow {
   name: string;
   type: string;
   defaultValue?: string;
   description?: string;
+  descriptionEn?: string;
 }
 
 export interface ComponentEntry {
@@ -66,7 +71,7 @@ export interface ComponentEntry {
   category: string;
   description: string;
   descriptionEn: string;
-  demo: () => ReactNode;
+  demo: (lang: Lang) => ReactNode;
   code: string;
   props: PropRow[];
 }
@@ -78,65 +83,65 @@ function Stack({ children }: { children: ReactNode }) {
   return <div className="docs-stack">{children}</div>;
 }
 
-function ModalDemo() {
+function ModalDemo({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>모달 열기</Button>
+      <Button onClick={() => setOpen(true)}>{L(lang,'모달 열기','Open modal')}</Button>
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="모달 제목"
-        description="포털로 렌더링되고 중첩 모달도 순서대로 닫혀요."
-        footer={<Button onClick={() => setOpen(false)}>확인</Button>}
+        title={L(lang,'모달 제목','Modal title')}
+        description={L(lang,'포털로 렌더링되고 중첩 모달도 순서대로 닫혀요.','Rendered in a portal; nested modals close in order.')}
+        footer={<Button onClick={() => setOpen(false)}>{L(lang,'확인','OK')}</Button>}
       >
-        Esc, 오버레이 클릭, 닫기 버튼으로 닫을 수 있어요.
+        {L(lang,'Esc, 오버레이 클릭, 닫기 버튼으로 닫을 수 있어요.','Close with Esc, overlay click, or the close button.')}
       </Modal>
     </>
   );
 }
 
-function DrawerDemo() {
+function DrawerDemo({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button variant="secondary" onClick={() => setOpen(true)}>
-        드로어 열기
+        {L(lang,'드로어 열기','Open drawer')}
       </Button>
       <Drawer
         open={open}
         onClose={() => setOpen(false)}
-        title="필터"
-        footer={<Button onClick={() => setOpen(false)}>적용</Button>}
+        title={L(lang,'필터','Filter')}
+        footer={<Button onClick={() => setOpen(false)}>{L(lang,'적용','Apply')}</Button>}
       >
         <Stack>
-          <Checkbox label="완료된 항목 숨기기" />
-          <Switch label="내 항목만 보기" />
+          <Checkbox label={L(lang,'완료된 항목 숨기기','Hide completed')} />
+          <Switch label={L(lang,'내 항목만 보기','Only my items')} />
         </Stack>
       </Drawer>
     </>
   );
 }
 
-function ToastDemo() {
+function ToastDemo({ lang }: { lang: Lang }) {
   const { toast } = useToast();
   return (
     <Row>
-      <Button onClick={() => toast({ title: '저장 완료', message: '변경 사항이 저장됐어요.' })}>
-        기본 토스트
+      <Button onClick={() => toast({ title: L(lang,'저장 완료','Saved'), message: L(lang,'변경 사항이 저장됐어요.','Your changes were saved.') })}>
+        {L(lang,'기본 토스트','Default toast')}
       </Button>
       <Button
         variant="secondary"
-        onClick={() => toast({ title: '오류', message: '다시 시도해 주세요.', tone: 'error' })}
+        onClick={() => toast({ title: L(lang,'오류','Error'), message: L(lang,'다시 시도해 주세요.','Please try again.'), tone: 'error' })}
       >
-        오류 토스트
+        {L(lang,'오류 토스트','Error toast')}
       </Button>
     </Row>
   );
 }
 
-function TagDemo() {
-  const [tags, setTags] = useState(['디자인', '개발', '기획']);
+function TagDemo({ lang }: { lang: Lang }) {
+  const [tags, setTags] = useState([L(lang,'디자인','Design'), L(lang,'개발','Dev'), L(lang,'기획','Planning')]);
   return (
     <Row>
       {tags.map((tag) => (
@@ -149,12 +154,12 @@ function TagDemo() {
           {tag}
         </Tag>
       ))}
-      {tags.length === 0 && <span>태그를 모두 지웠어요.</span>}
+      {tags.length === 0 && <span>{L(lang,'태그를 모두 지웠어요.','All tags removed.')}</span>}
     </Row>
   );
 }
 
-function PaginationDemo() {
+function PaginationDemo({ lang }: { lang: Lang }) {
   const [page, setPage] = useState(3);
   return <Pagination page={page} totalPages={12} onPageChange={setPage} />;
 }
@@ -175,13 +180,13 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '하드 섀도우와 눌림 모션을 가진 기본 버튼이에요.',
     descriptionEn: 'The core button with hard shadow and press motion.',
-    demo: () => (
+    demo: (lang) => (
       <Row>
-        <Button>기본</Button>
-        <Button variant="secondary">보조</Button>
-        <Button variant="danger">삭제</Button>
-        <Button variant="ghost">고스트</Button>
-        <Button loading>저장 중</Button>
+        <Button>{L(lang,'기본','Default')}</Button>
+        <Button variant="secondary">{L(lang,'보조','Secondary')}</Button>
+        <Button variant="danger">{L(lang,'삭제','Delete')}</Button>
+        <Button variant="ghost">{L(lang,'고스트','Ghost')}</Button>
+        <Button loading>{L(lang,'저장 중','Saving')}</Button>
       </Row>
     ),
     code: `<Button>기본</Button>\n<Button variant="secondary">보조</Button>\n<Button variant="danger">삭제</Button>\n<Button loading>저장 중</Button>`,
@@ -198,11 +203,11 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '상태나 숫자를 작게 표시하는 배지예요.',
     descriptionEn: 'A small badge for status or numbers.',
-    demo: () => (
+    demo: (lang) => (
       <Row>
-        <Badge>기본</Badge>
+        <Badge>{L(lang,'기본','Default')}</Badge>
         <Badge numeric dot>D-7</Badge>
-        <Badge strikethrough>마감</Badge>
+        <Badge strikethrough>{L(lang,'마감','Closed')}</Badge>
       </Row>
     ),
     code: `<Badge>기본</Badge>\n<Badge numeric dot>D-7</Badge>`,
@@ -219,7 +224,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '닫기 버튼을 붙일 수 있는 태그예요.',
     descriptionEn: 'A tag with an optional close button.',
-    demo: () => <TagDemo />,
+    demo: (lang) => <TagDemo lang={lang} />,
     code: `<Tag tone="accent" closable onClose={remove}>디자인</Tag>`,
     props: [
       { name: 'tone', type: "'default' | 'accent' | 'positive' | 'negative' | 'muted'", defaultValue: "'default'" },
@@ -232,9 +237,9 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '이미지가 없거나 실패하면 이니셜을 보여줘요. 기본은 각진 형태예요.',
     descriptionEn: 'Shows initials when the image is missing or fails. Square by default.',
-    demo: () => (
+    demo: (lang) => (
       <Row>
-        <Avatar fallback="김" />
+        <Avatar fallback={L(lang,'김','Kim')} />
         <Avatar fallback="AB" shape="circle" />
         <Avatar fallback="XL" size="xl" />
       </Row>
@@ -252,13 +257,13 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '아바타를 겹쳐 쌓고 초과분은 +N 칩으로 표시해요.',
     descriptionEn: 'Stacks avatars and collapses overflow into a +N chip.',
-    demo: () => (
+    demo: (lang) => (
       <AvatarGroup max={3}>
-        <Avatar fallback="가" />
-        <Avatar fallback="나" />
-        <Avatar fallback="다" />
-        <Avatar fallback="라" />
-        <Avatar fallback="마" />
+        <Avatar fallback={L(lang,'가','A')} />
+        <Avatar fallback={L(lang,'나','B')} />
+        <Avatar fallback={L(lang,'다','C')} />
+        <Avatar fallback={L(lang,'라','D')} />
+        <Avatar fallback={L(lang,'마','E')} />
       </AvatarGroup>
     ),
     code: `<AvatarGroup max={3}>\n  <Avatar fallback="가" /> ...\n</AvatarGroup>`,
@@ -273,7 +278,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '키보드 단축키를 표시해요.',
     descriptionEn: 'Displays a keyboard shortcut.',
-    demo: () => (
+    demo: (lang) => (
       <Row>
         <Kbd>⌘</Kbd> + <Kbd>K</Kbd>
       </Row>
@@ -287,10 +292,10 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '라벨을 넣을 수 있는 구분선이에요.',
     descriptionEn: 'A divider with an optional label.',
-    demo: () => (
+    demo: (lang) => (
       <Stack>
         <Separator />
-        <Separator label="또는" />
+        <Separator label={L(lang,'또는','or')} />
       </Stack>
     ),
     code: `<Separator label="또는" />`,
@@ -305,7 +310,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '일반',
     description: '로딩 상태를 알리는 스피너예요.',
     descriptionEn: 'A spinner that signals loading.',
-    demo: () => (
+    demo: (lang) => (
       <Row>
         <Spinner size="sm" />
         <Spinner />
@@ -324,11 +329,11 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '라벨, 도움말, 오류 메시지를 갖춘 텍스트 입력이에요.',
     descriptionEn: 'Text input with label, helper text and error message.',
-    demo: () => (
+    demo: (lang) => (
       <Stack>
-        <Input label="이메일" placeholder="you@example.com" />
-        <Input label="금액" numeric defaultValue="1,200,000" helperText="숫자 정렬 적용" />
-        <Input label="이름" error="필수 입력 항목이에요" />
+        <Input label={L(lang,'이메일','Email')} placeholder="you@example.com" />
+        <Input label={L(lang,'금액','Amount')} numeric defaultValue="1,200,000" helperText={L(lang,'숫자 정렬 적용','Numeric alignment')} />
+        <Input label={L(lang,'이름','Name')} error={L(lang,'필수 입력 항목이에요','This field is required')} />
       </Stack>
     ),
     code: `<Input label="이메일" placeholder="you@example.com" />`,
@@ -345,7 +350,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: 'Input과 같은 필드 패턴의 여러 줄 입력이에요.',
     descriptionEn: 'Multi-line input with the same field pattern as Input.',
-    demo: () => <Textarea label="메모" placeholder="내용을 입력하세요" rows={3} />,
+    demo: (lang) => <Textarea label={L(lang,'메모','Memo')} placeholder={L(lang,'내용을 입력하세요','Enter text')} rows={3} />,
     code: `<Textarea label="메모" rows={3} />`,
     props: [
       { name: 'label / helperText / error', type: 'ReactNode' },
@@ -358,13 +363,13 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '옵션 배열이나 option 자식으로 쓰는 셀렉트예요.',
     descriptionEn: 'Select using an options array or option children.',
-    demo: () => (
+    demo: (lang) => (
       <Select
-        label="등급"
-        placeholder="선택하세요"
+        label={L(lang,'등급','Grade')}
+        placeholder={L(lang,'선택하세요','Select')}
         options={[
-          { value: 'a', label: 'A등급' },
-          { value: 'b', label: 'B등급' },
+          { value: 'a', label: L(lang,'A등급','Grade A') },
+          { value: 'b', label: L(lang,'B등급','Grade B') },
         ]}
       />
     ),
@@ -381,10 +386,10 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '설명과 중간 상태(indeterminate)를 지원하는 체크박스예요.',
     descriptionEn: 'Checkbox with description and indeterminate state.',
-    demo: () => (
+    demo: (lang) => (
       <Stack>
-        <Checkbox label="이용약관에 동의합니다" defaultChecked />
-        <Checkbox label="전체 선택" indeterminate description="일부만 선택됨" />
+        <Checkbox label={L(lang,'이용약관에 동의합니다','I agree to the terms')} defaultChecked />
+        <Checkbox label={L(lang,'전체 선택','Select all')} indeterminate description={L(lang,'일부만 선택됨','Partially selected')} />
       </Stack>
     ),
     code: `<Checkbox label="동의합니다" defaultChecked />`,
@@ -400,8 +405,8 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '켜고 끄는 스위치예요. 제어/비제어 모두 지원해요.',
     descriptionEn: 'A toggle switch. Controlled and uncontrolled.',
-    demo: () => (
-      <Switch label="푸시 알림" description="중요한 소식만 보내요" defaultChecked />
+    demo: (lang) => (
+      <Switch label={L(lang,'푸시 알림','Push notifications')} description={L(lang,'중요한 소식만 보내요','Only important updates')} defaultChecked />
     ),
     code: `<Switch label="푸시 알림" defaultChecked />`,
     props: [
@@ -416,9 +421,9 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '옵션 배열로 만드는 라디오 그룹이에요.',
     descriptionEn: 'Radio group built from an options array.',
-    demo: () => (
+    demo: (lang) => (
       <RadioGroup
-        label="배송 방법"
+        label={L(lang,'배송 방법','Shipping')}
         defaultValue="fast"
         options={[
           { value: 'fast', label: '빠른 배송', description: '내일 도착' },
@@ -439,7 +444,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '스테퍼 버튼과 범위 제한이 있는 숫자 입력이에요.',
     descriptionEn: 'Number input with stepper buttons and range limits.',
-    demo: () => <InputNumber label="수량" defaultValue={3} min={0} max={10} />,
+    demo: (lang) => <InputNumber label={L(lang,'수량','Quantity')} defaultValue={3} min={0} max={10} />,
     code: `<InputNumber label="수량" min={0} max={10} />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'number | null' },
@@ -453,7 +458,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '채워진 트랙과 각진 썸을 가진 슬라이더예요.',
     descriptionEn: 'Slider with filled track and square thumb.',
-    demo: () => <Slider label="볼륨" defaultValue={60} showValue />,
+    demo: (lang) => <Slider label={L(lang,'볼륨','Volume')} defaultValue={60} showValue />,
     code: `<Slider label="볼륨" defaultValue={60} showValue />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'number' },
@@ -467,7 +472,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '반쪽 별을 지원하는 별점 입력이에요. 같은 별을 다시 누르면 초기화돼요.',
     descriptionEn: 'Star rating with half-star support. Click again to clear.',
-    demo: () => <Rate allowHalf defaultValue={3.5} />,
+    demo: (lang) => <Rate allowHalf defaultValue={3.5} />,
     code: `<Rate allowHalf defaultValue={3.5} />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'number' },
@@ -481,12 +486,12 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '기간 전환 같은 단일 선택 세그먼트 컨트롤이에요.',
     descriptionEn: 'Segmented control for single selection like period switching.',
-    demo: () => (
+    demo: (lang) => (
       <Segmented
         options={[
-          { value: 'day', label: '일간' },
-          { value: 'week', label: '주간' },
-          { value: 'month', label: '월간' },
+          { value: 'day', label: L(lang,'일간','Daily') },
+          { value: 'week', label: L(lang,'주간','Weekly') },
+          { value: 'month', label: L(lang,'월간','Monthly') },
         ]}
       />
     ),
@@ -503,7 +508,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '달력 팝오버에서 날짜를 고르는 입력이에요.',
     descriptionEn: 'Date input with a calendar popover.',
-    demo: () => <DatePicker label="시작일" clearable />,
+    demo: (lang) => <DatePicker label={L(lang,'시작일','Start date')} clearable />,
     code: `<DatePicker label="시작일" clearable />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'Date | null' },
@@ -517,7 +522,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '단독으로 쓸 수 있는 달력이에요.',
     descriptionEn: 'A standalone calendar.',
-    demo: () => <Calendar />,
+    demo: (lang) => <Calendar />,
     code: `<Calendar value={date} onSelect={setDate} />`,
     props: [
       { name: 'value / onSelect', type: 'Date | null / (date: Date) => void' },
@@ -530,13 +535,13 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '하드 섀도우 카드와 헤더/본문/푸터 서브 컴포넌트예요.',
     descriptionEn: 'Hard-shadow card with header/body/footer subcomponents.',
-    demo: () => (
+    demo: (lang) => (
       <Card>
         <CardHeader>
-          <CardTitle>프로젝트 rawkit</CardTitle>
-          <CardDescription>브루탈리즘 컴포넌트 라이브러리</CardDescription>
+          <CardTitle>{L(lang,'프로젝트 rawkit','Project rawkit')}</CardTitle>
+          <CardDescription>{L(lang,'브루탈리즘 컴포넌트 라이브러리','Brutalist component library')}</CardDescription>
         </CardHeader>
-        <CardContent>하드 섀도우와 굵은 보더가 기본 골격이에요.</CardContent>
+        <CardContent>{L(lang,'하드 섀도우와 굵은 보더가 기본 골격이에요.','Hard shadows and bold borders form the frame.')}</CardContent>
       </Card>
     ),
     code: `<Card>\n  <CardHeader><CardTitle>제목</CardTitle></CardHeader>\n  <CardContent>내용</CardContent>\n</Card>`,
@@ -551,24 +556,24 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '숫자 열 정렬을 지원하는 테이블이에요.',
     descriptionEn: 'Table with numeric column alignment.',
-    demo: () => (
+    demo: (lang) => (
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>이름</TableHead>
-            <TableHead>상태</TableHead>
-            <TableHead align="right" numeric>금액</TableHead>
+            <TableHead>{L(lang,'이름','Name')}</TableHead>
+            <TableHead>{L(lang,'상태','Status')}</TableHead>
+            <TableHead align="right" numeric>{L(lang,'금액','Amount')}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell>김 rawkit</TableCell>
-            <TableCell><Badge size="sm">완료</Badge></TableCell>
+            <TableCell>{L(lang,'김 rawkit','Kim rawkit')}</TableCell>
+            <TableCell><Badge size="sm">{L(lang,'완료','Done')}</Badge></TableCell>
             <TableCell align="right" numeric>120,000</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell>이 토큰</TableCell>
-            <TableCell><Badge size="sm">진행 중</Badge></TableCell>
+            <TableCell>{L(lang,'이 토큰','Lee token')}</TableCell>
+            <TableCell><Badge size="sm">{L(lang,'진행 중','In progress')}</Badge></TableCell>
             <TableCell align="right" numeric>84,500</TableCell>
           </TableRow>
         </TableBody>
@@ -586,14 +591,14 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '큰 숫자와 증감을 보여주는 통계 블록이에요.',
     descriptionEn: 'Statistic block with big number and delta.',
-    demo: () => (
+    demo: (lang) => (
       <Statistic
-        label="이번 달 매출"
+        label={L(lang,'이번 달 매출','Revenue this month')}
         value="1,240"
-        suffix="만원"
+        suffix={L(lang,'만원','0k KRW')}
         delta="+12.4%"
         deltaTone="positive"
-        description="전월 대비"
+        description={L(lang,'전월 대비','vs last month')}
       />
     ),
     code: `<Statistic label="매출" value="1,240" suffix="만원" delta="+12.4%" deltaTone="positive" />`,
@@ -609,9 +614,9 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '진행률을 막대로 보여줘요.',
     descriptionEn: 'Shows progress as a bar.',
-    demo: () => (
+    demo: (lang) => (
       <Stack>
-        <Progress value={72} label="목표 달성률" showValue />
+        <Progress value={72} label={L(lang,'목표 달성률','Goal progress')} showValue />
         <Progress value={30} tone="positive" size="sm" />
       </Stack>
     ),
@@ -628,12 +633,12 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '시간 순 이벤트 목록이에요.',
     descriptionEn: 'A chronological list of events.',
-    demo: () => (
+    demo: (lang) => (
       <Timeline
         items={[
           { key: '1', title: '배포 완료', time: '16:30', tone: 'positive', description: '컴포넌트 16종 추가' },
           { key: '2', title: '검토 중', time: '15:47', description: '단톡방 리뷰' },
-          { key: '3', title: '레포 생성', time: '14:33', tone: 'muted' },
+          { key: '3', title: L(lang,'레포 생성','Repo created'), time: '14:33', tone: 'muted' },
         ]}
       />
     ),
@@ -646,11 +651,11 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '접었다 펼치는 패널이에요. single/multiple 모드를 지원해요.',
     descriptionEn: 'Collapsible panels. Supports single/multiple modes.',
-    demo: () => (
+    demo: (lang) => (
       <Accordion
         items={[
-          { value: '1', title: '테마는 어떻게 바꾸나요?', content: 'data-theme 속성이나 setTheme으로 바꿔요.' },
-          { value: '2', title: 'Tailwind가 필요한가요?', content: '아니요. 순수 CSS 변수로 동작해요.' },
+          { value: '1', title: L(lang,'테마는 어떻게 바꾸나요?','How do I switch themes?'), content: L(lang,'data-theme 속성이나 setTheme으로 바꿔요.','Use the data-theme attribute or setTheme.') },
+          { value: '2', title: L(lang,'Tailwind가 필요한가요?','Do I need Tailwind?'), content: L(lang,'아니요. 순수 CSS 변수로 동작해요.','No. It runs on pure CSS variables.') },
         ]}
       />
     ),
@@ -667,11 +672,11 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '데이터가 없을 때 보여주는 빈 상태예요.',
     descriptionEn: 'Empty state shown when there is no data.',
-    demo: () => (
+    demo: (lang) => (
       <Empty
-        title="검색 결과가 없어요"
-        description="다른 키워드로 시도해 보세요."
-        action={<Button size="sm" variant="secondary">필터 초기화</Button>}
+        title={L(lang,'검색 결과가 없어요','No results')}
+        description={L(lang,'다른 키워드로 시도해 보세요.','Try a different keyword.')}
+        action={<Button size="sm" variant="secondary">{L(lang,'필터 초기화','Reset filters')}</Button>}
       />
     ),
     code: `<Empty title="검색 결과가 없어요" />`,
@@ -683,7 +688,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '데이터 표시',
     description: '로딩 중 자리 표시자예요.',
     descriptionEn: 'Placeholder shown while loading.',
-    demo: () => (
+    demo: (lang) => (
       <Stack>
         <Skeleton variant="rect" height="3rem" />
         <Skeleton lines={3} />
@@ -701,11 +706,11 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '피드백',
     description: '톤별 역할(role)이 구분되는 알림 박스예요.',
     descriptionEn: 'Alert box with tone-based roles.',
-    demo: () => (
+    demo: (lang) => (
       <Stack>
-        <Alert tone="positive" title="저장 완료">변경 사항이 반영됐어요.</Alert>
-        <Alert tone="warning" title="주의">삭제하면 되돌릴 수 없어요.</Alert>
-        <Alert tone="error" title="오류" onClose={() => {}}>네트워크를 확인해 주세요.</Alert>
+        <Alert tone="positive" title={L(lang,'저장 완료','Saved')}>{L(lang,'변경 사항이 반영됐어요.','Your changes were applied.')}</Alert>
+        <Alert tone="warning" title={L(lang,'주의','Warning')}>{L(lang,'삭제하면 되돌릴 수 없어요.','This cannot be undone.')}</Alert>
+        <Alert tone="error" title={L(lang,'오류','Error')} onClose={() => {}}>{L(lang,'네트워크를 확인해 주세요.','Check your network.')}</Alert>
       </Stack>
     ),
     code: `<Alert tone="warning" title="주의">내용</Alert>`,
@@ -720,7 +725,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '피드백',
     description: 'ToastProvider와 useToast로 띄우는 토스트예요.',
     descriptionEn: 'Toasts via ToastProvider and useToast.',
-    demo: () => <ToastDemo />,
+    demo: (lang) => <ToastDemo lang={lang} />,
     code: `const { toast } = useToast();\ntoast({ title: '저장 완료', message: '...' });`,
     props: [
       { name: 'ToastProvider position', type: 'ToastPosition', defaultValue: "'bottom-center'" },
@@ -734,16 +739,16 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '내비게이션',
     description: '화살표 키 이동을 지원하는 탭이에요.',
     descriptionEn: 'Tabs with arrow-key navigation.',
-    demo: () => (
+    demo: (lang) => (
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">개요</TabsTrigger>
-          <TabsTrigger value="spec">스펙</TabsTrigger>
-          <TabsTrigger value="review">리뷰</TabsTrigger>
+          <TabsTrigger value="overview">{L(lang,'개요','Overview')}</TabsTrigger>
+          <TabsTrigger value="spec">{L(lang,'스펙','Specs')}</TabsTrigger>
+          <TabsTrigger value="review">{L(lang,'리뷰','Reviews')}</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview">화살표 키로 탭을 이동할 수 있어요.</TabsContent>
-        <TabsContent value="spec">의존성 0, CSS 토큰 기반.</TabsContent>
-        <TabsContent value="review">아직 리뷰가 없어요.</TabsContent>
+        <TabsContent value="overview">{L(lang,'화살표 키로 탭을 이동할 수 있어요.','Use arrow keys to move between tabs.')}</TabsContent>
+        <TabsContent value="spec">{L(lang,'의존성 0, CSS 토큰 기반.','Zero dependencies, CSS tokens.')}</TabsContent>
+        <TabsContent value="review">{L(lang,'아직 리뷰가 없어요.','No reviews yet.')}</TabsContent>
       </Tabs>
     ),
     code: `<Tabs defaultValue="a">\n  <TabsList><TabsTrigger value="a">개요</TabsTrigger></TabsList>\n  <TabsContent value="a">내용</TabsContent>\n</Tabs>`,
@@ -758,12 +763,12 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '내비게이션',
     description: '현재 위치 경로를 보여줘요.',
     descriptionEn: 'Shows the current location path.',
-    demo: () => (
+    demo: (lang) => (
       <Breadcrumb
         items={[
-          { label: '홈', href: '/' },
-          { label: '컴포넌트', href: '/components' },
-          { label: '버튼' },
+          { label: L(lang,'홈','Home'), href: '/' },
+          { label: L(lang,'컴포넌트','Components'), href: '/components' },
+          { label: L(lang,'버튼','Button') },
         ]}
       />
     ),
@@ -779,7 +784,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '내비게이션',
     description: '말줄임을 자동 처리하는 페이지네이션이에요.',
     descriptionEn: 'Pagination with automatic ellipsis.',
-    demo: () => <PaginationDemo />,
+    demo: (lang) => <PaginationDemo lang={lang} />,
     code: `<Pagination page={page} totalPages={12} onPageChange={setPage} />`,
     props: [
       { name: 'page / totalPages / onPageChange', type: 'number', description: '필수' },
@@ -792,13 +797,13 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '내비게이션',
     description: '단계 진행 상태를 보여줘요.',
     descriptionEn: 'Shows step progress.',
-    demo: () => (
+    demo: (lang) => (
       <Steps
         current={1}
         items={[
           { key: 'a', title: '정보 입력', description: '기본 정보' },
           { key: 'b', title: '확인', description: '내용 검토' },
-          { key: 'c', title: '완료' },
+          { key: 'c', title: L(lang,'완료','Done') },
         ]}
       />
     ),
@@ -814,7 +819,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '오버레이',
     description: '포털 렌더링, 포커스 트랩, 중첩 모달 순서를 지원하는 모달이에요.',
     descriptionEn: 'Modal with portal rendering, focus trap and nested ordering.',
-    demo: () => <ModalDemo />,
+    demo: (lang) => <ModalDemo lang={lang} />,
     code: `<Modal open={open} onClose={close} title="제목">내용</Modal>`,
     props: [
       { name: 'open / onClose', type: 'boolean / () => void', description: '필수' },
@@ -829,7 +834,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '오버레이',
     description: '네 방향에서 슬라이드되는 드로어예요.',
     descriptionEn: 'Drawer sliding from any of four sides.',
-    demo: () => <DrawerDemo />,
+    demo: (lang) => <DrawerDemo lang={lang} />,
     code: `<Drawer open={open} onClose={close} side="right" title="필터">내용</Drawer>`,
     props: [
       { name: 'open / onClose', type: 'boolean / () => void', description: '필수' },
@@ -843,13 +848,13 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '오버레이',
     description: '위험 항목과 구분선을 지원하는 드롭다운 메뉴예요.',
     descriptionEn: 'Dropdown menu with danger items and separators.',
-    demo: () => (
+    demo: (lang) => (
       <DropdownMenu
-        trigger={<Button variant="secondary">메뉴 ▾</Button>}
+        trigger={<Button variant="secondary">{L(lang,'메뉴 ▾','Menu ▾')}</Button>}
         items={[
-          { key: 'edit', label: '수정하기' },
-          { key: 'copy', label: '복제하기' },
-          { key: 'del', label: '삭제하기', danger: true, separatorBefore: true },
+          { key: 'edit', label: L(lang,'수정하기','Edit') },
+          { key: 'copy', label: L(lang,'복제하기','Duplicate') },
+          { key: 'del', label: L(lang,'삭제하기','Delete'), danger: true, separatorBefore: true },
         ]}
       />
     ),
@@ -865,9 +870,9 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '오버레이',
     description: '네 방향 정렬을 지원하는 팝오버예요.',
     descriptionEn: 'Popover with four-side alignment.',
-    demo: () => (
-      <Popover trigger={<Button variant="secondary">팝오버</Button>} title="팝오버 제목">
-        바깥을 클릭하거나 Esc를 누르면 닫혀요.
+    demo: (lang) => (
+      <Popover trigger={<Button variant="secondary">{L(lang,'팝오버','Popover')}</Button>} title={L(lang,'팝오버 제목','Popover title')}>
+        {L(lang,'바깥을 클릭하거나 Esc를 누르면 닫혀요.','Click outside or press Esc to close.')}
       </Popover>
     ),
     code: `<Popover trigger={<Button>열기</Button>} title="제목">내용</Popover>`,
@@ -883,9 +888,9 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '오버레이',
     description: '호버 지연과 포커스, Esc 닫기를 지원하는 툴팁이에요.',
     descriptionEn: 'Tooltip with hover delay, focus and Esc to close.',
-    demo: () => (
-      <Tooltip content="툴팁이에요">
-        <Button variant="ghost">호버해 보세요</Button>
+    demo: (lang) => (
+      <Tooltip content={L(lang,'툴팁이에요','This is a tooltip')}>
+        <Button variant="ghost">{L(lang,'호버해 보세요','Hover me')}</Button>
       </Tooltip>
     ),
     code: `<Tooltip content="도움말"><Button>버튼</Button></Tooltip>`,

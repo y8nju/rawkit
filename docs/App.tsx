@@ -52,17 +52,11 @@ function ThemeSwitcher() {
     <DropdownMenu
       align="end"
       trigger={
-        <button type="button" className="docs-theme-dropdown" aria-label="Theme">
-          <span
-            className="docs-theme-swatch"
-            style={{
-              backgroundColor: current.preview.paper,
-              borderColor: current.preview.line,
-            }}
-          >
-            <span style={{ backgroundColor: current.preview.accent }} />
-          </span>
-          {current.tag} ▾
+        <button type="button" className="docs-theme-dropdown" aria-label="Theme" title={current.name}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" />
+          </svg>
         </button>
       }
       items={THEMES.map((item) => ({
@@ -137,6 +131,8 @@ function Layout({ children }: { children: ReactNode }) {
           <NavLink to="/themes" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
             {t.themes}
           </NavLink>
+        </nav>
+        <div className="docs-topbar-theme">
           <a
             className="docs-github-link"
             href="https://github.com/y8nju/rawkit"
@@ -147,16 +143,16 @@ function Layout({ children }: { children: ReactNode }) {
           >
             <GitHubIcon />
           </a>
-        </nav>
-        <div className="docs-topbar-theme">
+          <span className="docs-header-divider" aria-hidden="true" />
           <button
             type="button"
             className="docs-lang-btn"
             onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
             aria-label="Switch language"
           >
-            {lang === 'ko' ? 'EN' : '한국어'}
+            {lang === 'ko' ? 'EN' : 'KO'}
           </button>
+          <span className="docs-header-divider" aria-hidden="true" />
           <ThemeSwitcher />
         </div>
         </div>
@@ -446,7 +442,6 @@ function ComponentPage() {
   const { slug } = useParams();
   const entry = findComponent(slug);
   if (!entry) return <Navigate to="/components" replace />;
-  const Demo = entry.demo;
   const importName =
     entry.slug === 'toast'
       ? 'ToastProvider, useToast'
@@ -466,7 +461,7 @@ function ComponentPage() {
         <p className="docs-lead">{lang === 'en' ? entry.descriptionEn : entry.description}</p>
 
         <div className="docs-preview" id="preview">
-          <Demo />
+          {entry.demo(lang)}
         </div>
 
         <h2 className="docs-h2" id="usage">{t.usage}</h2>
@@ -487,7 +482,7 @@ function ComponentPage() {
               <div className="docs-api-body">
                 <p>
                   <span className="docs-api-label">{t.description}</span>
-                  {prop.description ?? t.propFallback}
+                  {(lang === 'en' ? prop.descriptionEn : prop.description) ?? t.propFallback}
                 </p>
                 <p>
                   <span className="docs-api-label">{t.type}</span>
