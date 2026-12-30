@@ -36,6 +36,18 @@ import 'rawkit/base.css';        // (선택) 전역 스타일: body 배경/폰�
 
 `styles.css`는 위 세 파일을 모두 포함합니다. 전역 스타일이 호스트 앱과 충돌하면 `base.css`를 빼고 `tokens.css` + `components.css`만 불러오세요.
 
+### Tailwind CSS v4와 함께 쓰기 (하이브리드)
+
+rawkit 코어는 Tailwind 없이 동작하지만, Tailwind v4 프로젝트에서는 토큰을 유틸리티로도 쓸 수 있습니다. 전역 CSS에서 아래 순서로 불러오세요.
+
+```css
+@import "tailwindcss";
+@import "rawkit/styles.css";
+@import "rawkit/tailwind.css";
+```
+
+`rawkit/tailwind.css`는 `@theme inline`으로 rawkit 토큰을 Tailwind 테마 변수에 연결합니다. `bg-paper`, `text-ink`, `border-line`, `shadow-card`, `rounded-rawkit`, `font-title` 같은 유틸리티가 활성 테마(`data-theme`)를 따라가며, 테마를 바꿔도 다시 빌드할 필요가 없습니다.
+
 ---
 
 ## 테마 적용법

@@ -1,0 +1,52 @@
+/*
+ * rawkit × Tailwind CSS v4 bridge.
+ *
+ * Usage (Tailwind v4):
+ *   @import "tailwindcss";
+ *   @import "rawkit/styles.css";
+ *   @import "rawkit/tailwind.css";
+ *
+ * Maps rawkit design tokens to Tailwind theme variables so utilities
+ * like bg-paper, text-ink, border-line, shadow-card, rounded-rawkit
+ * and font-title follow the active rawkit theme (data-theme).
+ * `@theme inline` keeps the var() references live, so switching
+ * data-theme restyles utilities without rebuilding.
+ */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-positive: var(--accent-positive);
+  --color-positive-bg: var(--accent-positive-bg);
+  --color-negative: var(--accent-negative);
+  --color-negative-bg: var(--accent-negative-bg);
+  --color-negative-ink: var(--accent-negative-ink);
+  --color-negative-solid: var(--accent-negative-solid);
+  --color-overlay: var(--overlay);
+  --color-table-head: var(--table-head-bg);
+  --color-table-head-ink: var(--table-head-ink);
+  --color-palette-1: var(--palette-1);
+  --color-palette-2: var(--palette-2);
+  --color-palette-3: var(--palette-3);
+  --color-palette-4: var(--palette-4);
+  --color-palette-5: var(--palette-5);
+
+  --font-title: var(--font-title);
+  --font-body: var(--font-body);
+  --font-num: var(--font-num);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-btn: var(--shadow-btn);
+  --shadow-btn-hover: var(--shadow-btn-hover);
+
+  --radius-rawkit: var(--radius);
+}
