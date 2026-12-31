@@ -304,10 +304,10 @@ const PACKAGE_MANAGERS = ['pnpm', 'npm', 'yarn', 'bun'] as const;
 type PackageManager = (typeof PACKAGE_MANAGERS)[number];
 
 const INSTALL_COMMANDS: Record<PackageManager, string> = {
-  pnpm: 'pnpm add rawkit',
-  npm: 'npm install rawkit',
-  yarn: 'yarn add rawkit',
-  bun: 'bun add rawkit',
+  pnpm: 'pnpm add github:y8nju/rawkit',
+  npm: 'npm install github:y8nju/rawkit',
+  yarn: 'yarn add github:y8nju/rawkit',
+  bun: 'bun add github:y8nju/rawkit',
 };
 
 function InstallCommand() {

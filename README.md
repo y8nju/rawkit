@@ -13,7 +13,7 @@
 ## 설치
 
 ```bash
-npm install rawkit
+npm install github:y8nju/rawkit
 ```
 
 > `react >= 18`이 프로젝트에 설치되어 있어야 합니다.
