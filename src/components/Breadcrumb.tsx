@@ -11,16 +11,18 @@ export interface BreadcrumbItem {
 export interface BreadcrumbProps {
   items: readonly BreadcrumbItem[];
   separator?: ReactNode;
+  ariaLabel?: string;
   className?: string;
 }
 
 export function Breadcrumb({
   items,
   separator = '/',
+  ariaLabel = 'breadcrumb',
   className,
 }: BreadcrumbProps) {
   return (
-    <nav className={cn('rawkit-breadcrumb', className)} aria-label="breadcrumb">
+    <nav className={cn('rawkit-breadcrumb', className)} aria-label={ariaLabel}>
       <ol className="rawkit-breadcrumb-list">
         {items.map((item, i) => {
           const isLast = i === items.length - 1;

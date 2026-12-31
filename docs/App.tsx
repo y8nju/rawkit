@@ -46,14 +46,14 @@ function ScrollToTop() {
 }
 
 function ThemeSwitcher() {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const { theme, setTheme } = useTheme();
   const current = THEMES.find((item) => item.id === theme) ?? THEMES[0];
   return (
     <DropdownMenu
       align="end"
       trigger={
-        <button type="button" className="docs-theme-dropdown" aria-label="Theme" title={lang === 'en' ? current.nameEn : current.name}>
+        <button type="button" className="docs-theme-dropdown" aria-label={t.themeSwitcher} title={lang === 'en' ? current.nameEn : current.name}>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
             <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
             <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" />
@@ -167,7 +167,7 @@ function Layout({ children }: { children: ReactNode }) {
             type="button"
             className="docs-lang-btn"
             onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
-            aria-label="Switch language"
+            aria-label={t.switchLanguage}
           >
             {lang === 'ko' ? 'EN' : 'KO'}
           </button>
@@ -616,7 +616,7 @@ function ComponentPage() {
               <summary>
                 <code className="docs-api-name">{lang === 'en' ? (prop.nameEn ?? prop.name) : prop.name}</code>
                 <code className="docs-api-type">{lang === 'en' ? (prop.typeEn ?? prop.type) : prop.type}</code>
-                <code className="docs-api-default">{prop.defaultValue ?? '—'}</code>
+                <code className="docs-api-default">{(lang === 'en' ? (prop.defaultValueEn ?? prop.defaultValue) : prop.defaultValue) ?? '—'}</code>
               </summary>
               <div className="docs-api-body">
                 <p>
@@ -629,7 +629,7 @@ function ComponentPage() {
                 </p>
                 <p>
                   <span className="docs-api-label">{t.defaultValue}</span>
-                  <code>{prop.defaultValue ?? '—'}</code>
+                  <code>{(lang === 'en' ? (prop.defaultValueEn ?? prop.defaultValue) : prop.defaultValue) ?? '—'}</code>
                 </p>
               </div>
             </details>

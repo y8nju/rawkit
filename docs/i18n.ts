@@ -89,6 +89,8 @@ const ko = {
   copyCode: '코드 복사',
   copiedCode: '복사됨',
   packageManager: '패키지 매니저',
+  themeSwitcher: '테마 선택',
+  switchLanguage: '언어 전환',
   footer: 'rawkit — 브루탈리즘 React 컴포넌트 라이브러리 · MIT License · ',
 };
 
@@ -172,6 +174,8 @@ const en: typeof ko = {
   copyCode: 'Copy code',
   copiedCode: 'Copied',
   packageManager: 'Package manager',
+  themeSwitcher: 'Select theme',
+  switchLanguage: 'Switch language',
   footer: 'rawkit — brutalist React component library · MIT License · ',
 };
 

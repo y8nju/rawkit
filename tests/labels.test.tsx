@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Avatar } from '../src/components/Avatar.js';
 import { AvatarGroup } from '../src/components/AvatarGroup.js';
+import { Breadcrumb } from '../src/components/Breadcrumb.js';
 import { Calendar, DatePicker } from '../src/components/DatePicker.js';
 import { InputNumber } from '../src/components/InputNumber.js';
 import { Pagination } from '../src/components/Pagination.js';
@@ -153,5 +154,14 @@ describe('localizable labels', () => {
     expect(screen.getByLabelText('Dismiss notification')).toBeTruthy();
     fireEvent.click(screen.getByText('option'));
     expect(screen.getByLabelText('Dismiss this')).toBeTruthy();
+  });
+
+  it('Breadcrumb uses custom aria label and keeps English default', () => {
+    const { rerender } = render(
+      <Breadcrumb ariaLabel="현재 위치" items={[{ label: '홈', href: '/' }, { label: '버튼' }]} />
+    );
+    expect(screen.getByLabelText('현재 위치')).toBeTruthy();
+    rerender(<Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Button' }]} />);
+    expect(screen.getByLabelText('breadcrumb')).toBeTruthy();
   });
 });

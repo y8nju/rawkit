@@ -63,6 +63,7 @@ export interface PropRow {
   type: string;
   typeEn?: string;
   defaultValue?: string;
+  defaultValueEn?: string;
   description?: string;
   descriptionEn?: string;
 }
@@ -344,7 +345,7 @@ export const COMPONENTS: ComponentEntry[] = [
     code: `<Spinner />`,
     props: [
       { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'" },
-      { name: 'label', type: 'string', defaultValue: "'로딩 중'" },
+      { name: 'label', type: 'string', defaultValue: "'로딩 중'", defaultValueEn: "'Loading'", description: '접근성 로딩 라벨 (언어에 맞는 라벨 전달)', descriptionEn: 'Accessible loading label (pass a localized label; the library default is Korean)' },
     ],
   },
   {
@@ -846,6 +847,7 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'Shows the current location path.',
     demo: (lang) => (
       <Breadcrumb
+        ariaLabel={L(lang,'현재 위치','Breadcrumb')}
         items={[
           { label: L(lang,'홈','Home'), href: '/' },
           { label: L(lang,'컴포넌트','Components'), href: '/components' },
@@ -858,6 +860,7 @@ export const COMPONENTS: ComponentEntry[] = [
     props: [
       { name: 'items', type: 'BreadcrumbItem[]', description: '{ label, href? }' },
       { name: 'separator', type: 'ReactNode', defaultValue: "'/'" },
+      { name: 'ariaLabel', type: 'string', defaultValue: "'breadcrumb'", description: '내비게이션 접근성 라벨', descriptionEn: 'Navigation accessible label' },
     ],
   },
   {
