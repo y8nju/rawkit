@@ -994,3 +994,133 @@
   height: 1rem;
   flex: none;
 }
+
+/* Code blocks: copy button + command block (shadcn-style) */
+.docs-code-wrap {
+  position: relative;
+  margin: 0 0 1rem;
+}
+
+.docs-code-wrap .docs-code {
+  margin: 0;
+  padding-right: 3rem;
+}
+
+.docs-copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+  border: var(--border-w-sm) solid transparent;
+  border-radius: var(--radius);
+  color: var(--ink-inverse);
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.docs-copy-btn:hover {
+  opacity: 1;
+  border-color: var(--line-soft);
+  background-color: var(--surface-muted);
+  color: var(--ink);
+}
+
+.docs-copy-btn:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.docs-command {
+  margin: 0 0 1rem;
+  background-color: var(--ink);
+  color: var(--ink-inverse);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
+  overflow: hidden;
+}
+
+.docs-hero .docs-command {
+  margin: 0;
+  min-width: min(26rem, 100%);
+}
+
+.docs-command-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: var(--border-w-sm) solid var(--line-soft);
+}
+
+.docs-command-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border: var(--border-w-sm) solid var(--line-soft);
+  border-radius: var(--radius);
+  opacity: 0.85;
+}
+
+.docs-command-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.docs-command-chip {
+  padding: 0.1875rem 0.625rem;
+  background: transparent;
+  border: var(--border-w-sm) solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-num);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.docs-command-chip:hover {
+  opacity: 1;
+}
+
+.docs-command-chip--active {
+  opacity: 1;
+  border-color: var(--line-soft);
+  background-color: var(--surface-muted);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.docs-command-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.docs-command-head .docs-copy-btn {
+  position: static;
+  margin-left: auto;
+  flex: none;
+}
+
+.docs-command-body {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-num);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}

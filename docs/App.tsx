@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Link,
   NavLink,
@@ -247,11 +247,118 @@ function DocsLayout({ children }: { children: ReactNode }) {
   );
 }
 
+function CopyButton({ text }: { text: string }) {
+  const { t } = useLang();
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
+  };
+  return (
+    <button
+      type="button"
+      className="docs-copy-btn"
+      onClick={copy}
+      aria-label={copied ? t.copiedCode : t.copyCode}
+      title={copied ? t.copiedCode : t.copyCode}
+    >
+      {copied ? (
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="m2.5 8.5 3.5 3.5 7-8" />
+        </svg>
+      ) : (
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <rect x="5" y="5" width="9" height="9" rx="1.5" />
+          <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
 function Code({ children }: { children: string }) {
   return (
-    <pre className="docs-code">
-      <code>{children}</code>
-    </pre>
+    <div className="docs-code-wrap">
+      <CopyButton text={children} />
+      <pre className="docs-code">
+        <code>{children}</code>
+      </pre>
+    </div>
+  );
+}
+
+const PACKAGE_MANAGERS = ['pnpm', 'npm', 'yarn', 'bun'] as const;
+type PackageManager = (typeof PACKAGE_MANAGERS)[number];
+
+const INSTALL_COMMANDS: Record<PackageManager, string> = {
+  pnpm: 'pnpm add rawkit',
+  npm: 'npm install rawkit',
+  yarn: 'yarn add rawkit',
+  bun: 'bun add rawkit',
+};
+
+function InstallCommand() {
+  const { t } = useLang();
+  const [pm, setPm] = useState<PackageManager>(() => {
+    try {
+      const saved = localStorage.getItem('rawkit_docs_pm');
+      return (PACKAGE_MANAGERS as readonly string[]).includes(saved ?? '')
+        ? (saved as PackageManager)
+        : 'npm';
+    } catch {
+      return 'npm';
+    }
+  });
+  const select = (next: PackageManager) => {
+    setPm(next);
+    try {
+      localStorage.setItem('rawkit_docs_pm', next);
+    } catch {
+      // ignore
+    }
+  };
+  const command = INSTALL_COMMANDS[pm];
+  return (
+    <div className="docs-command">
+      <div className="docs-command-head">
+        <span className="docs-command-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="m3 4 4 4-4 4" />
+            <path d="M8.5 12.5H13" />
+          </svg>
+        </span>
+        <div className="docs-command-chips" role="group" aria-label={t.packageManager}>
+          {PACKAGE_MANAGERS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              className={name === pm ? 'docs-command-chip docs-command-chip--active' : 'docs-command-chip'}
+              aria-pressed={name === pm}
+              onClick={() => select(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <CopyButton text={command} />
+      </div>
+      <pre className="docs-command-body">
+        <code>{command}</code>
+      </pre>
+    </div>
   );
 }
 
@@ -279,7 +386,7 @@ function HomePage() {
             </Button>
           </Link>
         </div>
-        <Code>{'npm install rawkit'}</Code>
+        <InstallCommand />
       </section>
 
       <section className="docs-home-section">
@@ -389,7 +496,7 @@ function InstallationPage() {
     <article>
       <h1 className="docs-page-title">{t.installation}</h1>
       <h2 className="docs-h2">{t.installPackage}</h2>
-      <Code>{'npm install rawkit'}</Code>
+      <InstallCommand />
       <h2 className="docs-h2">{t.installStyles}</h2>
       <Code>{lang === 'en'
         ? `// Import once at the app entry point
