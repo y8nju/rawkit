@@ -24,10 +24,23 @@ export interface CalendarProps {
   onSelect?: (date: Date) => void;
   min?: Date;
   max?: Date;
+  /** Weekday headings starting Sunday. Defaults to Korean single characters. */
+  weekdays?: readonly string[];
+  prevMonthLabel?: string;
+  nextMonthLabel?: string;
   className?: string;
 }
 
-export function Calendar({ value, onSelect, min, max, className }: CalendarProps) {
+export function Calendar({
+  value,
+  onSelect,
+  min,
+  max,
+  weekdays = WEEKDAYS,
+  prevMonthLabel = '이전 달',
+  nextMonthLabel = '다음 달',
+  className,
+}: CalendarProps) {
   const today = startOfDay(new Date());
   const [view, setView] = useState(() => {
     const base = value ?? today;
@@ -55,7 +68,7 @@ export function Calendar({ value, onSelect, min, max, className }: CalendarProps
         <button
           type="button"
           className="rawkit-calendar-nav"
-          aria-label="이전 달"
+          aria-label={prevMonthLabel}
           onClick={() => move(-1)}
         >
           ‹
@@ -66,14 +79,14 @@ export function Calendar({ value, onSelect, min, max, className }: CalendarProps
         <button
           type="button"
           className="rawkit-calendar-nav"
-          aria-label="다음 달"
+          aria-label={nextMonthLabel}
           onClick={() => move(1)}
         >
           ›
         </button>
       </div>
       <div className="rawkit-calendar-grid" role="grid">
-        {WEEKDAYS.map((day) => (
+        {weekdays.map((day) => (
           <span key={day} className="rawkit-calendar-weekday" aria-hidden="true">
             {day}
           </span>
@@ -118,6 +131,11 @@ export interface DatePickerProps {
   placeholder?: string;
   disabled?: boolean;
   clearable?: boolean;
+  clearLabel?: string;
+  /** Weekday headings starting Sunday, forwarded to Calendar. */
+  weekdays?: readonly string[];
+  prevMonthLabel?: string;
+  nextMonthLabel?: string;
   className?: string;
   containerClassName?: string;
 }
@@ -132,6 +150,10 @@ export function DatePicker({
   placeholder = '날짜 선택',
   disabled = false,
   clearable = false,
+  clearLabel = '날짜 지우기',
+  weekdays,
+  prevMonthLabel,
+  nextMonthLabel,
   className,
   containerClassName,
 }: DatePickerProps) {
@@ -173,7 +195,7 @@ export function DatePicker({
         <button
           type="button"
           className="rawkit-datepicker-clear"
-          aria-label="날짜 지우기"
+          aria-label={clearLabel}
           onClick={() => commit(null)}
         >
           ×
@@ -185,6 +207,9 @@ export function DatePicker({
             value={current}
             min={min}
             max={max}
+            weekdays={weekdays}
+            prevMonthLabel={prevMonthLabel}
+            nextMonthLabel={nextMonthLabel}
             onSelect={(date) => {
               commit(date);
               close();

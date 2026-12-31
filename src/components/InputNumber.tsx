@@ -17,6 +17,8 @@ export interface InputNumberProps {
   disabled?: boolean;
   /** Hide the +/- stepper buttons. */
   hideStepper?: boolean;
+  incrementLabel?: string;
+  decrementLabel?: string;
   className?: string;
   containerClassName?: string;
 }
@@ -34,6 +36,8 @@ export function InputNumber({
   placeholder,
   disabled = false,
   hideStepper = false,
+  incrementLabel = '증가',
+  decrementLabel = '감소',
   className,
   containerClassName,
 }: InputNumberProps) {
@@ -83,7 +87,7 @@ export function InputNumber({
         <span className="rawkit-input-number-stepper">
           <button
             type="button"
-            aria-label="증가"
+            aria-label={incrementLabel}
             disabled={disabled || (max !== undefined && (current ?? 0) >= max)}
             onClick={() => stepBy(1)}
           >
@@ -91,7 +95,7 @@ export function InputNumber({
           </button>
           <button
             type="button"
-            aria-label="감소"
+            aria-label={decrementLabel}
             disabled={disabled || (min !== undefined && (current ?? 0) <= min)}
             onClick={() => stepBy(-1)}
           >

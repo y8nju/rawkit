@@ -115,7 +115,11 @@ export {
   type BreadcrumbProps,
 } from './Breadcrumb.js';
 
-export { Pagination, type PaginationProps } from './Pagination.js';
+export {
+  Pagination,
+  type PaginationPageLabel,
+  type PaginationProps,
+} from './Pagination.js';
 
 export {
   Progress,
@@ -147,6 +151,7 @@ export {
 
 export {
   AvatarGroup,
+  type AvatarGroupOverflowLabel,
   type AvatarGroupProps,
 } from './AvatarGroup.js';
 
@@ -183,7 +188,12 @@ export {
   type PopoverSide,
 } from './Popover.js';
 
-export { Rate, type RateProps } from './Rate.js';
+export {
+  Rate,
+  type RateProps,
+  type RateRatingLabel,
+  type RateStarLabel,
+} from './Rate.js';
 
 export {
   Segmented,

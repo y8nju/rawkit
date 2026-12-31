@@ -84,6 +84,8 @@ export interface ToastOptions {
   /** Duration in milliseconds before auto-dismiss. Set 0 to persist. Default: 3200. */
   duration?: number;
   action?: ReactNode;
+  /** Close button label for this toast. Overrides the provider default. */
+  closeLabel?: string;
 }
 
 export interface ToastItem extends ToastOptions {
@@ -104,6 +106,8 @@ export interface ToastProviderProps {
   position?: ToastPosition;
   defaultDuration?: number;
   maxToasts?: number;
+  /** Default close button label for toasts without their own closeLabel. */
+  closeLabel?: string;
 }
 
 export function ToastProvider({
@@ -111,6 +115,7 @@ export function ToastProvider({
   position = 'bottom-center',
   defaultDuration = 3200,
   maxToasts = 4,
+  closeLabel = '알림 닫기',
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(
@@ -196,6 +201,7 @@ export function ToastProvider({
               message={item.message}
               tone={item.tone}
               action={item.action}
+              closeLabel={item.closeLabel ?? closeLabel}
               onClose={() => dismiss(item.id)}
             />
           ))}

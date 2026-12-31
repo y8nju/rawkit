@@ -59,7 +59,9 @@ const L = (lang: Lang, ko: string, en: string) => (lang === 'en' ? en : ko);
 
 export interface PropRow {
   name: string;
+  nameEn?: string;
   type: string;
+  typeEn?: string;
   defaultValue?: string;
   description?: string;
   descriptionEn?: string;
@@ -73,6 +75,7 @@ export interface ComponentEntry {
   descriptionEn: string;
   demo: (lang: Lang) => ReactNode;
   code: string;
+  codeEn?: string;
   props: PropRow[];
 }
 
@@ -91,6 +94,7 @@ function ModalDemo({ lang }: { lang: Lang }) {
       <Modal
         open={open}
         onClose={() => setOpen(false)}
+        closeLabel={L(lang,'닫기','Close')}
         title={L(lang,'모달 제목','Modal title')}
         description={L(lang,'포털로 렌더링되고 중첩 모달도 순서대로 닫혀요.','Rendered in a portal; nested modals close in order.')}
         footer={<Button onClick={() => setOpen(false)}>{L(lang,'확인','OK')}</Button>}
@@ -111,6 +115,7 @@ function DrawerDemo({ lang }: { lang: Lang }) {
       <Drawer
         open={open}
         onClose={() => setOpen(false)}
+        closeLabel={L(lang,'닫기','Close')}
         title={L(lang,'필터','Filter')}
         footer={<Button onClick={() => setOpen(false)}>{L(lang,'적용','Apply')}</Button>}
       >
@@ -127,12 +132,12 @@ function ToastDemo({ lang }: { lang: Lang }) {
   const { toast } = useToast();
   return (
     <Row>
-      <Button onClick={() => toast({ title: L(lang,'저장 완료','Saved'), message: L(lang,'변경 사항이 저장됐어요.','Your changes were saved.') })}>
+      <Button onClick={() => toast({ title: L(lang,'저장 완료','Saved'), message: L(lang,'변경 사항이 저장됐어요.','Your changes were saved.'), closeLabel: L(lang,'알림 닫기','Dismiss notification') })}>
         {L(lang,'기본 토스트','Default toast')}
       </Button>
       <Button
         variant="secondary"
-        onClick={() => toast({ title: L(lang,'오류','Error'), message: L(lang,'다시 시도해 주세요.','Please try again.'), tone: 'error' })}
+        onClick={() => toast({ title: L(lang,'오류','Error'), message: L(lang,'다시 시도해 주세요.','Please try again.'), tone: 'error', closeLabel: L(lang,'알림 닫기','Dismiss notification') })}
       >
         {L(lang,'오류 토스트','Error toast')}
       </Button>
@@ -141,7 +146,8 @@ function ToastDemo({ lang }: { lang: Lang }) {
 }
 
 function TagDemo({ lang }: { lang: Lang }) {
-  const [tags, setTags] = useState([L(lang,'디자인','Design'), L(lang,'개발','Dev'), L(lang,'기획','Planning')]);
+  const labels = [L(lang,'디자인','Design'), L(lang,'개발','Dev'), L(lang,'기획','Planning')];
+  const [tags, setTags] = useState([0, 1, 2]);
   return (
     <Row>
       {tags.map((tag) => (
@@ -149,9 +155,10 @@ function TagDemo({ lang }: { lang: Lang }) {
           key={tag}
           tone="accent"
           closable
+          closeLabel={L(lang,'태그 제거','Remove tag')}
           onClose={() => setTags(tags.filter((t) => t !== tag))}
         >
-          {tag}
+          {labels[tag]}
         </Tag>
       ))}
       {tags.length === 0 && <span>{L(lang,'태그를 모두 지웠어요.','All tags removed.')}</span>}
@@ -161,7 +168,17 @@ function TagDemo({ lang }: { lang: Lang }) {
 
 function PaginationDemo({ lang }: { lang: Lang }) {
   const [page, setPage] = useState(3);
-  return <Pagination page={page} totalPages={12} onPageChange={setPage} />;
+  return (
+    <Pagination
+      page={page}
+      totalPages={12}
+      onPageChange={setPage}
+      ariaLabel={L(lang,'페이지','Pagination')}
+      prevLabel={L(lang,'이전 페이지','Previous page')}
+      nextLabel={L(lang,'다음 페이지','Next page')}
+      pageLabel={(p) => L(lang,`${p} 페이지`,`Page ${p}`)}
+    />
+  );
 }
 
 export const CATEGORIES = [
@@ -190,11 +207,12 @@ export const COMPONENTS: ComponentEntry[] = [
       </Row>
     ),
     code: `<Button>기본</Button>\n<Button variant="secondary">보조</Button>\n<Button variant="danger">삭제</Button>\n<Button loading>저장 중</Button>`,
+    codeEn: `<Button>Default</Button>\n<Button variant=\"secondary\">Secondary</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button loading>Saving</Button>`,
     props: [
       { name: 'variant', type: "'primary' | 'secondary' | 'danger' | 'ghost'", defaultValue: "'primary'" },
       { name: 'size', type: "'sm' | 'md' | 'lg' | 'icon'", defaultValue: "'md'" },
       { name: 'fullWidth', type: 'boolean', defaultValue: 'false' },
-      { name: 'loading', type: 'boolean', defaultValue: 'false', description: '비활성화 + 스피너 + aria-busy' },
+      { name: 'loading', type: 'boolean', defaultValue: 'false', description: '비활성화 + 스피너 + aria-busy', descriptionEn: 'Disabled + spinner + aria-busy' },
     ],
   },
   {
@@ -211,10 +229,11 @@ export const COMPONENTS: ComponentEntry[] = [
       </Row>
     ),
     code: `<Badge>기본</Badge>\n<Badge numeric dot>D-7</Badge>`,
+    codeEn: `<Badge>Default</Badge>\n<Badge numeric dot>D-7</Badge>`,
     props: [
       { name: 'variant', type: 'BadgeVariant', defaultValue: "'default'" },
       { name: 'size', type: "'sm' | 'md'", defaultValue: "'md'" },
-      { name: 'numeric', type: 'boolean', description: 'tabular-nums 정렬' },
+      { name: 'numeric', type: 'boolean', description: 'tabular-nums 정렬', descriptionEn: 'tabular-nums alignment' },
       { name: 'dot / strikethrough', type: 'boolean' },
     ],
   },
@@ -226,6 +245,7 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'A tag with an optional close button.',
     demo: (lang) => <TagDemo lang={lang} />,
     code: `<Tag tone="accent" closable onClose={remove}>디자인</Tag>`,
+    codeEn: `<Tag tone=\"accent\" closable onClose={remove}>Design</Tag>`,
     props: [
       { name: 'tone', type: "'default' | 'accent' | 'positive' | 'negative' | 'muted'", defaultValue: "'default'" },
       { name: 'closable / onClose', type: 'boolean / () => void' },
@@ -245,6 +265,7 @@ export const COMPONENTS: ComponentEntry[] = [
       </Row>
     ),
     code: `<Avatar src="/me.png" alt="내 사진" fallback="김" />`,
+    codeEn: `<Avatar src=\"/me.png\" alt=\"My photo\" fallback=\"Kim\" />`,
     props: [
       { name: 'src / alt / fallback', type: 'string' },
       { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", defaultValue: "'md'" },
@@ -258,7 +279,7 @@ export const COMPONENTS: ComponentEntry[] = [
     description: '아바타를 겹쳐 쌓고 초과분은 +N 칩으로 표시해요.',
     descriptionEn: 'Stacks avatars and collapses overflow into a +N chip.',
     demo: (lang) => (
-      <AvatarGroup max={3}>
+      <AvatarGroup max={3} overflowLabel={(count) => L(lang,`외 ${count}명`,`${count} more people`)}>
         <Avatar fallback={L(lang,'가','A')} />
         <Avatar fallback={L(lang,'나','B')} />
         <Avatar fallback={L(lang,'다','C')} />
@@ -267,9 +288,11 @@ export const COMPONENTS: ComponentEntry[] = [
       </AvatarGroup>
     ),
     code: `<AvatarGroup max={3}>\n  <Avatar fallback="가" /> ...\n</AvatarGroup>`,
+    codeEn: `<AvatarGroup max={3}>\n  <Avatar fallback=\"A\" /> ...\n</AvatarGroup>`,
     props: [
-      { name: 'max', type: 'number', description: '표시할 최대 개수' },
+      { name: 'max', type: 'number', description: '표시할 최대 개수', descriptionEn: 'Maximum number shown' },
       { name: 'size', type: 'AvatarSize', defaultValue: "'md'" },
+      { name: 'overflowLabel', type: 'string | ((count: number) => string)', description: '초과 칩 접근성 라벨 ({count} 템플릿 가능)', descriptionEn: 'Overflow chip label ({count} template allowed)' },
     ],
   },
   {
@@ -299,6 +322,7 @@ export const COMPONENTS: ComponentEntry[] = [
       </Stack>
     ),
     code: `<Separator label="또는" />`,
+    codeEn: `<Separator label=\"or\" />`,
     props: [
       { name: 'orientation', type: "'horizontal' | 'vertical'", defaultValue: "'horizontal'" },
       { name: 'label', type: 'ReactNode' },
@@ -312,9 +336,9 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'A spinner that signals loading.',
     demo: (lang) => (
       <Row>
-        <Spinner size="sm" />
-        <Spinner />
-        <Spinner size="lg" />
+        <Spinner size="sm" label={L(lang,'로딩 중','Loading')} />
+        <Spinner label={L(lang,'로딩 중','Loading')} />
+        <Spinner size="lg" label={L(lang,'로딩 중','Loading')} />
       </Row>
     ),
     code: `<Spinner />`,
@@ -337,10 +361,11 @@ export const COMPONENTS: ComponentEntry[] = [
       </Stack>
     ),
     code: `<Input label="이메일" placeholder="you@example.com" />`,
+    codeEn: `<Input label=\"Email\" placeholder=\"you@example.com\" />`,
     props: [
-      { name: 'label / helperText / error', type: 'ReactNode', description: 'error 시 aria-invalid + role=alert' },
+      { name: 'label / helperText / error', type: 'ReactNode', description: 'error 시 aria-invalid + role=alert', descriptionEn: 'aria-invalid + role=alert when error is set' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'" },
-      { name: 'numeric', type: 'boolean', description: 'tabular-nums' },
+      { name: 'numeric', type: 'boolean', description: 'tabular-nums', descriptionEn: 'tabular-nums' },
       { name: 'leftSlot / rightSlot', type: 'ReactNode' },
     ],
   },
@@ -352,6 +377,7 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'Multi-line input with the same field pattern as Input.',
     demo: (lang) => <Textarea label={L(lang,'메모','Memo')} placeholder={L(lang,'내용을 입력하세요','Enter text')} rows={3} />,
     code: `<Textarea label="메모" rows={3} />`,
+    codeEn: `<Textarea label=\"Memo\" rows={3} />`,
     props: [
       { name: 'label / helperText / error', type: 'ReactNode' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'" },
@@ -374,6 +400,7 @@ export const COMPONENTS: ComponentEntry[] = [
       />
     ),
     code: `<Select label="등급" options={[{ value: 'a', label: 'A등급' }]} />`,
+    codeEn: `<Select label=\"Grade\" options={[{ value: 'a', label: 'Grade A' }]} />`,
     props: [
       { name: 'options', type: '(SelectOption | SelectOptionGroup)[]' },
       { name: 'label / helperText / error / placeholder', type: 'ReactNode / string' },
@@ -393,6 +420,7 @@ export const COMPONENTS: ComponentEntry[] = [
       </Stack>
     ),
     code: `<Checkbox label="동의합니다" defaultChecked />`,
+    codeEn: `<Checkbox label=\"I agree\" defaultChecked />`,
     props: [
       { name: 'label / description', type: 'ReactNode' },
       { name: 'size', type: "'sm' | 'md'", defaultValue: "'md'" },
@@ -409,6 +437,7 @@ export const COMPONENTS: ComponentEntry[] = [
       <Switch label={L(lang,'푸시 알림','Push notifications')} description={L(lang,'중요한 소식만 보내요','Only important updates')} defaultChecked />
     ),
     code: `<Switch label="푸시 알림" defaultChecked />`,
+    codeEn: `<Switch label=\"Push notifications\" defaultChecked />`,
     props: [
       { name: 'checked / defaultChecked', type: 'boolean' },
       { name: 'onCheckedChange', type: '(checked: boolean) => void' },
@@ -426,12 +455,13 @@ export const COMPONENTS: ComponentEntry[] = [
         label={L(lang,'배송 방법','Shipping')}
         defaultValue="fast"
         options={[
-          { value: 'fast', label: '빠른 배송', description: '내일 도착' },
-          { value: 'normal', label: '일반 배송', description: '2~3일 소요' },
+          { value: 'fast', label: L(lang,'빠른 배송','Express'), description: L(lang,'내일 도착','Arrives tomorrow') },
+          { value: 'normal', label: L(lang,'일반 배송','Standard'), description: L(lang,'2~3일 소요','2-3 days') },
         ]}
       />
     ),
     code: `<RadioGroup label="배송 방법" options={[...]} />`,
+    codeEn: `<RadioGroup label=\"Shipping\" options={[...]} />`,
     props: [
       { name: 'options', type: 'RadioOption[]', description: '{ value, label, description?, disabled? }' },
       { name: 'value / defaultValue / onValueChange', type: 'string' },
@@ -444,12 +474,14 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '스테퍼 버튼과 범위 제한이 있는 숫자 입력이에요.',
     descriptionEn: 'Number input with stepper buttons and range limits.',
-    demo: (lang) => <InputNumber label={L(lang,'수량','Quantity')} defaultValue={3} min={0} max={10} />,
+    demo: (lang) => <InputNumber label={L(lang,'수량','Quantity')} defaultValue={3} min={0} max={10} incrementLabel={L(lang,'증가','Increase')} decrementLabel={L(lang,'감소','Decrease')} />,
     code: `<InputNumber label="수량" min={0} max={10} />`,
+    codeEn: `<InputNumber label=\"Quantity\" min={0} max={10} />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'number | null' },
       { name: 'min / max / step', type: 'number', defaultValue: 'step=1' },
       { name: 'hideStepper', type: 'boolean' },
+      { name: 'incrementLabel / decrementLabel', type: 'string', description: '스테퍼 버튼 접근성 라벨', descriptionEn: 'Stepper button labels' },
     ],
   },
   {
@@ -460,6 +492,7 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'Slider with filled track and square thumb.',
     demo: (lang) => <Slider label={L(lang,'볼륨','Volume')} defaultValue={60} showValue />,
     code: `<Slider label="볼륨" defaultValue={60} showValue />`,
+    codeEn: `<Slider label=\"Volume\" defaultValue={60} showValue />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'number' },
       { name: 'min / max / step', type: 'number', defaultValue: '0 / 100 / 1' },
@@ -472,12 +505,13 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '반쪽 별을 지원하는 별점 입력이에요. 같은 별을 다시 누르면 초기화돼요.',
     descriptionEn: 'Star rating with half-star support. Click again to clear.',
-    demo: (lang) => <Rate allowHalf defaultValue={3.5} />,
+    demo: (lang) => <Rate allowHalf defaultValue={3.5} ratingLabel={(value, count) => L(lang,`별점 ${value} / ${count}`,`Rated ${value} out of ${count}`)} starLabel={(value) => L(lang,`${value}점`,`${value} stars`)} />,
     code: `<Rate allowHalf defaultValue={3.5} />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'number' },
       { name: 'count', type: 'number', defaultValue: '5' },
       { name: 'allowHalf / readOnly', type: 'boolean' },
+      { name: 'ratingLabel / starLabel', type: 'string | ((value, count?) => string)', description: '접근성 라벨 ({value}/{count} 템플릿 가능)', descriptionEn: 'Accessible labels ({value}/{count} templates allowed)' },
     ],
   },
   {
@@ -507,6 +541,8 @@ export const COMPONENTS: ComponentEntry[] = [
     ),
     code: `<Segmented options={[{ value: 'day', label: '일간' }, ...]} />
 <Segmented variant="joined" options={[...]} />`,
+    codeEn: `<Segmented options={[{ value: 'day', label: 'Daily' }, ...]} />
+<Segmented variant="joined" options={[...]} />`,
     props: [
       { name: 'options', type: 'SegmentedOption[]' },
       { name: 'value / defaultValue / onValueChange', type: 'string' },
@@ -520,12 +556,26 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '달력 팝오버에서 날짜를 고르는 입력이에요.',
     descriptionEn: 'Date input with a calendar popover.',
-    demo: (lang) => <DatePicker label={L(lang,'시작일','Start date')} clearable />,
+    demo: (lang) => (
+      <DatePicker
+        label={L(lang,'시작일','Start date')}
+        placeholder={L(lang,'날짜 선택','Select date')}
+        clearable
+        clearLabel={L(lang,'날짜 지우기','Clear date')}
+        weekdays={lang === 'en' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['일','월','화','수','목','금','토']}
+        prevMonthLabel={L(lang,'이전 달','Previous month')}
+        nextMonthLabel={L(lang,'다음 달','Next month')}
+      />
+    ),
     code: `<DatePicker label="시작일" clearable />`,
+    codeEn: `<DatePicker label=\"Start date\" clearable />`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'Date | null' },
       { name: 'min / max', type: 'Date' },
       { name: 'clearable', type: 'boolean' },
+      { name: 'clearLabel', type: 'string', description: '지우기 버튼 접근성 라벨', descriptionEn: 'Clear button label' },
+      { name: 'weekdays', type: 'readonly string[]', description: '일요일부터 요일 제목', descriptionEn: 'Weekday headings starting Sunday' },
+      { name: 'prevMonthLabel / nextMonthLabel', type: 'string', description: '달 이동 버튼 접근성 라벨', descriptionEn: 'Month navigation labels' },
     ],
   },
   {
@@ -534,11 +584,19 @@ export const COMPONENTS: ComponentEntry[] = [
     category: '폼 입력',
     description: '단독으로 쓸 수 있는 달력이에요.',
     descriptionEn: 'A standalone calendar.',
-    demo: (lang) => <Calendar />,
+    demo: (lang) => (
+      <Calendar
+        weekdays={lang === 'en' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['일','월','화','수','목','금','토']}
+        prevMonthLabel={L(lang,'이전 달','Previous month')}
+        nextMonthLabel={L(lang,'다음 달','Next month')}
+      />
+    ),
     code: `<Calendar value={date} onSelect={setDate} />`,
     props: [
       { name: 'value / onSelect', type: 'Date | null / (date: Date) => void' },
       { name: 'min / max', type: 'Date' },
+      { name: 'weekdays', type: 'readonly string[]', description: '일요일부터 요일 제목', descriptionEn: 'Weekday headings starting Sunday' },
+      { name: 'prevMonthLabel / nextMonthLabel', type: 'string', description: '달 이동 버튼 접근성 라벨', descriptionEn: 'Month navigation labels' },
     ],
   },
   {
@@ -557,6 +615,7 @@ export const COMPONENTS: ComponentEntry[] = [
       </Card>
     ),
     code: `<Card>\n  <CardHeader><CardTitle>제목</CardTitle></CardHeader>\n  <CardContent>내용</CardContent>\n</Card>`,
+    codeEn: `<Card>\n  <CardHeader><CardTitle>Title</CardTitle></CardHeader>\n  <CardContent>Body</CardContent>\n</Card>`,
     props: [
       { name: 'variant', type: "'default' | 'sm' | 'box' | 'muted'", defaultValue: "'default'" },
       { name: 'padding', type: "'none' | 'sm' | 'md' | 'lg'", defaultValue: "'md'" },
@@ -592,9 +651,10 @@ export const COMPONENTS: ComponentEntry[] = [
       </Table>
     ),
     code: `<Table>\n  <TableHeader><TableRow><TableHead>이름</TableHead></TableRow></TableHeader>\n  <TableBody>...</TableBody>\n</Table>`,
+    codeEn: `<Table>\n  <TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader>\n  <TableBody>...</TableBody>\n</Table>`,
     props: [
-      { name: 'framed', type: 'boolean', defaultValue: 'true', description: '보더 카드 래퍼' },
-      { name: '셀 align / numeric', type: "'left' | 'center' | 'right' / boolean" },
+      { name: 'framed', type: 'boolean', defaultValue: 'true', description: '보더 카드 래퍼', descriptionEn: 'Bordered card wrapper' },
+      { name: '셀 align / numeric', nameEn: 'cell align / numeric', type: "'left' | 'center' | 'right' / boolean" },
     ],
   },
   {
@@ -614,8 +674,9 @@ export const COMPONENTS: ComponentEntry[] = [
       />
     ),
     code: `<Statistic label="매출" value="1,240" suffix="만원" delta="+12.4%" deltaTone="positive" />`,
+    codeEn: `<Statistic label=\"Revenue\" value=\"1,240\" suffix=\"0k KRW\" delta=\"+12.4%\" deltaTone=\"positive\" />`,
     props: [
-      { name: 'label / value', type: 'ReactNode', description: '필수' },
+      { name: 'label / value', type: 'ReactNode', description: '필수', descriptionEn: 'Required' },
       { name: 'prefix / suffix / delta', type: 'ReactNode' },
       { name: 'deltaTone', type: "'positive' | 'negative' | 'neutral'" },
     ],
@@ -633,6 +694,7 @@ export const COMPONENTS: ComponentEntry[] = [
       </Stack>
     ),
     code: `<Progress value={72} label="목표 달성률" showValue />`,
+    codeEn: `<Progress value={72} label=\"Goal progress\" showValue />`,
     props: [
       { name: 'value / max', type: 'number', defaultValue: 'max=100' },
       { name: 'tone', type: "'accent' | 'positive' | 'negative'", defaultValue: "'accent'" },
@@ -648,13 +710,14 @@ export const COMPONENTS: ComponentEntry[] = [
     demo: (lang) => (
       <Timeline
         items={[
-          { key: '1', title: '배포 완료', time: '16:30', tone: 'positive', description: '컴포넌트 16종 추가' },
-          { key: '2', title: '검토 중', time: '15:47', description: '단톡방 리뷰' },
+          { key: '1', title: L(lang,'배포 완료','Deployed'), time: '16:30', tone: 'positive', description: L(lang,'컴포넌트 16종 추가','Added 16 components') },
+          { key: '2', title: L(lang,'검토 중','In review'), time: '15:47', description: L(lang,'단톡방 리뷰','Group review') },
           { key: '3', title: L(lang,'레포 생성','Repo created'), time: '14:33', tone: 'muted' },
         ]}
       />
     ),
     code: `<Timeline items={[{ key: '1', title: '배포 완료', time: '16:30' }]} />`,
+    codeEn: `<Timeline items={[{ key: '1', title: 'Deployed', time: '16:30' }]} />`,
     props: [{ name: 'items', type: 'TimelineItem[]', description: '{ key, title, description?, time?, tone? }' }],
   },
   {
@@ -672,6 +735,7 @@ export const COMPONENTS: ComponentEntry[] = [
       />
     ),
     code: `<Accordion items={[{ value: '1', title: '질문', content: '답변' }]} />`,
+    codeEn: `<Accordion items={[{ value: '1', title: 'Question', content: 'Answer' }]} />`,
     props: [
       { name: 'items', type: 'AccordionItem[]' },
       { name: 'type', type: "'single' | 'multiple'", defaultValue: "'single'" },
@@ -692,6 +756,7 @@ export const COMPONENTS: ComponentEntry[] = [
       />
     ),
     code: `<Empty title="검색 결과가 없어요" />`,
+    codeEn: `<Empty title=\"No results\" />`,
     props: [{ name: 'title / description / icon / action', type: 'ReactNode' }],
   },
   {
@@ -709,7 +774,7 @@ export const COMPONENTS: ComponentEntry[] = [
     code: `<Skeleton lines={3} />`,
     props: [
       { name: 'variant', type: "'rect' | 'text' | 'circle'", defaultValue: "'rect'" },
-      { name: 'width / height / lines', type: 'CSS 값 / number' },
+      { name: 'width / height / lines', type: 'CSS 값 / number', typeEn: 'CSS value / number' },
     ],
   },
   {
@@ -722,10 +787,11 @@ export const COMPONENTS: ComponentEntry[] = [
       <Stack>
         <Alert tone="positive" title={L(lang,'저장 완료','Saved')}>{L(lang,'변경 사항이 반영됐어요.','Your changes were applied.')}</Alert>
         <Alert tone="warning" title={L(lang,'주의','Warning')}>{L(lang,'삭제하면 되돌릴 수 없어요.','This cannot be undone.')}</Alert>
-        <Alert tone="error" title={L(lang,'오류','Error')} onClose={() => {}}>{L(lang,'네트워크를 확인해 주세요.','Check your network.')}</Alert>
+        <Alert tone="error" title={L(lang,'오류','Error')} closeLabel={L(lang,'닫기','Close')} onClose={() => {}}>{L(lang,'네트워크를 확인해 주세요.','Check your network.')}</Alert>
       </Stack>
     ),
     code: `<Alert tone="warning" title="주의">내용</Alert>`,
+    codeEn: `<Alert tone=\"warning\" title=\"Warning\">Body</Alert>`,
     props: [
       { name: 'tone', type: "'default' | 'positive' | 'warning' | 'error'", defaultValue: "'default'" },
       { name: 'title / onClose', type: 'ReactNode / () => void' },
@@ -739,10 +805,12 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'Toasts via ToastProvider and useToast.',
     demo: (lang) => <ToastDemo lang={lang} />,
     code: `const { toast } = useToast();\ntoast({ title: '저장 완료', message: '...' });`,
+    codeEn: `const { toast } = useToast();\ntoast({ title: 'Saved', message: '...' });`,
     props: [
       { name: 'ToastProvider position', type: 'ToastPosition', defaultValue: "'bottom-center'" },
       { name: 'defaultDuration / maxToasts', type: 'number', defaultValue: '3200 / 4' },
       { name: 'toast tone', type: "'default' | 'neutral' | 'positive' | 'warning' | 'error'" },
+      { name: 'closeLabel', type: 'string', description: '닫기 버튼 라벨 (toast 옵션 또는 ToastProvider 기본값)', descriptionEn: 'Close label (per-toast option or ToastProvider default)' },
     ],
   },
   {
@@ -764,6 +832,7 @@ export const COMPONENTS: ComponentEntry[] = [
       </Tabs>
     ),
     code: `<Tabs defaultValue="a">\n  <TabsList><TabsTrigger value="a">개요</TabsTrigger></TabsList>\n  <TabsContent value="a">내용</TabsContent>\n</Tabs>`,
+    codeEn: `<Tabs defaultValue=\"a\">\n  <TabsList><TabsTrigger value=\"a\">Overview</TabsTrigger></TabsList>\n  <TabsContent value=\"a\">Body</TabsContent>\n</Tabs>`,
     props: [
       { name: 'value / defaultValue / onValueChange', type: 'string' },
       { name: 'variant', type: "'segmented' | 'underline'", defaultValue: "'segmented'" },
@@ -785,6 +854,7 @@ export const COMPONENTS: ComponentEntry[] = [
       />
     ),
     code: `<Breadcrumb items={[{ label: '홈', href: '/' }, { label: '버튼' }]} />`,
+    codeEn: `<Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Button' }]} />`,
     props: [
       { name: 'items', type: 'BreadcrumbItem[]', description: '{ label, href? }' },
       { name: 'separator', type: 'ReactNode', defaultValue: "'/'" },
@@ -799,8 +869,10 @@ export const COMPONENTS: ComponentEntry[] = [
     demo: (lang) => <PaginationDemo lang={lang} />,
     code: `<Pagination page={page} totalPages={12} onPageChange={setPage} />`,
     props: [
-      { name: 'page / totalPages / onPageChange', type: 'number', description: '필수' },
+      { name: 'page / totalPages / onPageChange', type: 'number', description: '필수', descriptionEn: 'Required' },
       { name: 'siblingCount', type: 'number', defaultValue: '1' },
+      { name: 'ariaLabel / prevLabel / nextLabel', type: 'string', description: '접근성 라벨', descriptionEn: 'Accessible labels' },
+      { name: 'pageLabel', type: 'string | ((page: number) => string)', description: '페이지 버튼 라벨 ({page} 템플릿 가능)', descriptionEn: 'Page button label ({page} template allowed)' },
     ],
   },
   {
@@ -813,15 +885,16 @@ export const COMPONENTS: ComponentEntry[] = [
       <Steps
         current={1}
         items={[
-          { key: 'a', title: '정보 입력', description: '기본 정보' },
-          { key: 'b', title: '확인', description: '내용 검토' },
+          { key: 'a', title: L(lang,'정보 입력','Details'), description: L(lang,'기본 정보','Basic info') },
+          { key: 'b', title: L(lang,'확인','Review'), description: L(lang,'내용 검토','Check contents') },
           { key: 'c', title: L(lang,'완료','Done') },
         ]}
       />
     ),
     code: `<Steps current={1} items={[{ key: 'a', title: '입력' }, ...]} />`,
+    codeEn: `<Steps current={1} items={[{ key: 'a', title: 'Details' }, ...]} />`,
     props: [
-      { name: 'items / current', type: 'StepItem[] / number', description: '필수' },
+      { name: 'items / current', type: 'StepItem[] / number', description: '필수', descriptionEn: 'Required' },
       { name: 'orientation / onStepClick', type: "'horizontal' | 'vertical' / (index) => void" },
     ],
   },
@@ -833,11 +906,12 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'Modal with portal rendering, focus trap and nested ordering.',
     demo: (lang) => <ModalDemo lang={lang} />,
     code: `<Modal open={open} onClose={close} title="제목">내용</Modal>`,
+    codeEn: `<Modal open={open} onClose={close} title=\"Title\">Body</Modal>`,
     props: [
-      { name: 'open / onClose', type: 'boolean / () => void', description: '필수' },
+      { name: 'open / onClose', type: 'boolean / () => void', description: '필수', descriptionEn: 'Required' },
       { name: 'title / eyebrow / description / footer', type: 'ReactNode' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'" },
-      { name: 'disableClose', type: 'boolean', description: '닫기 전면 비활성화' },
+      { name: 'disableClose', type: 'boolean', description: '닫기 전면 비활성화', descriptionEn: 'Disables all close actions' },
     ],
   },
   {
@@ -848,8 +922,9 @@ export const COMPONENTS: ComponentEntry[] = [
     descriptionEn: 'Drawer sliding from any of four sides.',
     demo: (lang) => <DrawerDemo lang={lang} />,
     code: `<Drawer open={open} onClose={close} side="right" title="필터">내용</Drawer>`,
+    codeEn: `<Drawer open={open} onClose={close} side=\"right\" title=\"Filter\">Body</Drawer>`,
     props: [
-      { name: 'open / onClose', type: 'boolean / () => void', description: '필수' },
+      { name: 'open / onClose', type: 'boolean / () => void', description: '필수', descriptionEn: 'Required' },
       { name: 'side', type: "'left' | 'right' | 'top' | 'bottom'", defaultValue: "'right'" },
       { name: 'size / title / footer', type: "'sm' | 'md' | 'lg' / ReactNode" },
     ],
@@ -871,8 +946,9 @@ export const COMPONENTS: ComponentEntry[] = [
       />
     ),
     code: `<DropdownMenu trigger={<Button>메뉴</Button>} items={[...]} />`,
+    codeEn: `<DropdownMenu trigger={<Button>Menu</Button>} items={[...]} />`,
     props: [
-      { name: 'trigger / items', type: 'ReactElement / DropdownMenuItem[]', description: '필수' },
+      { name: 'trigger / items', type: 'ReactElement / DropdownMenuItem[]', description: '필수', descriptionEn: 'Required' },
       { name: 'align', type: "'start' | 'end'", defaultValue: "'start'" },
     ],
   },
@@ -888,8 +964,9 @@ export const COMPONENTS: ComponentEntry[] = [
       </Popover>
     ),
     code: `<Popover trigger={<Button>열기</Button>} title="제목">내용</Popover>`,
+    codeEn: `<Popover trigger={<Button>Open</Button>} title=\"Title\">Body</Popover>`,
     props: [
-      { name: 'trigger / children', type: 'ReactElement / ReactNode', description: '필수' },
+      { name: 'trigger / children', type: 'ReactElement / ReactNode', description: '필수', descriptionEn: 'Required' },
       { name: 'side / align', type: "'top' | 'bottom' | 'left' | 'right' / 'start' | 'center' | 'end'" },
       { name: 'open / onOpenChange', type: 'boolean / (open) => void' },
     ],
@@ -906,8 +983,9 @@ export const COMPONENTS: ComponentEntry[] = [
       </Tooltip>
     ),
     code: `<Tooltip content="도움말"><Button>버튼</Button></Tooltip>`,
+    codeEn: `<Tooltip content=\"Help\"><Button>Button</Button></Tooltip>`,
     props: [
-      { name: 'content / children', type: 'ReactNode / ReactElement', description: '필수' },
+      { name: 'content / children', type: 'ReactNode / ReactElement', description: '필수', descriptionEn: 'Required' },
       { name: 'side / delay', type: "'top' | 'bottom' | 'left' | 'right' / number", defaultValue: "'top' / 300" },
     ],
   },

@@ -116,6 +116,13 @@ function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t.docTitle;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', t.metaDescription);
+  }, [lang, t]);
   return (
     <LangContext.Provider value={{ lang, setLang }}>
     <div className="docs-shell">
@@ -201,7 +208,7 @@ function Sidebar() {
       >
         {t.toc} {open ? '▴' : '▾'}
       </button>
-      <nav aria-label="문서 목차" className={open ? 'docs-sidebar-nav docs-sidebar-nav--open' : 'docs-sidebar-nav'}>
+      <nav aria-label={t.sidebarNavLabel} className={open ? 'docs-sidebar-nav docs-sidebar-nav--open' : 'docs-sidebar-nav'}>
         <p className="docs-sidebar-heading">{t.gettingStarted}</p>
         <NavLink to="/docs" end className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
           {t.introduction}
@@ -384,7 +391,14 @@ function InstallationPage() {
       <h2 className="docs-h2">{t.installPackage}</h2>
       <Code>{'npm install rawkit'}</Code>
       <h2 className="docs-h2">{t.installStyles}</h2>
-      <Code>{`// 앱 진입점에서 한 번 import
+      <Code>{lang === 'en'
+        ? `// Import once at the app entry point
+import 'rawkit/styles.css';
+
+// If global styles conflict, drop base.css and import separately
+import 'rawkit/tokens.css';
+import 'rawkit/components.css';`
+        : `// 앱 진입점에서 한 번 import
 import 'rawkit/styles.css';
 
 // 전역 스타일이 충돌하면 base.css를 빼고 분리 import
@@ -396,22 +410,27 @@ import 'rawkit/components.css';`}</Code>
 export function App() {
   return (
     <ThemeProvider defaultTheme="brutalist">
-      <Button>시작하기</Button>
+      <Button>${lang === 'en' ? 'Get started' : '시작하기'}</Button>
     </ThemeProvider>
   );
 }`}</Code>
       <h2 className="docs-h2">{t.installSsr}</h2>
       <p className="docs-text">
-        Next.js 같은 SSR 환경에서는 <code>getThemeInitScript()</code>를{' '}
-        <code>&lt;head&gt;</code>에 넣어 첫 페인트 전에 저장된 테마를
-        적용하고, <code>&lt;html&gt;</code>에{' '}
-        <code>suppressHydrationWarning</code>을 지정하세요.
+        {t.installSsrParts[0]}
+        <code>getThemeInitScript()</code>
+        {t.installSsrParts[1]}
+        <code>&lt;head&gt;</code>
+        {t.installSsrParts[2]}
+        <code>&lt;html&gt;</code>
+        {t.installSsrParts[3]}
+        <code>suppressHydrationWarning</code>
+        {t.installSsrParts[4]}
       </p>
       <Code>{`import { getThemeInitScript, ThemeProvider } from 'rawkit';
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="${lang}" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: getThemeInitScript() }} />
       </head>
@@ -428,12 +447,12 @@ export default function RootLayout({ children }) {
 }
 
 function ThemesPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   return (
     <article>
       <h1 className="docs-page-title">{t.themes}</h1>
       <p className="docs-lead">{t.themesLead}</p>
-      <Code>{`<html data-theme="cobalt">\n\n<div data-theme="paper">\n  이 영역만 페이퍼 테마\n</div>`}</Code>
+      <Code>{`<html data-theme="cobalt">\n\n<div data-theme="paper">\n  ${lang === 'en' ? 'Paper theme only in this region' : '이 영역만 페이퍼 테마'}\n</div>`}</Code>
       <ThemeGrid />
     </article>
   );
@@ -480,7 +499,7 @@ function ComponentPage() {
         <h2 className="docs-h2" id="usage">{t.usage}</h2>
         <p className="docs-text">{t.usageText}</p>
         <Code>{`import { ${importName} } from 'rawkit';`}</Code>
-        <Code>{entry.code}</Code>
+        <Code>{lang === 'en' ? (entry.codeEn ?? entry.code) : entry.code}</Code>
 
         <h2 className="docs-h2" id="api-reference">{t.apiReference}</h2>
         <h3 className="docs-h3">{entry.name} Props</h3>
@@ -488,8 +507,8 @@ function ComponentPage() {
           {entry.props.map((prop) => (
             <details key={prop.name} className="docs-api-row">
               <summary>
-                <code className="docs-api-name">{prop.name}</code>
-                <code className="docs-api-type">{prop.type}</code>
+                <code className="docs-api-name">{lang === 'en' ? (prop.nameEn ?? prop.name) : prop.name}</code>
+                <code className="docs-api-type">{lang === 'en' ? (prop.typeEn ?? prop.type) : prop.type}</code>
                 <code className="docs-api-default">{prop.defaultValue ?? '—'}</code>
               </summary>
               <div className="docs-api-body">
@@ -499,7 +518,7 @@ function ComponentPage() {
                 </p>
                 <p>
                   <span className="docs-api-label">{t.type}</span>
-                  <code>{prop.type}</code>
+                  <code>{lang === 'en' ? (prop.typeEn ?? prop.type) : prop.type}</code>
                 </p>
                 <p>
                   <span className="docs-api-label">{t.defaultValue}</span>
@@ -541,7 +560,7 @@ function ComponentPage() {
           </>
         )}
       </article>
-      <aside className="docs-toc" aria-label="이 페이지 목차">
+      <aside className="docs-toc" aria-label={t.tocLabel}>
         <p className="docs-sidebar-heading">{t.onThisPage}</p>
         <a href="#preview" className="docs-toc-link">{t.preview}</a>
         <a href="#usage" className="docs-toc-link">{t.usage}</a>

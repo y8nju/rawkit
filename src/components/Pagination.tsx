@@ -8,7 +8,20 @@ export interface PaginationProps {
   onPageChange: (page: number) => void;
   /** Pages shown on each side of the current page. Defaults to 1. */
   siblingCount?: number;
+  ariaLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  /** Page button label: a function, or a template containing "{page}". */
+  pageLabel?: string | ((page: number) => string);
   className?: string;
+}
+
+export type PaginationPageLabel = NonNullable<PaginationProps['pageLabel']>;
+
+function resolvePageLabel(label: PaginationPageLabel, page: number): string {
+  return typeof label === 'function'
+    ? label(page)
+    : label.replace('{page}', String(page));
 }
 
 function pageRange(
@@ -37,19 +50,23 @@ export function Pagination({
   totalPages,
   onPageChange,
   siblingCount = 1,
+  ariaLabel = '페이지',
+  prevLabel = '이전 페이지',
+  nextLabel = '다음 페이지',
+  pageLabel = (page: number) => `${page} 페이지`,
   className,
 }: PaginationProps) {
   if (totalPages < 1) return null;
   const current = Math.min(Math.max(page, 1), totalPages);
 
   return (
-    <nav className={cn('rawkit-pagination', className)} aria-label="페이지">
+    <nav className={cn('rawkit-pagination', className)} aria-label={ariaLabel}>
       <button
         type="button"
         className="rawkit-pagination-btn"
         disabled={current <= 1}
         onClick={() => onPageChange(current - 1)}
-        aria-label="이전 페이지"
+        aria-label={prevLabel}
       >
         ‹
       </button>
@@ -72,6 +89,7 @@ export function Pagination({
               item === current && 'rawkit-pagination-btn--current'
             )}
             aria-current={item === current ? 'page' : undefined}
+            aria-label={resolvePageLabel(pageLabel, item)}
             onClick={() => onPageChange(item)}
           >
             {item}
@@ -83,7 +101,7 @@ export function Pagination({
         className="rawkit-pagination-btn"
         disabled={current >= totalPages}
         onClick={() => onPageChange(current + 1)}
-        aria-label="다음 페이지"
+        aria-label={nextLabel}
       >
         ›
       </button>

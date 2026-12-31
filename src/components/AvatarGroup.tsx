@@ -9,13 +9,20 @@ export interface AvatarGroupProps {
   /** Maximum avatars shown before a "+N" overflow chip. */
   max?: number;
   size?: AvatarSize;
+  /** Overflow chip label: a function, or a template containing "{count}". */
+  overflowLabel?: string | ((count: number) => string);
   className?: string;
 }
+
+export type AvatarGroupOverflowLabel = NonNullable<
+  AvatarGroupProps['overflowLabel']
+>;
 
 export function AvatarGroup({
   children,
   max,
   size = 'md',
+  overflowLabel = (count: number) => `외 ${count}명`,
   className,
 }: AvatarGroupProps) {
   const items = Children.toArray(children).filter(isValidElement);
@@ -26,7 +33,15 @@ export function AvatarGroup({
     <span className={cn('rawkit-avatar-group', className)}>
       {visible}
       {overflow > 0 && (
-        <Avatar size={size} fallback={`+${overflow}`} alt={`외 ${overflow}명`} />
+        <Avatar
+          size={size}
+          fallback={`+${overflow}`}
+          alt={
+            typeof overflowLabel === 'function'
+              ? overflowLabel(overflow)
+              : overflowLabel.replace('{count}', String(overflow))
+          }
+        />
       )}
     </span>
   );

@@ -12,8 +12,15 @@ export interface RateProps {
   allowHalf?: boolean;
   readOnly?: boolean;
   disabled?: boolean;
+  /** Group label: a function, or a template containing "{value}" and "{count}". */
+  ratingLabel?: string | ((value: number, count: number) => string);
+  /** Star button label: a function, or a template containing "{value}". */
+  starLabel?: string | ((value: number) => string);
   className?: string;
 }
+
+export type RateRatingLabel = NonNullable<RateProps['ratingLabel']>;
+export type RateStarLabel = NonNullable<RateProps['starLabel']>;
 
 export function Rate({
   value,
@@ -23,6 +30,8 @@ export function Rate({
   allowHalf = false,
   readOnly = false,
   disabled = false,
+  ratingLabel = (value: number, count: number) => `별점 ${value} / ${count}`,
+  starLabel = (value: number) => `${value}점`,
   className,
 }: RateProps) {
   const [internal, setInternal] = useState(defaultValue);
@@ -41,7 +50,13 @@ export function Rate({
     <span
       className={cn('rawkit-rate', disabled && 'rawkit-rate--disabled', className)}
       role={interactive ? 'radiogroup' : 'img'}
-      aria-label={`별점 ${current} / ${count}`}
+      aria-label={
+        typeof ratingLabel === 'function'
+          ? ratingLabel(current, count)
+          : ratingLabel
+              .replace('{value}', String(current))
+              .replace('{count}', String(count))
+      }
       onMouseLeave={() => setHover(null)}
     >
       {Array.from({ length: count }, (_, i) => {
@@ -69,7 +84,11 @@ export function Rate({
             type="button"
             role="radio"
             aria-checked={current === starValue}
-            aria-label={`${starValue}점`}
+            aria-label={
+              typeof starLabel === 'function'
+                ? starLabel(starValue)
+                : starLabel.replace('{value}', String(starValue))
+            }
             className="rawkit-rate-btn"
             onMouseEnter={() => setHover(starValue)}
             onClick={(e) => {

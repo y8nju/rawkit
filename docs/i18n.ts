@@ -74,6 +74,18 @@ const ko = {
     'data-theme 속성 하나로 전환됩니다. 특정 영역만 다른 테마로 중첩할 수도 있어요.',
   componentsLead: (n: number) =>
     `총 ${n}종. 각 컴포넌트 페이지에서 라이브 데모와 코드, props를 확인할 수 있어요.`,
+  sidebarNavLabel: '문서 목차',
+  tocLabel: '이 페이지 목차',
+  docTitle: 'rawkit — 브루탈리즘 React 컴포넌트 라이브러리',
+  metaDescription:
+    '의존성 없는 브루탈리즘 디자인 시스템. CSS 토큰 기반 6개 테마와 38종 React 컴포넌트.',
+  installSsrParts: [
+    'Next.js 같은 SSR 환경에서는 ',
+    '를 ',
+    '에 넣어 첫 페인트 전에 저장된 테마를 적용하고, ',
+    '에 ',
+    '을 지정하세요.',
+  ] as [string, string, string, string, string],
   footer: 'rawkit — 브루탈리즘 React 컴포넌트 라이브러리 · MIT License · ',
 };
 
@@ -142,6 +154,18 @@ const en: typeof ko = {
     'Themes switch with a single data-theme attribute. You can also nest a different theme on a specific region.',
   componentsLead: (n: number) =>
     `${n} components in total. Each component page has a live demo, code and props.`,
+  sidebarNavLabel: 'Documentation contents',
+  tocLabel: 'On this page contents',
+  docTitle: 'rawkit — Brutalist React Component Library',
+  metaDescription:
+    'A brutalist design system with zero dependencies. Six CSS-token themes and 38 React components.',
+  installSsrParts: [
+    'In SSR environments like Next.js, add ',
+    ' to ',
+    ' so the saved theme applies before first paint. On ',
+    ', set ',
+    '.',
+  ] as [string, string, string, string, string],
   footer: 'rawkit — brutalist React component library · MIT License · ',
 };
 
