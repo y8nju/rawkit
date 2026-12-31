@@ -3,6 +3,7 @@
 import {
   cloneElement,
   useCallback,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactElement,
@@ -37,6 +38,24 @@ export function DropdownMenu({
 }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLSpanElement | null>(null);
+  const menuRef = useRef<HTMLSpanElement | null>(null);
+  const [shift, setShift] = useState(0);
+
+  // Keep the menu inside the viewport: align="end" near the left edge
+  // (or align="start" near the right) would otherwise overflow.
+  useLayoutEffect(() => {
+    if (!open || !menuRef.current) {
+      setShift(0);
+      return;
+    }
+    const rect = menuRef.current.getBoundingClientRect();
+    const margin = 8;
+    let next = 0;
+    if (rect.left < margin) next = margin - rect.left;
+    else if (rect.right > window.innerWidth - margin)
+      next = window.innerWidth - margin - rect.right;
+    setShift(next);
+  }, [open]);
   const close = useCallback(() => setOpen(false), []);
   useDismiss(open, rootRef, close);
 
@@ -56,7 +75,9 @@ export function DropdownMenu({
       {triggerNode}
       {open && (
         <span
+          ref={menuRef}
           role="menu"
+          style={shift ? { transform: `translateX(${shift}px)` } : undefined}
           className={cn(
             'rawkit-dropdown-menu',
             align === 'end' && 'rawkit-dropdown-menu--end',

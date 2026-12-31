@@ -1806,6 +1806,7 @@ a.rawkit-breadcrumb-link:hover {
   display: flex;
   flex-direction: column;
   min-width: 11rem;
+  max-width: calc(100vw - 1rem);
   padding: 0.25rem;
   background-color: var(--surface);
   border: var(--border-w) solid var(--line);
