@@ -8,7 +8,22 @@
       name="description"
       content="의존성 없는 브루탈리즘 디자인 시스템. CSS 토큰 기반 6개 테마와 38종 React 컴포넌트."
     />
-    <script type="module" crossorigin src="/rawkit/assets/index-9k1ARQd8.js"></script>
+    <script>
+      // Apply the saved docs language before first paint (title/meta/lang).
+      try {
+        if (localStorage.getItem('rawkit_docs_lang') === 'en') {
+          document.documentElement.lang = 'en';
+          document.title = 'rawkit — Brutalist React Component Library';
+          document
+            .querySelector('meta[name="description"]')
+            ?.setAttribute(
+              'content',
+              'A brutalist design system with zero dependencies. Six CSS-token themes and 38 React components.'
+            );
+        }
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="/rawkit/assets/index-CG5G4mfI.js"></script>
     <link rel="stylesheet" crossorigin href="/rawkit/assets/index-6THtUOEZ.css">
   </head>
   <body>
