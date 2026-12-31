@@ -389,9 +389,18 @@ export default function App() {
 
 패키지를 설치하지 않고 필요한 파일만 프로젝트로 복사해 커스터마이징할 수 있습니다.
 
-1. `src/styles/tokens.css`와 `src/styles/components.css`를 프로젝트 스타일 폴더로 복사해 import 합니다.
-2. `src/utils/cn.ts`(모달 사용 시 `src/utils/useDialogA11y.ts` 포함)와 `src/theme/themes.ts`를 복사합니다.
-3. `src/components/`에서 필요한 컴포넌트 파일(예: `Button.tsx`, `Card.tsx`, `Modal.tsx`)만 복사해 사용합니다.
+1. `src/styles/tokens.css`와 `src/styles/components.css`를 프로젝트 스타일 폴더로 복사해 import 합니다. (전역 스타일이 필요하면 `src/styles/base.css`도 함께)
+2. `src/utils/cn.ts`와 `src/theme/themes.ts`를 복사합니다. 테마 전환 UI가 필요하면 `src/theme/ThemeProvider.tsx`도 복사합니다.
+3. `src/components/`에서 필요한 컴포넌트 파일(예: `Button.tsx`, `Card.tsx`, `Modal.tsx`)만 복사합니다. 아래 표의 추가 파일이 필요한 컴포넌트는 해당 파일도 함께 복사합니다.
+
+모든 컴포넌트는 공통으로 `src/utils/cn.ts`와 위 스타일 파일이 필요합니다. 그 외 추가 파일은 다음과 같습니다.
+
+| 컴포넌트 | 추가로 복사할 파일 |
+| --- | --- |
+| `Modal`, `Drawer` | `src/utils/useDialogA11y.ts`, `src/utils/layerStack.ts` (react-dom 포털 사용) |
+| `DatePicker` (`Calendar` 포함), `DropdownMenu`, `Popover` | `src/utils/useDismiss.ts`, `src/utils/layerStack.ts` |
+| `AvatarGroup` | `src/components/Avatar.tsx` |
+| 그 외 컴포넌트 | 추가 파일 없음 (`cn.ts`와 스타일만으로 동작) |
 
 ---
 
@@ -411,7 +420,9 @@ src/
 │   └── index.ts
 ├── utils/
 │   ├── cn.ts                # className 병합 유틸
-│   └── useDialogA11y.ts     # 포커스 트랩 / Esc 닫기 / 포커스 복원 훅
+│   ├── useDialogA11y.ts     # 포커스 트랩 / Esc 닫기 / 포커스 복원 훅
+│   ├── useDismiss.ts        # 바깥 클릭 / Esc 닫기 훅 (Popover·DropdownMenu·DatePicker)
+│   └── layerStack.ts        # 오버레이 레이어 스택 (Esc 최상위만 닫기)
 └── components/
     ├── Accordion / Alert / Avatar / AvatarGroup / Badge
     ├── Breadcrumb / Button / Card / Checkbox / DatePicker
