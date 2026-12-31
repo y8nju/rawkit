@@ -186,7 +186,7 @@
 
 .docs-code {
   margin: 0 0 1rem;
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 1rem;
   overflow-x: auto;
   background-color: var(--ink);
   color: var(--ink-inverse);
@@ -995,41 +995,56 @@
   flex: none;
 }
 
-/* Code blocks: copy button + command block (shadcn-style) */
+/* Code blocks: copy button + command block (shadcn-style).
+   The copy button floats absolute over the code's top-right corner. */
 .docs-code-wrap {
   position: relative;
   margin: 0 0 1rem;
+  background-color: var(--ink);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
 }
 
 .docs-code-wrap .docs-code {
   margin: 0;
-  padding-right: 3rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
 }
 
-.docs-copy-btn {
+.docs-demo .docs-code-wrap {
+  margin: 0;
+  border: 0;
+  border-top: var(--border-w-sm) solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.docs-code-wrap .docs-copy-btn {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
   z-index: 1;
+}
+
+.docs-copy-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2rem;
   height: 2rem;
   padding: 0;
-  background: transparent;
-  border: var(--border-w-sm) solid transparent;
-  border-radius: var(--radius);
+  background-color: var(--ink);
+  border: 0;
   color: var(--ink-inverse);
-  opacity: 0.65;
+  opacity: 0.85;
   cursor: pointer;
 }
 
 .docs-copy-btn:hover {
   opacity: 1;
-  border-color: var(--line-soft);
-  background-color: var(--surface-muted);
-  color: var(--ink);
 }
 
 .docs-copy-btn:focus-visible {
@@ -1111,9 +1126,7 @@
 }
 
 .docs-command-head .docs-copy-btn {
-  position: static;
-  margin-left: auto;
-  flex: none;
+  margin: 0 0 0 auto;
 }
 
 .docs-command-body {
