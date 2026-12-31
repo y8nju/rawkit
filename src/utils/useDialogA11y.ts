@@ -1,6 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import {
+  isTopDialog,
+  isTopLayer,
+  pushLayer,
+  removeLayer,
+} from './layerStack.js';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -22,23 +28,6 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
   });
 }
 
-// Stack of currently open dialogs. Only the topmost dialog responds to
-// Escape / Tab trapping, so nested modals close one at a time. Child
-// effects run before parent effects and portals break DOM containment,
-// so nesting is tracked by logical depth (see the `depth` option);
-// ties go to the most recently opened dialog.
-interface DialogStackEntry {
-  depth: number;
-}
-const dialogStack: DialogStackEntry[] = [];
-
-function topmostDialog(): DialogStackEntry | undefined {
-  let top: DialogStackEntry | undefined;
-  for (const entry of dialogStack) {
-    if (!top || entry.depth >= top.depth) top = entry;
-  }
-  return top;
-}
 let scrollLockCount = 0;
 let savedBodyOverflow = '';
 
@@ -102,9 +91,8 @@ export function useDialogA11y({
         ? document.activeElement
         : null;
 
-    const stackEntry: DialogStackEntry = { depth };
-    dialogStack.push(stackEntry);
-    const isTopmost = () => topmostDialog() === stackEntry;
+    const stackEntry = pushLayer('dialog', depth);
+    const isTopmost = () => isTopDialog(stackEntry);
     lockBodyScroll();
 
     const dialogEl = dialogRef.current;
@@ -119,8 +107,10 @@ export function useDialogA11y({
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isTopmost()) return;
       if (e.key === 'Escape') {
+        // Only the topmost overlay layer closes: an inner popover, menu
+        // or date picker (useDismiss) handles Escape before the dialog.
+        if (!isTopLayer(stackEntry)) return;
         if (canCloseRef.current && closeOnEscapeRef.current) {
           e.preventDefault();
           onCloseRef.current();
@@ -128,7 +118,7 @@ export function useDialogA11y({
         return;
       }
 
-      if (e.key !== 'Tab') return;
+      if (!isTopmost() || e.key !== 'Tab') return;
       const container = dialogRef.current;
       if (!container) return;
 
@@ -157,8 +147,7 @@ export function useDialogA11y({
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       const wasTopmost = isTopmost();
-      const idx = dialogStack.indexOf(stackEntry);
-      if (idx !== -1) dialogStack.splice(idx, 1);
+      removeLayer(stackEntry);
       unlockBodyScroll();
       if (wasTopmost && previouslyFocused && previouslyFocused.isConnected) {
         previouslyFocused.focus();
