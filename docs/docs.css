@@ -1147,3 +1147,51 @@
 .docs-layout--solo .docs-main {
   margin: 0 auto;
 }
+
+/* Examples */
+.ex-frame {
+  padding: 1.5rem;
+  background-color: var(--paper);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.ex-screen { display: flex; flex-direction: column; gap: 1.25rem; }
+.ex-center { align-items: center; }
+.ex-auth-card { width: 100%; max-width: 26rem; }
+.ex-appbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  padding-bottom: 0.875rem;
+  border-bottom: var(--border-w) solid var(--line);
+}
+.ex-appbar-title { font-family: var(--font-title); font-size: 1.25rem; font-weight: 900; }
+.ex-appbar-actions { display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; }
+.ex-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.875rem; }
+.ex-split { display: flex; gap: 0.875rem; align-items: flex-start; flex-wrap: wrap; }
+.ex-grow { flex: 1 1 22rem; min-width: 0; }
+.ex-side-stack { display: flex; flex-direction: column; gap: 0.875rem; flex: 1 1 16rem; min-width: 0; }
+.ex-stack { display: flex; flex-direction: column; gap: 1rem; }
+.ex-stack-sm { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex-row { display: flex; align-items: center; gap: 0.625rem; }
+.ex-wrap { flex-wrap: wrap; }
+.ex-row-between { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.ex-muted { color: var(--ink-muted); font-size: 0.875rem; line-height: 1.55; margin: 0; }
+.ex-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.ex-toolbar { display: flex; align-items: end; gap: 0.875rem; flex-wrap: wrap; }
+.ex-search { flex: 1 1 12rem; max-width: 20rem; margin-left: auto; }
+.ex-product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 0.875rem; }
+.ex-product-thumb {
+  display: flex; align-items: center; justify-content: center;
+  height: 7rem;
+  font-family: var(--font-title); font-size: 2.5rem; font-weight: 900;
+  color: var(--accent-ink); background-color: var(--accent);
+  border: var(--border-w-sm) solid var(--line); border-radius: var(--radius);
+}
+.ex-product-thumb--lg { height: 10rem; font-size: 3.5rem; }
+.ex-center-row { display: flex; justify-content: center; }
+.ex-profile-name { font-family: var(--font-title); font-size: 1.375rem; font-weight: 900; }
+@media (max-width: 52rem) {
+  .ex-frame { padding: 1rem; }
+  .ex-search { margin-left: 0; max-width: none; }
+}

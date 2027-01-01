@@ -20,6 +20,7 @@ import {
   useTheme,
 } from '../src/index.js';
 import { CATEGORIES, COMPONENTS, findComponent } from './registry.js';
+import { EXAMPLES, findExample } from './examples.js';
 import { CSS_CLASSES } from './classes.js';
 import { CATEGORY_EN, STRINGS, type Lang } from './i18n.js';
 
@@ -37,11 +38,12 @@ function categoryLabel(category: string, lang: Lang): string {
   return lang === 'en' ? (CATEGORY_EN[category] ?? category) : category;
 }
 
-type Section = 'docs' | 'components' | 'themes' | 'home';
+type Section = 'docs' | 'components' | 'examples' | 'themes' | 'home';
 
 function sectionOf(pathname: string): Section {
   if (pathname === '/docs' || pathname.startsWith('/docs/')) return 'docs';
   if (pathname === '/components' || pathname.startsWith('/components/')) return 'components';
+  if (pathname === '/examples' || pathname.startsWith('/examples/')) return 'examples';
   if (pathname === '/themes' || pathname.startsWith('/themes/')) return 'themes';
   return 'home';
 }
@@ -154,6 +156,7 @@ function Layout({ children }: { children: ReactNode }) {
             { section: 'docs', to: '/docs', label: t.docs },
             { section: 'components', to: '/components', label: t.components },
             { section: 'themes', to: '/themes', label: t.themes },
+            { section: 'examples', to: '/examples', label: t.examples },
           ] as const).map((item) => (
             <Link
               key={item.section}
@@ -235,6 +238,23 @@ function Sidebar() {
             <NavLink to="/docs/installation" className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
               {t.installation}
             </NavLink>
+          </>
+        )}
+        {section === 'examples' && (
+          <>
+            <p className="docs-sidebar-heading">{t.examples}</p>
+            <NavLink to="/examples" end className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
+              {t.examples}
+            </NavLink>
+            {EXAMPLES.map((e) => (
+              <NavLink
+                key={e.slug}
+                to={`/examples/${e.slug}`}
+                className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}
+              >
+                {e.title[lang]}
+              </NavLink>
+            ))}
           </>
         )}
         {section === 'components' &&
@@ -698,6 +718,45 @@ function ComponentPage() {
   );
 }
 
+function ExamplesPage() {
+  const { lang, t } = useLang();
+  return (
+    <article>
+      <h1 className="docs-page-title">{t.examples}</h1>
+      <p className="docs-lead">{t.examplesLead}</p>
+      <div className="docs-component-grid">
+        {EXAMPLES.map((e) => (
+          <Link key={e.slug} to={`/examples/${e.slug}`} className="docs-component-card">
+            <span className="docs-component-name">{e.title[lang]}</span>
+            <span className="docs-component-desc">{e.description[lang]}</span>
+          </Link>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function ExamplePage() {
+  const { lang, t } = useLang();
+  const { slug } = useParams();
+  const entry = findExample(slug);
+  if (!entry) return <Navigate to="/examples" replace />;
+  return (
+    <article>
+      <p className="docs-eyebrow">{t.examples}</p>
+      <h1 className="docs-page-title">{entry.title[lang]}</h1>
+      <p className="docs-lead">{entry.description[lang]}</p>
+      <div className="ex-frame">{entry.render(lang)}</div>
+      <h2 className="docs-h2">{t.exampleUses}</h2>
+      <div className="docs-row">
+        {entry.uses.map((name) => (
+          <Tag key={name} tone="muted">{name}</Tag>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export function App() {
   return (
     <Layout>
@@ -741,6 +800,22 @@ export function App() {
           element={
             <DocsLayout>
               <ComponentPage />
+            </DocsLayout>
+          }
+        />
+        <Route
+          path="/examples"
+          element={
+            <DocsLayout>
+              <ExamplesPage />
+            </DocsLayout>
+          }
+        />
+        <Route
+          path="/examples/:slug"
+          element={
+            <DocsLayout>
+              <ExamplePage />
             </DocsLayout>
           }
         />
