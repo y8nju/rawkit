@@ -522,8 +522,13 @@
   color: var(--ink-muted);
 }
 
-.docs-sidebar-heading:first-child {
+.docs-sidebar-nav > div:first-child .docs-sidebar-heading,
+.docs-sidebar-nav > .docs-sidebar-heading:first-child {
   margin-top: 0;
+}
+
+.docs-sidebar-nav > div + div {
+  margin-top: 0.5rem;
 }
 
 .docs-nav-link {
@@ -1136,4 +1141,9 @@
   font-family: var(--font-num);
   font-size: 0.875rem;
   line-height: 1.6;
+}
+
+/* 사이드바 없는 섹션(테마): 본문을 가운데 정렬 */
+.docs-layout--solo .docs-main {
+  margin: 0 auto;
 }

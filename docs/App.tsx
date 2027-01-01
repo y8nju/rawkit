@@ -37,6 +37,15 @@ function categoryLabel(category: string, lang: Lang): string {
   return lang === 'en' ? (CATEGORY_EN[category] ?? category) : category;
 }
 
+type Section = 'docs' | 'components' | 'themes' | 'home';
+
+function sectionOf(pathname: string): Section {
+  if (pathname === '/docs' || pathname.startsWith('/docs/')) return 'docs';
+  if (pathname === '/components' || pathname.startsWith('/components/')) return 'components';
+  if (pathname === '/themes' || pathname.startsWith('/themes/')) return 'themes';
+  return 'home';
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -141,15 +150,20 @@ function Layout({ children }: { children: ReactNode }) {
         </button>
         <div className={`docs-topbar-menu${menuOpen ? ' docs-topbar-menu--open' : ''}`}>
         <nav className="docs-topnav" aria-label={t.docs}>
-          <NavLink to="/docs" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
-            {t.docs}
-          </NavLink>
-          <NavLink to="/components" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
-            {t.components}
-          </NavLink>
-          <NavLink to="/themes" className={({ isActive }) => (isActive ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link')}>
-            {t.themes}
-          </NavLink>
+          {([
+            { section: 'docs', to: '/docs', label: t.docs },
+            { section: 'components', to: '/components', label: t.components },
+            { section: 'themes', to: '/themes', label: t.themes },
+          ] as const).map((item) => (
+            <Link
+              key={item.section}
+              to={item.to}
+              aria-current={sectionOf(pathname) === item.section ? 'page' : undefined}
+              className={sectionOf(pathname) === item.section ? 'docs-topnav-link docs-topnav-link--active' : 'docs-topnav-link'}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <div className="docs-topbar-theme">
           <a
@@ -198,6 +212,9 @@ function Sidebar() {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+  const section = sectionOf(pathname);
+  // 테마 페이지는 헤더 nav로 충분해 사이드바를 비운다.
+  if (section === 'themes' || section === 'home') return null;
   return (
     <aside className="docs-sidebar">
       <button
@@ -209,38 +226,42 @@ function Sidebar() {
         {t.toc} {open ? '▴' : '▾'}
       </button>
       <nav aria-label={t.sidebarNavLabel} className={open ? 'docs-sidebar-nav docs-sidebar-nav--open' : 'docs-sidebar-nav'}>
-        <p className="docs-sidebar-heading">{t.gettingStarted}</p>
-        <NavLink to="/docs" end className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
-          {t.introduction}
-        </NavLink>
-        <NavLink to="/docs/installation" className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
-          {t.installation}
-        </NavLink>
-        <NavLink to="/themes" className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
-          {t.themes}
-        </NavLink>
-        {CATEGORIES.map((category) => (
-          <div key={category}>
-            <p className="docs-sidebar-heading">{categoryLabel(category, lang)}</p>
-            {COMPONENTS.filter((c) => c.category === category).map((c) => (
-              <NavLink
-                key={c.slug}
-                to={`/components/${c.slug}`}
-                className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}
-              >
-                {c.name}
-              </NavLink>
-            ))}
-          </div>
-        ))}
+        {section === 'docs' && (
+          <>
+            <p className="docs-sidebar-heading">{t.gettingStarted}</p>
+            <NavLink to="/docs" end className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
+              {t.introduction}
+            </NavLink>
+            <NavLink to="/docs/installation" className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}>
+              {t.installation}
+            </NavLink>
+          </>
+        )}
+        {section === 'components' &&
+          CATEGORIES.map((category) => (
+            <div key={category}>
+              <p className="docs-sidebar-heading">{categoryLabel(category, lang)}</p>
+              {COMPONENTS.filter((c) => c.category === category).map((c) => (
+                <NavLink
+                  key={c.slug}
+                  to={`/components/${c.slug}`}
+                  className={({ isActive }) => (isActive ? 'docs-nav-link docs-nav-link--active' : 'docs-nav-link')}
+                >
+                  {c.name}
+                </NavLink>
+              ))}
+            </div>
+          ))}
       </nav>
     </aside>
   );
 }
 
 function DocsLayout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const solo = sectionOf(pathname) === 'themes';
   return (
-    <div className="docs-layout">
+    <div className={solo ? 'docs-layout docs-layout--solo' : 'docs-layout'}>
       <Sidebar />
       <main className="docs-main">{children}</main>
     </div>
