@@ -1195,3 +1195,42 @@
   .ex-frame { padding: 1rem; }
   .ex-search { margin-left: 0; max-width: none; }
 }
+
+/* Theme playground example: picker stays in the guide shell theme,
+   only .ex-theme-preview carries data-theme. */
+.ex-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.625rem; }
+.ex-theme-btn {
+  display: flex; align-items: center; gap: 0.625rem;
+  padding: 0.625rem; text-align: left;
+  background-color: var(--surface); color: var(--ink);
+  border: var(--border-w-sm) solid var(--line-soft); border-radius: var(--radius);
+  font-family: var(--font-body); cursor: pointer;
+}
+.ex-theme-btn:hover { border-color: var(--line); }
+.ex-theme-btn--active { border-color: var(--line); box-shadow: var(--shadow-btn); }
+.ex-theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ex-theme-swatches {
+  display: flex; gap: 3px; flex: none;
+  padding: 5px;
+  border: 1.5px solid var(--line); border-radius: 3px;
+}
+.ex-theme-swatches > span {
+  width: 0.75rem; height: 0.75rem;
+  border: 1px solid rgb(0 0 0 / 0.18); border-radius: 2px;
+}
+.ex-theme-name { display: block; font-size: 0.8125rem; font-weight: 800; line-height: 1.35; }
+.ex-theme-id { display: block; font-family: var(--font-num); font-size: 0.6875rem; color: var(--ink-muted); }
+.ex-theme-desc { margin-top: 0.625rem; }
+.ex-theme-preview {
+  padding: 1.25rem;
+  background-color: var(--paper); color: var(--ink);
+  border: var(--border-w) solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.ex-theme-preview-name { font-weight: 800; }
+.ex-theme-code-title { font-family: var(--font-title); font-size: 1rem; font-weight: 800; }
+.ex-theme-code { margin: 0; }
+@media (max-width: 52rem) {
+  .ex-theme-grid { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+  .ex-theme-preview { padding: 1rem; }
+}

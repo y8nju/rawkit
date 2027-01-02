@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Accordion,
   Alert,
@@ -10,6 +10,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardEyebrow,
   CardHeader,
   CardTitle,
   Checkbox,
@@ -44,9 +45,12 @@ import {
   TabsTrigger,
   Tag,
   Textarea,
+  THEMES,
   Timeline,
   Tooltip,
+  getThemeMeta,
   useToast,
+  type ThemeId,
 } from '../src/index.js';
 import type { Lang } from './i18n.js';
 
@@ -774,6 +778,213 @@ function ProfileExample({ lang }: { lang: Lang }) {
   );
 }
 
+/* ------------------------------ 테마 플레이그라운드 ------------------------------ */
+
+function themeSnippet(lang: Lang, theme: ThemeId): string {
+  const meta = getThemeMeta(theme);
+  const p = meta.preview;
+  return [
+    `import 'rawkit/tokens.css';`,
+    `import 'rawkit/components.css';`,
+    ``,
+    L(
+      lang,
+      `<!-- 전체 적용: <html data-theme="${theme}"> -->`,
+      `<!-- Whole page: <html data-theme="${theme}"> -->`,
+    ),
+    L(
+      lang,
+      `<!-- 영역만 적용: <section data-theme="${theme}"> -->`,
+      `<!-- One region: <section data-theme="${theme}"> -->`,
+    ),
+    ``,
+    `/* ${lang === 'en' ? meta.nameEn : meta.name} ${L(lang, '주요 토큰', 'key tokens')} */`,
+    `[data-theme="${theme}"] {`,
+    `  --paper: ${p.paper};`,
+    `  --surface: ${p.surface};`,
+    `  --surface-muted: ${p.muted};`,
+    `  --ink: ${p.ink};`,
+    `  --line: ${p.line};`,
+    `  --accent: ${p.accent};`,
+    `  --radius: ${p.radius};`,
+    `}`,
+  ].join('\n');
+}
+
+function ThemePlaygroundExample({ lang }: { lang: Lang }) {
+  const [theme, setTheme] = useState<ThemeId>('brutalist');
+  const [copied, setCopied] = useState(false);
+  const [notify, setNotify] = useState(true);
+  const [volume, setVolume] = useState(64);
+  const [period, setPeriod] = useState('week');
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const meta = getThemeMeta(theme);
+  const snippet = themeSnippet(lang, theme);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(snippet);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = snippet;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
+  };
+  const rows = [
+    { name: L(lang, '아루', 'aru'), role: L(lang, '디자인', 'Design'), status: L(lang, '진행 중', 'In progress'), tone: 'accent' as const, amount: '128,000' },
+    { name: L(lang, '아루', 'aru'), role: L(lang, '개발', 'Development'), status: L(lang, '완료', 'Done'), tone: 'positive' as const, amount: '96,500' },
+    { name: L(lang, '아루', 'aru'), role: L(lang, '문서', 'Docs'), status: L(lang, '대기', 'Pending'), tone: 'muted' as const, amount: '42,000' },
+  ];
+  return (
+    <div className="ex-screen">
+      <div>
+        <div className="ex-theme-grid" role="group" aria-label={L(lang, '테마 선택', 'Select theme')}>
+          {THEMES.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className={`ex-theme-btn${theme === t.id ? ' ex-theme-btn--active' : ''}`}
+              aria-pressed={theme === t.id}
+              onClick={() => setTheme(t.id)}
+            >
+              <span className="ex-theme-swatches" style={{ background: t.preview.paper }} aria-hidden="true">
+                <span style={{ background: t.preview.surface }} />
+                <span style={{ background: t.preview.accent }} />
+                <span style={{ background: t.preview.ink }} />
+              </span>
+              <span>
+                <span className="ex-theme-name">{lang === 'en' ? t.nameEn : t.name}</span>
+                <span className="ex-theme-id">{t.id}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="ex-muted ex-theme-desc">{lang === 'en' ? meta.descriptionEn : meta.description}</p>
+      </div>
+      {/* 미리보기 영역에만 data-theme를 걸어 가이드 셸은 영향을 받지 않아요. */}
+      <div className="ex-theme-preview" data-theme={theme}>
+        <div className="ex-stack">
+          <div className="ex-row-between">
+            <div className="ex-row">
+              <Avatar fallback="아" />
+              <div>
+                <div className="ex-theme-preview-name">{L(lang, '아루', 'aru')}</div>
+                <div className="ex-muted">aru@example.com</div>
+              </div>
+            </div>
+            <Badge variant="accent" dot>{L(lang, '온라인', 'Online')}</Badge>
+          </div>
+          <div className="ex-row ex-wrap">
+            <Button>{L(lang, '좋아요', 'Like')}</Button>
+            <Button variant="secondary">{L(lang, '알림', 'Notifications')}</Button>
+            <Button variant="danger">{L(lang, '삭제', 'Delete')}</Button>
+            <Button variant="ghost">{L(lang, '취소', 'Cancel')}</Button>
+          </div>
+          <div className="ex-form-grid">
+            <Input label={L(lang, '검색', 'Search')} placeholder={L(lang, '이름으로 찾기', 'Search by name')} />
+            <Select
+              label={L(lang, '분류', 'Category')}
+              defaultValue="design"
+              options={[
+                { value: 'design', label: L(lang, '디자인', 'Design') },
+                { value: 'dev', label: L(lang, '개발', 'Development') },
+                { value: 'docs', label: L(lang, '문서', 'Docs') },
+              ]}
+            />
+          </div>
+          <div className="ex-form-grid">
+            <Switch label={L(lang, '알림 받기', 'Receive notifications')} checked={notify} onCheckedChange={setNotify} />
+            <Slider label={L(lang, '볼륨', 'Volume')} value={volume} onValueChange={setVolume} showValue />
+          </div>
+          <Segmented
+            value={period}
+            onValueChange={setPeriod}
+            options={[
+              { value: 'day', label: L(lang, '일간', 'Day') },
+              { value: 'week', label: L(lang, '주간', 'Week') },
+              { value: 'month', label: L(lang, '월간', 'Month') },
+            ]}
+          />
+          <div className="ex-form-grid">
+            <Card>
+              <CardHeader>
+                <CardEyebrow>{L(lang, '이번 달', 'This month')}</CardEyebrow>
+                <CardTitle>{L(lang, '사용량', 'Usage')}</CardTitle>
+                <CardDescription>{L(lang, '아루의 워크스페이스', "aru's workspace")}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Progress value={72} label={L(lang, '저장 공간', 'Storage')} showValue />
+              </CardContent>
+            </Card>
+            <Card variant="muted">
+              <CardContent className="ex-stack-sm">
+                <Statistic label={L(lang, '방문자', 'Visitors')} value="12,480" delta="+12.4%" deltaTone="positive" />
+                <div className="ex-row ex-wrap">
+                  <Tag tone="accent">{L(lang, '디자인', 'Design')}</Tag>
+                  <Tag tone="positive">{L(lang, '완료', 'Done')}</Tag>
+                  <Tag tone="muted">{L(lang, '보류', 'On hold')}</Tag>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+          <Tabs defaultValue="list">
+            <TabsList>
+              <TabsTrigger value="list">{L(lang, '목록', 'List')}</TabsTrigger>
+              <TabsTrigger value="settings">{L(lang, '설정', 'Settings')}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="list">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{L(lang, '이름', 'Name')}</TableHead>
+                    <TableHead>{L(lang, '역할', 'Role')}</TableHead>
+                    <TableHead>{L(lang, '상태', 'Status')}</TableHead>
+                    <TableHead align="right">{L(lang, '금액', 'Amount')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {rows.map((row, i) => (
+                    <TableRow key={i}>
+                      <TableCell>{row.name}</TableCell>
+                      <TableCell>{row.role}</TableCell>
+                      <TableCell><Tag tone={row.tone}>{row.status}</Tag></TableCell>
+                      <TableCell align="right" numeric>{row.amount}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TabsContent>
+            <TabsContent value="settings">
+              <Alert tone="positive" title={L(lang, '저장됐어요', 'Saved')}>
+                {L(lang, '아루의 설정이 적용됐어요.', "aru's settings were applied.")}
+              </Alert>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+      <div className="ex-stack-sm">
+        <div className="ex-row-between">
+          <strong className="ex-theme-code-title">{L(lang, '적용 코드', 'Apply it')}</strong>
+          <Button size="sm" variant="secondary" onClick={copy}>
+            {copied ? L(lang, '복사됨', 'Copied') : L(lang, '복사', 'Copy')}
+          </Button>
+        </div>
+        <div className="docs-code-wrap ex-theme-code">
+          <pre className="docs-code">
+            <code>{snippet}</code>
+          </pre>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const EXAMPLES: ExampleEntry[] = [
   {
     slug: 'dashboard',
@@ -834,6 +1045,16 @@ export const EXAMPLES: ExampleEntry[] = [
     },
     uses: ['Avatar', 'Badge', 'Tag', 'Popover', 'Tooltip', 'Statistic', 'Progress', 'Tabs', 'Timeline', 'Accordion'],
     render: (lang) => <ProfileExample lang={lang} />,
+  },
+  {
+    slug: 'theme-playground',
+    title: { ko: '테마 플레이그라운드', en: 'Theme playground' },
+    description: {
+      ko: '테마 6종을 스와치로 골라 미리보기 영역에만 적용해 보고, data-theme 적용 코드와 토큰 스니펫을 복사할 수 있어요.',
+      en: 'Pick one of six themes by swatch, preview it scoped to one region, and copy the data-theme snippet with its key tokens.',
+    },
+    uses: ['Avatar', 'Badge', 'Button', 'Input', 'Select', 'Switch', 'Slider', 'Segmented', 'Card', 'Progress', 'Statistic', 'Tag', 'Tabs', 'Table', 'Alert'],
+    render: (lang) => <ThemePlaygroundExample lang={lang} />,
   },
 ];
 
